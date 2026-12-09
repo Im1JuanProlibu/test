@@ -1,0 +1,120 @@
+import { expect, test } from '@playwright/test';
+import { collectErrors, skipIntro, waitReady } from './helpers';
+
+test('el preloader se muestra la primera vez y no en la siguiente visita', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto('/');
+  await expect(page.locator('.preloader')).toBeVisible();
+  await waitReady(page);
+  expect(await page.evaluate(() => sessionStorage.getItem('dpc:intro'))).not.toBeNull();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-intro', 'seen');
+  await expect(page.locator('.preloader')).toBeHidden();
+  expect(errors, errors.join('\n')).toEqual([]);
+});
+
+test('menú: abre, atrapa el foco, cierra con Escape y devuelve el foco', async ({ page }) => {
+  await skipIntro(page);
+  await page.goto('/');
+  await waitReady(page);
+  const toggle = page.locator('button[aria-controls="menu-principal"]');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  const dialog = page.getByRole('dialog', { name: 'Menú principal' });
+  await expect(dialog).toBeVisible();
+  await expect
+    .poll(() => page.evaluate(() => !!document.activeElement?.closest('#menu-principal')))
+    .toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(toggle).toBeFocused();
+});
+
+test('navegación desde el menú con transición de página', async ({ page }) => {
+  await skipIntro(page);
+  await page.goto('/');
+  await waitReady(page);
+  await page.locator('button[aria-controls="menu-principal"]').click();
+  await page
+    .getByRole('dialog')
+    .getByRole('link', { name: /Servicios/ })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/servicios\/?$/);
+  await expect(page.locator('h1')).toContainText(/Ocho disciplinas/i);
+});
+
+test('formulario: valida campos obligatorios de forma accesible', async ({ page }) => {
+  await skipIntro(page);
+  await page.goto('/contacto');
+  await waitReady(page);
+  await page.getByRole('button', { name: /Enviar mensaje/ }).click();
+  const name = page.locator('input[name="name"]');
+  await expect(name).toHaveAttribute('aria-invalid', 'true');
+  await expect(name).toBeFocused();
+  await expect(page.getByRole('alert').first()).toBeVisible();
+});
+
+test.describe('movimiento reducido', () => {
+  test.use({ reducedMotion: 'reduce' });
+  test('el contenido es visible sin animaciones', async ({ page }) => {
+    await page.goto('/');
+    await waitReady(page);
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('#manifiesto')).toBeAttached();
+    await page.locator('#contacto').scrollIntoViewIfNeeded();
+    await expect(page.locator('#contacto h2')).toBeVisible();
+  });
+});
+
+test('preloader: fases en orden, logo original intacto y el Hero entra con el wipe', async ({
+  page,
+}) => {
+  const errors = collectErrors(page);
+  await page.addInitScript(() => {
+    const w = window as unknown as { __phases: string[] };
+    w.__phases = [];
+    new MutationObserver(() => {
+      const ph = document.querySelector<HTMLElement>('[data-preloader]')?.dataset.phase;
+      if (ph && w.__phases.at(-1) !== ph) w.__phases.push(ph);
+    }).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-phase'] });
+  });
+  await page.goto('/');
+  // Durante la carga: navegación oculta y scroll bloqueado
+  await expect(page.locator('[data-site-header] > *').first()).toHaveCSS('opacity', '0');
+  await page.waitForFunction(
+    () => document.querySelector<HTMLElement>('[data-preloader]')?.dataset.phase === 'logo',
+  );
+  const logo = await page.evaluate(() => {
+    const svg = document.querySelector('[data-pl-logo] svg')!;
+    const r = svg.getBoundingClientRect();
+    return { viewBox: svg.getAttribute('viewBox'), ratio: r.width / r.height };
+  });
+  expect(logo.viewBox).toBe('0 0 859 445');
+  expect(logo.ratio).toBeCloseTo(859 / 445, 2);
+  await waitReady(page);
+  await expect(page.locator('.preloader')).toBeHidden();
+  await expect(page.locator('[data-site-header] > *').first()).toHaveCSS('opacity', '1');
+  expect(await page.evaluate(() => (window as unknown as { __phases: string[] }).__phases)).toEqual(
+    ['loading', 'reveal', 'logo', 'wipe', 'done'],
+  );
+  expect(errors, errors.join('\n')).toEqual([]);
+});
+
+test('preloader: salida segura si un recurso crítico no responde', async ({ page }) => {
+  test.setTimeout(30_000);
+  // Las fuentes nunca llegan: el preloader no puede quedarse atrapado
+  await page.route(/\.woff2$/, () => {});
+  await page.goto('/', { waitUntil: 'commit' });
+  await expect(page.locator('html')).toHaveAttribute('data-loading', 'false', { timeout: 15_000 });
+  await expect(page.locator('.preloader')).toBeHidden({ timeout: 5_000 });
+});
+
+test('preloader: versión con movimiento reducido', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/contacto');
+  await waitReady(page);
+  await expect(page.locator('.preloader')).toBeHidden();
+  expect(errors, errors.join('\n')).toEqual([]);
+});

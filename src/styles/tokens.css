@@ -1,0 +1,104 @@
+/* ──────────────────────────────────────────────────────────────────────────
+ * 2.0 — Design tokens
+ * Fuente única de verdad para color, tipografía, espaciado, grilla y motion.
+ * Tailwind los expone vía @theme en globals.css.
+ * ────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Color — paleta de marca */
+  --c-black: #100d16; /* Digital Black */
+  --c-graphite: #1c1c1c; /* Graphite (fondo del logo) */
+  --c-deep: #2d0a5c; /* Deep Purple */
+  --c-violet: #7c3aed; /* Electric Purple */
+  --c-lime: #c8ff00; /* Neon Lime */
+  --c-cream: #f5efe6; /* Warm Cream */
+  --c-lavender: #b9b0c6; /* Muted Lavender */
+
+  /* Derivados funcionales */
+  --c-ink: var(--c-black);
+  --c-paper: var(--c-cream);
+  --c-line-dark: rgb(245 239 230 / 0.14);
+  --c-line-light: rgb(16 13 22 / 0.16);
+  --c-muted-on-dark: #a59cb5; /* lavanda ajustada: 7.1:1 sobre #100D16 */
+  --c-muted-on-light: #5b5366; /* 6.6:1 sobre crema */
+  --c-violet-on-dark: #a57cff; /* violeta legible sobre negro (5.9:1) */
+
+  /* Tipografía */
+  --ff-display: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  --ff-body: var(--font-manrope), 'Manrope', system-ui, sans-serif;
+  --ff-mono: var(--font-space-mono), 'Space Mono', ui-monospace, monospace;
+
+  /* Escala tipográfica fluida (mobile 320 → desktop 1920) */
+  --fs-mega: clamp(3.4rem, 13.2vw, 15.5rem);
+  --fs-display: clamp(2.75rem, 8.4vw, 9.5rem);
+  --fs-h1: clamp(2.4rem, 6vw, 6.25rem);
+  --fs-h2: clamp(2rem, 4.4vw, 4.5rem);
+  --fs-h3: clamp(1.4rem, 2.3vw, 2.25rem);
+  --fs-lead: clamp(1.075rem, 1.35vw, 1.4rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-micro: 0.72rem;
+
+  --lh-tight: 0.9;
+  --lh-snug: 1.05;
+  --lh-body: 1.6;
+  --tracking-tight: -0.045em;
+  --tracking-snug: -0.025em;
+  --tracking-mono: 0.08em;
+
+  /* Espaciado */
+  --gutter: clamp(1rem, 3.2vw, 3rem);
+  --space-section: clamp(6rem, 13vw, 13rem);
+  --space-block: clamp(3rem, 6vw, 6rem);
+  --header-h: clamp(4rem, 6vw, 5.5rem);
+  --max-w: 1760px;
+
+  /* Grilla */
+  --grid-cols: 4;
+  --grid-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+
+  /* Geometría de marca: chaflán derivado del "0" del logotipo
+   * (esquina superior-izquierda y inferior-derecha recortadas). */
+  --chamfer: clamp(14px, 2.2vw, 36px);
+  --clip-chamfer: polygon(
+    var(--chamfer) 0,
+    100% 0,
+    100% calc(100% - var(--chamfer)),
+    calc(100% - var(--chamfer)) 100%,
+    0 100%,
+    0 var(--chamfer)
+  );
+
+  /* Motion tokens (espejo de src/config/motion.ts) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* expo.out */
+  --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1); /* expo.inOut */
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1); /* power2.out */
+  --dur-button: 0.3s;
+  --dur-project: 0.5s;
+  --dur-text: 0.8s;
+  --dur-menu: 0.7s;
+  --dur-page: 0.9s;
+  --dur-hero: 1.2s;
+
+  /* Capas */
+  --z-canvas: 0;
+  --z-content: 1;
+  --z-header: 70; /* sobre el menú: el botón de cierre vive en el header */
+  --z-menu: 60;
+  --z-transition: 80;
+  --z-preloader: 90;
+  --z-cursor: 100;
+  --z-grain: 110;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --grid-cols: 8;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --grid-cols: 12;
+  }
+}

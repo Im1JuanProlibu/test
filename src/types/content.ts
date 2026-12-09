@@ -1,0 +1,54 @@
+import type media from '@/data/generated/media.json';
+
+export type ImageKey = keyof typeof media.images;
+export type VideoKey = keyof typeof media.videos;
+
+export type Service = {
+  slug: string;
+  index: string;
+  title: string;
+  short: string;
+  description: string;
+  deliverables: string[];
+  image: ImageKey;
+};
+
+export type ProjectBlock =
+  | { type: 'text'; title: string; body: string }
+  | { type: 'image'; image: ImageKey; caption?: string; layout?: 'full' | 'offset' }
+  | { type: 'video'; video: VideoKey; caption?: string }
+  | { type: 'pair'; images: [ImageKey, ImageKey] };
+
+export type Project = {
+  slug: string;
+  title: string;
+  /** Proyecto ficticio de demostración: se marca visualmente en todo el sitio. */
+  demo: boolean;
+  client: string;
+  year: string;
+  category: string;
+  services: string[];
+  summary: string;
+  cover: ImageKey;
+  video?: VideoKey;
+  accent: 'lime' | 'violet' | 'cream';
+  blocks: ProjectBlock[];
+};
+
+export type Stage = {
+  index: string;
+  title: string;
+  verb: string;
+  description: string;
+  points: string[];
+};
+
+export type Founder = {
+  name: string;
+  role: string;
+  portrait: ImageKey;
+  /** Retrato de banco de imágenes: se muestra la etiqueta "Retrato provisional". */
+  placeholderPortrait: boolean;
+  /** Biografía real pendiente: no se inventan datos. */
+  bio: string | null;
+};

@@ -1,0 +1,110 @@
+/* Base: reset ligero, tipografía y comportamiento global */
+
+@layer base {
+  html {
+    background: var(--c-black);
+    color: var(--c-cream);
+    font-family: var(--ff-body);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: var(--c-violet) var(--c-black);
+  }
+
+  body {
+    min-height: 100svh;
+    overflow-x: clip;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    background: var(--c-black);
+  }
+
+  /* Mientras el preloader está activo se bloquea el scroll */
+  html[data-loading='true'] body {
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--ff-display);
+    font-weight: 600;
+    line-height: var(--lh-snug);
+    letter-spacing: var(--tracking-snug);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--c-lime);
+    color: var(--c-black);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-lime);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  [data-theme='light'] :focus-visible,
+  .on-light :focus-visible {
+    outline-color: var(--c-violet);
+  }
+
+  img,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  /* Cursor nativo oculto solo cuando el cursor personalizado está activo */
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor select {
+    cursor: text !important;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Movimiento reducido: sin transiciones decorativas */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

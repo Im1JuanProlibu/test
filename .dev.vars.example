@@ -1,0 +1,5 @@
+# Copia este archivo como .dev.vars para probar el Worker en local (wrangler dev).
+TURNSTILE_SECRET_KEY=
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=
+CONTACT_FROM_EMAIL=

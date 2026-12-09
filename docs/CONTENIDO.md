@@ -1,0 +1,101 @@
+# Cómo actualizar el contenido
+
+Todo el contenido vive en archivos TypeScript tipados: si falta un campo o una
+imagen no existe, `pnpm typecheck` y `pnpm build` lo detectan.
+
+## Datos de contacto y redes
+
+Se leen de variables de entorno públicas (ver `.env.example`). Mientras estén
+vacías el sitio muestra "por configurar" — **no se inventa ningún dato**.
+
+| Variable                                                                    | Dónde aparece                                                             |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                                                      | canonical, Open Graph, sitemap, robots, JSON-LD                           |
+| `NEXT_PUBLIC_CONTACT_EMAIL`                                                 | contacto, menú, footer, privacidad, alternativa del formulario            |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER`                                               | botón WhatsApp (`wa.me` con mensaje inicial). Solo dígitos con indicativo |
+| `NEXT_PUBLIC_INSTAGRAM_URL`, `_LINKEDIN_URL`, `_BEHANCE_URL`, `_TIKTOK_URL` | menú, contacto, footer, JSON-LD `sameAs`                                  |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`                                            | widget antispam del formulario                                            |
+
+En local van en `.env.local`; en Cloudflare se definen como variables de build
+(ver [DESPLIEGUE.md](DESPLIEGUE.md)). Como son públicas, quedan incrustadas en el
+HTML al compilar: **cambiar una exige volver a hacer build**.
+
+## Textos generales
+
+- Nombre, eslogan y descripción SEO: `src/config/site.ts`.
+- Navegación: `src/config/navigation.ts`.
+- Textos de cada sección del home: `src/components/sections/*.tsx` (hero,
+  manifesto, services, projects-showcase, methodology, about, contact).
+- Páginas internas: `src/app/<ruta>/page.tsx` (título, bajada y metadata).
+
+## Servicios
+
+`src/data/services.ts` — 8 entradas con `slug` (ancla en `/servicios#slug`),
+título, frase corta, descripción, entregables e imagen.
+
+## Proyectos
+
+`src/data/projects.ts`. Los 6 actuales son **demostrativos** (`demo: true`): se
+marcan con la etiqueta "Demo" en tarjetas, índice, caso de estudio y OG.
+
+Para publicar un proyecto real:
+
+1. Copia un objeto, cambia `slug`, `title`, `client`, `year`, `category`,
+   `services`, `summary` y pon `demo: false`.
+2. Añade sus imágenes al manifiesto (ver más abajo) y úsalas en `cover` y en los
+   bloques.
+3. `blocks` admite: `text` (título + cuerpo), `image` (`layout: 'full' | 'offset'`),
+   `video` y `pair` (dos imágenes).
+4. Elimina los proyectos demo cuando ya no hagan falta.
+5. `pnpm og:generate` para crear su imagen Open Graph (`public/og/<slug>.jpg`).
+
+Las rutas `/proyectos/<slug>` se generan solas (`generateStaticParams`).
+
+## Fundadores (Andrea y Juan)
+
+`src/data/founders.ts`. Hoy: retratos provisionales (`placeholderPortrait: true`,
+se muestra la etiqueta "Retrato provisional") y `bio: null` (no se inventaron
+biografías). Para usar las fotos reales:
+
+1. Guarda los originales en `assets-src/` (p. ej. `assets-src/andrea.jpg`).
+2. En `scripts/assets.manifest.mjs` cambia la entrada `portrait-andrea`:
+   `{ name: 'portrait-andrea', file: 'assets-src/andrea.jpg', usage: 'Retrato de Andrea', credit: 'Nombre del fotógrafo' }`.
+3. `pnpm assets:fetch` → genera AVIF/WebP y actualiza `ASSET_LICENSES.md`.
+4. En `founders.ts` pon `placeholderPortrait: false` y completa `bio` si se desea.
+5. Quita la nota de retratos provisionales de `src/app/nosotros/page.tsx`.
+
+## Imágenes y videos
+
+Todos los recursos están declarados en `scripts/assets.manifest.mjs` y se
+optimizan con `pnpm assets:fetch`:
+
+- Imágenes → `public/images/<name>-{800,1600}.{avif,webp}` + color y blur de carga.
+- Videos (Mixkit) → MP4 H.264 de 10 s, 960 px, sin audio + póster WebP.
+- Metadatos → `src/data/generated/media.json` (no editar a mano).
+- Licencias → `ASSET_LICENSES.md` (no editar a mano la tabla de fotos/videos).
+
+Para cambiar una foto de banco, sustituye su `id` de Unsplash (la parte final de
+la URL de la foto) y ejecuta el script. Evita fotos Unsplash+ (el script las
+rechaza). Para videos, cambia `slug`/`mixkitId` de Mixkit.
+
+El script cachea metadatos en `scripts/.asset-cache.json` y solo descarga lo
+que cambió. Unsplash limita la frecuencia de peticiones: si responde 429, espera
+unos minutos y reintenta.
+
+## Imagen fallback del Hero y Open Graph
+
+Con el sitio corriendo en local (`pnpm dev`):
+
+```bash
+pnpm og:generate --hero http://localhost:3000/
+```
+
+Regenera `public/og.jpg`, `public/og/*.jpg`, `src/app/icon.svg`,
+`apple-icon.png`, `favicon.ico` y `public/images/hero-fallback.webp` (captura de
+la escena 3D sin textos, usada sin WebGL, en equipos de bajo consumo o con
+renderizado por software).
+
+## Política de privacidad
+
+`src/app/privacidad/page.tsx` es una **plantilla**. Debe revisarla un asesor
+legal según el país de operación antes del lanzamiento.
