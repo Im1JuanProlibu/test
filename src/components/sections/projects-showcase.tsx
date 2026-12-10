@@ -134,15 +134,21 @@ export function ProjectsShowcase() {
               <SectionLabel index="04" className="mb-8 text-muted">
                 Proyectos seleccionados
               </SectionLabel>
-              <SplitReveal as="h2" id="proyectos-title" className="t-display uppercase">
-                El trabajo habla.
-              </SplitReveal>
+              <h2 id="proyectos-title" className="t-display uppercase">
+                <SplitReveal as="span" className="block">
+                  Cada industria.
+                </SplitReveal>
+                <SplitReveal as="span" className="block text-lime" delay={0.12}>
+                  Una nueva versión.
+                </SplitReveal>
+              </h2>
             </div>
             <div className="grid gap-6">
               <p className="max-w-sm text-muted">
-                Una muestra del tipo de proyectos que hacemos. Los casos actuales son{' '}
-                <strong className="font-semibold text-cream">demostrativos</strong>: ilustran el
-                formato mientras publicamos el portafolio definitivo.
+                Explora cómo transformaríamos distintos tipos de negocio con diseño, estrategia y
+                tecnología. Son{' '}
+                <strong className="font-semibold text-cream">proyectos conceptuales</strong>: marcas
+                ficticias creadas por 2.0 para mostrar lo que podemos hacer.
               </p>
               <p className="label hidden items-center gap-3 text-muted lg:flex">
                 <span className="brand-square" aria-hidden="true" />

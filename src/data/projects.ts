@@ -24,6 +24,14 @@ export const projects: Project[] = [
     cover: 'project-brasa-sabanera',
     video: 'brasa-sabanera',
     accent: 'lime',
+    industry: { label: 'Restaurante', icon: 'restaurant' },
+    pitch: 'Una experiencia digital que convierte visitantes en comensales.',
+    features: [
+      'Menú digital',
+      'Reservas por WhatsApp',
+      'Galería gastronómica',
+      'Ubicación y cómo llegar',
+    ],
     blocks: [
       {
         type: 'text',
@@ -66,6 +74,14 @@ export const projects: Project[] = [
     cover: 'project-miga',
     video: 'miga',
     accent: 'cream',
+    industry: { label: 'Café o panadería', icon: 'bakery' },
+    pitch: 'Una marca que se reconoce desde la vitrina hasta el feed.',
+    features: [
+      'Identidad y empaques',
+      'Catálogo de tortas',
+      'Pedidos por WhatsApp',
+      'Contenido diario para Instagram',
+    ],
     blocks: [
       {
         type: 'text',
@@ -110,6 +126,14 @@ export const projects: Project[] = [
     cover: 'project-filo',
     video: 'filo',
     accent: 'violet',
+    industry: { label: 'Barbería', icon: 'barber' },
+    pitch: 'Una web donde el cliente elige barbero y separa su turno sin llamar.',
+    features: [
+      'Agenda en línea',
+      'Galería de cortes',
+      'Precios y barberos',
+      'Recordatorios por WhatsApp',
+    ],
     blocks: [
       {
         type: 'text',
@@ -143,6 +167,14 @@ export const projects: Project[] = [
     cover: 'project-raiz',
     video: 'raiz',
     accent: 'cream',
+    industry: { label: 'Salón de belleza', icon: 'beauty' },
+    pitch: 'Una presencia tan cuidada como el trabajo del salón.',
+    features: [
+      'Carta de servicios',
+      'Reservas en línea',
+      'Galería de trabajos',
+      'Plan de contenido mensual',
+    ],
     blocks: [
       {
         type: 'text',
@@ -187,6 +219,14 @@ export const projects: Project[] = [
     cover: 'project-cifra',
     video: 'cifra',
     accent: 'violet',
+    industry: { label: 'Servicios profesionales', icon: 'office' },
+    pitch: 'Una presencia que transmite confianza y convierte visitas en consultas.',
+    features: [
+      'Servicios sin tecnicismos',
+      'Formulario de consulta',
+      'Perfil de Google optimizado',
+      'Calendario tributario',
+    ],
     blocks: [
       {
         type: 'text',
@@ -225,6 +265,14 @@ export const projects: Project[] = [
     cover: 'project-torque',
     video: 'torque',
     accent: 'lime',
+    industry: { label: 'Taller automotriz', icon: 'garage' },
+    pitch: 'Una web para quien tiene el carro varado y busca desde el celular.',
+    features: [
+      'Servicios con precios de referencia',
+      'Cotización por WhatsApp con foto',
+      'Llamada directa y ubicación',
+      'Perfil de Google completo',
+    ],
     blocks: [
       {
         type: 'text',

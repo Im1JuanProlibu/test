@@ -32,8 +32,16 @@ export type Project = {
   cover: ImageKey;
   video?: VideoKey;
   accent: 'lime' | 'violet' | 'cream';
+  /** Industria a la que habla el caso (selector «Encuentra tu industria»). */
+  industry: { label: string; icon: IndustryIcon };
+  /** Promesa en una frase, para el selector de industria. */
+  pitch: string;
+  /** Lo que incluiría la web/marca de ese negocio (4 puntos). */
+  features: string[];
   blocks: ProjectBlock[];
 };
+
+export type IndustryIcon = 'restaurant' | 'bakery' | 'barber' | 'beauty' | 'office' | 'garage';
 
 export type Stage = {
   index: string;

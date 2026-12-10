@@ -44,3 +44,17 @@ test('los proyectos demostrativos están señalados', async ({ page }) => {
   await page.goto('/proyectos/brasa-sabanera');
   await expect(page.getByText('Proyecto demostrativo').first()).toBeVisible();
 });
+
+test('encuentra tu industria: cada opción lleva a su caso', async ({ page }) => {
+  await skipIntro(page);
+  await page.goto('/proyectos');
+  await waitReady(page);
+  const finder = page.locator('#tu-industria');
+  await finder.getByText('Taller automotriz').click();
+  await expect(finder.getByRole('heading', { level: 3 })).toHaveText('Torque');
+  await expect(finder.getByRole('link', { name: /Explorar mi próxima versión/ })).toHaveAttribute(
+    'href',
+    /\/proyectos\/torque$/,
+  );
+  await expect(finder.getByRole('radio', { name: 'Taller automotriz' })).toBeChecked();
+});

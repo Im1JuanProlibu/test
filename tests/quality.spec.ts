@@ -81,7 +81,10 @@ test('imágenes: placeholder mientras cargan y fundido al terminar', async ({ pa
   });
   await page.goto('/proyectos');
   await waitReady(page);
-  const lazy = page.locator('img.picture__img').last();
+  const lazy = page
+    .getByRole('region', { name: 'Listado de proyectos' })
+    .locator('img.picture__img')
+    .last();
   await lazy.scrollIntoViewIfNeeded();
   await expect(lazy).toHaveCSS('opacity', '0');
   await expect(lazy).toHaveAttribute('data-loaded', '', { timeout: 10_000 });
