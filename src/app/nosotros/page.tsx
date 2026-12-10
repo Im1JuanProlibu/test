@@ -7,7 +7,7 @@ import { PageHero } from '@/components/sections/page-hero';
 import { StatementMarquee } from '@/components/sections/statement-marquee';
 import { SectionLabel } from '@/components/ui/label';
 import { Picture } from '@/components/ui/picture';
-import { founders } from '@/data/founders';
+import { founders, teamIntro } from '@/data/founders';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -42,9 +42,9 @@ export default function AboutPage() {
       <PageHero
         index="04"
         label="Nosotros"
-        title="Dos perspectivas. Una misma visión."
+        title={teamIntro.title}
         tone="light"
-        intro="2.0 nace de la unión de dos miradas. Dos formas de pensar una marca, una misma convicción: toda marca tiene una versión mejor esperando ser construida."
+        intro={teamIntro.body}
       />
 
       <section className="on-light pb-(--space-section)" aria-labelledby="fundadores-title">

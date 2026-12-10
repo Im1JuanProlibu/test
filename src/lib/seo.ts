@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
+import { founders } from '@/data/founders';
 import { absoluteUrl } from '@/lib/utils';
 
 /** Metadata por página con Open Graph y Twitter Card coherentes. */
@@ -61,10 +62,7 @@ export function organizationJsonLd() {
     url: siteConfig.url,
     logo: `${siteConfig.url}/brand/logo-full-lime.svg`,
     image: `${siteConfig.url}/og.jpg`,
-    founder: [
-      { '@type': 'Person', name: 'Andrea' },
-      { '@type': 'Person', name: 'Juan' },
-    ],
+    founder: founders.map((f) => ({ '@type': 'Person', name: f.fullName, jobTitle: f.role })),
     knowsAbout: [
       'Estrategia de marca',
       'Branding',

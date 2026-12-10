@@ -44,11 +44,16 @@ export type Stage = {
 };
 
 export type Founder = {
+  /** Nombre corto (marca «by Andrea y Juan», textos alternativos). */
   name: string;
+  fullName: string;
+  /** Cargo completo, p. ej. «Cofundadora · Dirección Creativa y Diseño». */
   role: string;
   portrait: ImageKey;
   /** Retrato de banco de imágenes: se muestra la etiqueta "Retrato provisional". */
   placeholderPortrait: boolean;
-  /** Biografía real pendiente: no se inventan datos. */
+  /** Biografía escrita por la persona (null si aún no la hay: no se inventa). */
   bio: string | null;
+  /** Frase personal, sin comillas (se añaden al mostrarla). */
+  quote: string | null;
 };

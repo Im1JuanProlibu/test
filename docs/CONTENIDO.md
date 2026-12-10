@@ -54,15 +54,18 @@ Las rutas `/proyectos/<slug>` se generan solas (`generateStaticParams`).
 ## Fundadores (Andrea y Juan)
 
 `src/data/founders.ts`. Retratos **reales** (`assets-src/andrea.png` y
-`assets-src/juan.png`, blanco y negro, 3:4) y `bio: null` (no se inventaron
-biografías). Para cambiar una foto:
+`assets-src/juan.png`, blanco y negro, 3:4), nombre completo, cargo, biografía y
+frase personal escritos por ellos. El encabezado de la sección del equipo
+(«Dos mentes. Una misma visión.» + texto) está en `teamIntro`, en el mismo
+archivo, y se usa en el inicio y en `/nosotros`. Para cambiar una foto:
 
 1. Reemplaza el original en `assets-src/` (mejor en vertical 3:4, la sección
    recorta a esa proporción).
 2. Si cambia el nombre del archivo, actualiza `file` en `scripts/assets.manifest.mjs`
    (opcional: `credit: 'Nombre del fotógrafo'`).
 3. `pnpm assets:fetch --force` → genera AVIF/WebP y actualiza `ASSET_LICENSES.md`.
-4. Para añadir biografías, completa `bio` en `founders.ts`.
+4. Para cambiar textos, edita `fullName`, `role`, `bio` o `quote` en `founders.ts`
+   (la frase va sin comillas: se añaden al mostrarla).
 
 ## Imágenes y videos
 
