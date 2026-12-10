@@ -52,9 +52,9 @@ sector:
 | Torque         | Talleres automotrices                | `/proyectos/torque`         |
 
 El selector **«Encuentra tu industria»** (portada y `/proyectos`) sale de esos
-mismos objetos: `industry` (nombre e ícono de la opción), `pitch` (frase corta) y
-`features` (los 4 puntos con viñeta). Agregar un caso con esos campos agrega
-una opción al selector.
+mismos objetos: `industry` (nombre e ícono de la opción) y `pitch` (frase corta).
+Cada opción abre directamente el caso de esa industria; agregar un caso con esos
+campos agrega una opción al selector.
 
 Ninguna usa nombres ni datos de negocios reales (se verificó contra la lista de
 prospectos). Fotos de Unsplash y videos de Mixkit (ver `ASSET_LICENSES.md`).

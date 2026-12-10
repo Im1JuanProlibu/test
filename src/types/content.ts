@@ -34,10 +34,8 @@ export type Project = {
   accent: 'lime' | 'violet' | 'cream';
   /** Industria a la que habla el caso (selector «Encuentra tu industria»). */
   industry: { label: string; icon: IndustryIcon };
-  /** Promesa en una frase, para el selector de industria. */
+  /** Promesa en una frase (se muestra en la opción del selector de industria). */
   pitch: string;
-  /** Lo que incluiría la web/marca de ese negocio (4 puntos). */
-  features: string[];
   blocks: ProjectBlock[];
 };
 
