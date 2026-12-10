@@ -11,8 +11,9 @@ export const founders: Founder[] = [
     role: 'Cofundadora · Dirección Creativa y Diseño',
     portrait: 'portrait-andrea',
     placeholderPortrait: false,
-    bio: 'Originaria de Güicán, Boyacá, y estudiante de Medicina. Es el alma creativa de 2.0, apasionada por el diseño, la estética y los pequeños detalles que hacen la diferencia. Su curiosidad y sensibilidad le permiten transformar ideas en experiencias visuales con identidad y personalidad.',
-    quote: 'El diseño no solo debe verse bien, también debe hacerte sentir algo.',
+    bio: 'Originaria de Güicán, Boyacá, y estudiante de Medicina. Amante de la fotografía, el diseño y la estética, es el alma creativa de 2.0. Su sensibilidad visual, curiosidad y pasión por los pequeños detalles le permiten transformar ideas en experiencias visuales auténticas, memorables y con personalidad.',
+    quote:
+      'Encuentro belleza en los pequeños detalles e inspiración en cada mirada. Para mí, diseñar es transformar lo que vemos en algo que nos haga sentir.',
   },
   {
     name: 'Juan',
