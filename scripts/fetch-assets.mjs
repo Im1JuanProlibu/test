@@ -37,21 +37,35 @@ const media = { images: {}, videos: {} };
 for (const img of images) {
   const outBase = join(root, 'public/images', img.name);
   let meta = cache[img.name];
-  const key = img.file ?? img.id;
+  const key = img.file ? (img.quality === 'high' ? `${img.file}#high` : img.file) : img.id;
   const done = !force && meta?.id === key && (await exists(`${outBase}-1600.webp`));
   if (!done && img.file) {
     // Archivo propio (p. ej. retratos reales): se optimiza igual que el material de banco.
     const src = sharp(await readFile(join(root, img.file))).rotate();
     const { width, height } = await src.metadata();
+    // `quality: 'high'`: fotos propias de personas (piel, tela y negros profundos
+    // muestran bandas y bloques con la compresión estándar).
+    const high = img.quality === 'high';
     for (const w of WIDTHS) {
-      const r = src.clone().resize({ width: Math.min(w, width) });
-      await r.clone().webp({ quality: 78 }).toFile(`${outBase}-${w}.webp`);
-      await r.clone().avif({ quality: 55, effort: 4 }).toFile(`${outBase}-${w}.avif`);
+      let r = src.clone().resize({ width: Math.min(w, width), kernel: 'lanczos3' });
+      if (high && w < width) r = r.sharpen({ sigma: 0.5 });
+      await r
+        .clone()
+        .webp({ quality: high ? 90 : 78, smartSubsample: high })
+        .toFile(`${outBase}-${w}.webp`);
+      await r
+        .clone()
+        .avif({
+          quality: high ? 74 : 55,
+          effort: high ? 6 : 4,
+          chromaSubsampling: high ? '4:4:4' : '4:2:0',
+        })
+        .toFile(`${outBase}-${w}.avif`);
     }
     const tiny = await src.clone().resize(16).webp({ quality: 40 }).toBuffer();
     const { dominant } = await src.stats();
     meta = {
-      id: key,
+      id: high ? `${key}#high` : key,
       width,
       height,
       color: `#${[dominant.r, dominant.g, dominant.b].map((c) => c.toString(16).padStart(2, '0')).join('')}`,

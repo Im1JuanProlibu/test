@@ -5,6 +5,8 @@
  * Para usar un archivo propio en lugar de Unsplash, sustituye `id` por
  * `file: 'assets-src/mi-foto.jpg'` (ruta relativa al proyecto) y, si aplica,
  * `credit` y `license`. Ver docs/CONTENIDO.md.
+ * `quality: 'high'` (solo archivos propios) codifica con más calidad: para
+ * fotos de personas, donde la piel y los negros muestran bandas.
  */
 export const images = [
   // Proyectos demostrativos
@@ -36,11 +38,17 @@ export const images = [
   // Estudio y fundadores (retratos reales en assets-src/)
   { name: 'studio-night', id: 'QN1Sz74hVjg', usage: 'Nosotros — ambiente de estudio' },
   { name: 'studio-desk', id: 'OxU08SFhPbI', usage: 'Nosotros — detalle de trabajo' },
-  { name: 'portrait-andrea', file: 'assets-src/andrea.png', usage: 'Retrato de Andrea' },
-  { name: 'portrait-juan', file: 'assets-src/juan.png', usage: 'Retrato de Juan' },
+  {
+    name: 'portrait-andrea',
+    file: 'assets-src/andrea.png',
+    usage: 'Retrato de Andrea',
+    quality: 'high',
+  },
+  { name: 'portrait-juan', file: 'assets-src/juan.png', usage: 'Retrato de Juan', quality: 'high' },
   {
     name: 'team-together',
     file: 'assets-src/equipo.png',
+    quality: 'high',
     usage: 'Andrea y Juan, fundadores de 2.0',
   },
   // Texturas

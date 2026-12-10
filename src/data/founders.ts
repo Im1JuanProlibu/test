@@ -16,6 +16,7 @@ export const founders: Founder[] = [
       'Encuentro belleza en los pequeños detalles e inspiración en cada mirada. Para mí, diseñar es transformar lo que vemos en algo que nos haga sentir.',
     instagram: 'juliethandrea_1020',
     linkedin: null,
+    website: null,
   },
   {
     name: 'Juan',
@@ -27,6 +28,7 @@ export const founders: Founder[] = [
     quote: 'Detrás de cada gran idea hay un mundo de posibilidades por programar.',
     instagram: 'juanca.rincon',
     linkedin: 'juan-alaguna-1576bb21a',
+    website: 'https://im1juanr.github.io/Potafolio/',
   },
 ];
 
@@ -43,6 +45,7 @@ export const founderLinks = (f: Founder) =>
       text: 'Perfil',
       url: `https://www.linkedin.com/in/${f.linkedin}/`,
     },
+    f.website && { network: 'Portafolio', text: 'Sitio web', url: f.website },
   ].filter((l): l is { network: string; text: string; url: string } => Boolean(l));
 
 /** Encabezado de la sección del equipo (inicio y /nosotros). */

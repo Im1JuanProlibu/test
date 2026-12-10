@@ -66,7 +66,8 @@ archivo, y se usa en el inicio y en `/nosotros`. Para cambiar una foto:
 3. `pnpm assets:fetch --force` → genera AVIF/WebP y actualiza `ASSET_LICENSES.md`.
 4. Para cambiar textos, edita `fullName`, `role`, `bio` o `quote` en `founders.ts`
    (la frase va sin comillas: se añaden al mostrarla).
-5. `instagram` es el usuario sin @ y `linkedin` la parte tras `/in/` (los enlaces
+5. `instagram` es el usuario sin @, `linkedin` la parte tras `/in/` y `website`
+   la URL completa del portafolio personal (los enlaces
    se arman sin parámetros de rastreo; `null` si no hay).
 
 La foto de los dos juntos (`assets-src/equipo.png`, recurso `team-together`) va

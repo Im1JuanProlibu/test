@@ -242,7 +242,7 @@
     "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAsAA4BaJaQAAbINprjAAP70kiwiZO9eHu5yW+cFcWXomc8QzV4WVOFcaqisfHgi7NaeDMJSAAAA"
   },
   "portrait-andrea": {
-    "id": "assets-src/andrea.png",
+    "id": "assets-src/andrea.png#high#high",
     "width": 1086,
     "height": 1448,
     "color": "#080808",
@@ -255,7 +255,7 @@
     "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JaQAAW+urhjZvt2hAAP70JyO/Pvab0ORfeutbIRGHXn4buWsdAgEaz1N4C8qFsYJ+ai4wAAA="
   },
   "portrait-juan": {
-    "id": "assets-src/juan.png",
+    "id": "assets-src/juan.png#high#high",
     "width": 1122,
     "height": 1402,
     "color": "#080808",
@@ -279,7 +279,7 @@
     "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoQAAkAA4BaJaQAD4cxZymdc8agAP5NlcozXNwXun6+iDOX6ArJGssuZM3QK5bDLMQJ5RO/6vLN9rgzI8RWkc5zpPHpUVT0LgV06O6Osw5ZiYW2QOrDtZUE9gAAAA=="
   },
   "team-together": {
-    "id": "assets-src/equipo.png",
+    "id": "assets-src/equipo.png#high#high",
     "width": 1086,
     "height": 1448,
     "color": "#080808",

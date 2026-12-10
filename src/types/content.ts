@@ -60,4 +60,6 @@ export type Founder = {
   instagram: string | null;
   /** Perfil de LinkedIn: la parte tras /in/ (null si no hay). */
   linkedin: string | null;
+  /** Portafolio o sitio personal: URL completa (null si no hay). */
+  website: string | null;
 };
