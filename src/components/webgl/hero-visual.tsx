@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { useMediaQuery, useReducedMotion } from '@/hooks/use-media-query';
 import { completeTask, heroScene, registerTask } from '@/lib/app-state';
+import { withBase } from '@/lib/base-path';
 import { canUseWebGL } from '@/lib/webgl-support';
 
 const HeroScene = dynamic(() => import('./hero-scene'), { ssr: false });
@@ -61,7 +62,7 @@ export function HeroVisual({ observe }: { observe: React.RefObject<HTMLElement |
       {mode === 'fallback' && (
         // eslint-disable-next-line @next/next/no-img-element -- export estático
         <img
-          src="/images/hero-fallback.webp"
+          src={withBase('/images/hero-fallback.webp')}
           alt=""
           width={1600}
           height={1000}

@@ -1,6 +1,7 @@
 'use client';
 
 import { Check, LoaderCircle } from 'lucide-react';
+import Link from 'next/link';
 import Script from 'next/script';
 import { useId, useRef, useState } from 'react';
 import { siteConfig } from '@/config/site';
@@ -231,9 +232,9 @@ export function ContactForm({ tone = 'lime' }: { tone?: 'lime' | 'cream' }) {
           />
           <span>
             Acepto que 2.0 use estos datos para responder mi solicitud, según la{' '}
-            <a href="/privacidad" className="font-semibold underline underline-offset-4">
+            <Link href="/privacidad" className="font-semibold underline underline-offset-4">
               política de privacidad
-            </a>
+            </Link>
             .
           </span>
         </label>

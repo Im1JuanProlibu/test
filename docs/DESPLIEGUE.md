@@ -143,3 +143,21 @@ Assets es 25 MiB por archivo. Si en el futuro se publican videos largos:
 ```bash
 pnpm lint && pnpm typecheck && pnpm build && pnpm test
 ```
+
+## 6. GitHub Pages (vista previa pública)
+
+El repositorio incluye `.github/workflows/pages.yml`: cada push a `main`
+construye el sitio y lo publica en GitHub Pages
+(`https://<usuario>.github.io/<repositorio>/`).
+
+- Como sitio de proyecto vive bajo `/<repositorio>`. El workflow pasa ese
+  prefijo en `NEXT_PUBLIC_BASE_PATH` (y la URL en `NEXT_PUBLIC_SITE_URL`);
+  Next lo aplica a enlaces y `/_next/`, y `withBase()` (`src/lib/base-path.ts`)
+  a imágenes, videos y texturas. Sin la variable (Cloudflare, dominio propio)
+  no hay prefijo.
+- Requisito único: _Settings → Pages → Source: GitHub Actions_.
+- **Limitación:** GitHub Pages solo sirve archivos estáticos; no ejecuta el
+  Worker, así que el formulario de contacto muestra su mensaje de error. Para
+  que envíe, despliega en Cloudflare (secciones 1–3).
+- Para probar el build con prefijo en local:
+  `NEXT_PUBLIC_BASE_PATH=/test pnpm build` y sirve `out/` bajo `/test`.

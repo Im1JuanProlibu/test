@@ -14,6 +14,7 @@ import { LogoMark } from '@/components/brand/logo';
 import { mainNav, legalNav } from '@/config/navigation';
 import { duration } from '@/config/motion';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
+import { withBase } from '@/lib/base-path';
 import { getLenis, scrollToTop, startScroll, stopScroll } from '@/lib/scroll';
 
 type TransitionContextValue = {
@@ -82,8 +83,11 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
 
   const navigate = useCallback(
     (href: string) => {
-      const url = new URL(href, window.location.href);
-      const samePath = url.pathname === window.location.pathname;
+      // `url` va SIN prefijo (router.push lo añade); la comparación con la
+      // barra de direcciones sí lo necesita (GitHub Pages sirve bajo /<repo>).
+      const url = new URL(href, window.location.origin);
+      const trim = (p: string) => p.replace(/\/+$/, '') || '/';
+      const samePath = trim(withBase(url.pathname)) === trim(window.location.pathname);
 
       if (samePath) {
         if (url.hash) {

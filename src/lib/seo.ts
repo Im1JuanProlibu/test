@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
+import { absoluteUrl } from '@/lib/utils';
 
 /** Metadata por página con Open Graph y Twitter Card coherentes. */
 export function pageMetadata({
@@ -19,21 +20,29 @@ export function pageMetadata({
   return {
     title: fullTitle,
     description,
-    alternates: { canonical: path },
+    // URLs absolutas: funcionan igual con o sin prefijo de ruta (GitHub Pages)
+    alternates: { canonical: absoluteUrl(siteConfig.url, path) },
     openGraph: {
       type: 'website',
       locale: siteConfig.locale,
-      url: path,
+      url: absoluteUrl(siteConfig.url, path),
       siteName: siteConfig.fullName,
       title: fullTitle,
       description,
-      images: [{ url: image, width: 1200, height: 630, alt: siteConfig.fullName }],
+      images: [
+        {
+          url: absoluteUrl(siteConfig.url, image),
+          width: 1200,
+          height: 630,
+          alt: siteConfig.fullName,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: fullTitle,
       description,
-      images: [image],
+      images: [absoluteUrl(siteConfig.url, image)],
     },
   };
 }

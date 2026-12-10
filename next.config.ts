@@ -8,8 +8,12 @@ import type { NextConfig } from 'next';
  * Nota: Cache Components y Partial Prefetching no son compatibles con
  * `output: 'export'` (ver node_modules/next/dist/docs/app/guides/static-exports.md).
  */
+// GitHub Pages (sitio de proyecto) sirve el sitio bajo /<repositorio>.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/$/, '') || undefined;
+
 const nextConfig: NextConfig = {
   output: 'export',
+  basePath,
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
