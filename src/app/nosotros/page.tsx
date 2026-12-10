@@ -82,7 +82,7 @@ export default function AboutPage() {
                   <div className="h-full w-full">
                     <Picture
                       image="team-together"
-                      alt="Andrea y Juan, fundadores de 2.0, juntos"
+                      alt="Andrea y Juan, fundadores de 2.0, juntos con buzos de la marca"
                       sizes="(min-width: 1024px) 38vw, 92vw"
                       className="h-full w-full"
                       imgClassName="grayscale"

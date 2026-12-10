@@ -15,20 +15,35 @@ export const founders: Founder[] = [
     quote:
       'Encuentro belleza en los pequeños detalles e inspiración en cada mirada. Para mí, diseñar es transformar lo que vemos en algo que nos haga sentir.',
     instagram: 'juliethandrea_1020',
+    linkedin: null,
   },
   {
     name: 'Juan',
-    fullName: 'Juan Camilo Alguna',
+    fullName: 'Juan Camilo Alaguna',
     role: 'Cofundador · Dirección Tecnológica y Desarrollo',
     portrait: 'portrait-juan',
     placeholderPortrait: false,
     bio: 'Originario de Suesca, Cundinamarca, e ingeniero en Multimedia. Es la mente tecnológica detrás de 2.0, quien convierte las ideas creativas en experiencias digitales que cobran vida. Apasionado por la innovación, encuentra en cada desafío una oportunidad para crear, experimentar y hacer posible lo que imaginamos.',
     quote: 'Detrás de cada gran idea hay un mundo de posibilidades por programar.',
     instagram: 'juanca.rincon',
+    linkedin: 'juan-alaguna-1576bb21a',
   },
 ];
 
-export const instagramUrl = (user: string) => `https://www.instagram.com/${user}/`;
+/** Redes personales de un fundador, listas para enlazar (sin parámetros de rastreo). */
+export const founderLinks = (f: Founder) =>
+  [
+    f.instagram && {
+      network: 'Instagram',
+      text: `@${f.instagram}`,
+      url: `https://www.instagram.com/${f.instagram}/`,
+    },
+    f.linkedin && {
+      network: 'LinkedIn',
+      text: 'Perfil',
+      url: `https://www.linkedin.com/in/${f.linkedin}/`,
+    },
+  ].filter((l): l is { network: string; text: string; url: string } => Boolean(l));
 
 /** Encabezado de la sección del equipo (inicio y /nosotros). */
 export const teamIntro = {

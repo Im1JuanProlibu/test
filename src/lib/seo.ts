@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
-import { founders, instagramUrl } from '@/data/founders';
+import { founderLinks, founders } from '@/data/founders';
 import { absoluteUrl } from '@/lib/utils';
 
 /** Metadata por página con Open Graph y Twitter Card coherentes. */
@@ -66,7 +66,7 @@ export function organizationJsonLd() {
       '@type': 'Person',
       name: f.fullName,
       jobTitle: f.role,
-      ...(f.instagram && { sameAs: [instagramUrl(f.instagram)] }),
+      sameAs: founderLinks(f).map((l) => l.url),
     })),
     knowsAbout: [
       'Estrategia de marca',

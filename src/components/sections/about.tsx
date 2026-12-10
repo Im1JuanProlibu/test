@@ -5,7 +5,7 @@ import { ButtonLink } from '@/components/ui/button';
 import { SectionLabel } from '@/components/ui/label';
 import { Picture } from '@/components/ui/picture';
 import { ArrowUpRight } from 'lucide-react';
-import { founders, instagramUrl, teamIntro } from '@/data/founders';
+import { founderLinks, founders, teamIntro } from '@/data/founders';
 import { cn } from '@/lib/utils';
 import type { Founder } from '@/types/content';
 
@@ -52,18 +52,24 @@ export function FounderPortrait({
             <p className="font-semibold text-balance">«{founder.quote}»</p>
           </blockquote>
         )}
-        {founder.instagram && (
-          <a
-            href={instagramUrl(founder.instagram)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="label mt-6 inline-flex items-center gap-2 border-b border-current/30 pb-1 opacity-80 transition-opacity hover:opacity-100"
-            data-cursor="link"
-          >
-            Instagram · @{founder.instagram}
-            <ArrowUpRight className="size-3.5" strokeWidth={2} aria-hidden="true" />
-            <span className="visually-hidden"> (se abre en una pestaña nueva)</span>
-          </a>
+        {founderLinks(founder).length > 0 && (
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+            {founderLinks(founder).map((link) => (
+              <li key={link.network}>
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="label inline-flex items-center gap-2 border-b border-current/30 pb-1 opacity-80 transition-opacity hover:opacity-100"
+                  data-cursor="link"
+                >
+                  {link.network} · {link.text}
+                  <ArrowUpRight className="size-3.5" strokeWidth={2} aria-hidden="true" />
+                  <span className="visually-hidden"> (se abre en una pestaña nueva)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         )}
       </figcaption>
     </figure>

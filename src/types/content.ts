@@ -58,4 +58,6 @@ export type Founder = {
   quote: string | null;
   /** Usuario de Instagram personal, sin @ (null si no hay). */
   instagram: string | null;
+  /** Perfil de LinkedIn: la parte tras /in/ (null si no hay). */
+  linkedin: string | null;
 };
