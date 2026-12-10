@@ -1,23 +1,22 @@
 import type { Founder } from '@/types/content';
 
 /**
- * Fundadores. Los retratos son PROVISIONALES (banco de imágenes) y las
- * biografías están pendientes: reemplazar `portrait` por la foto real
- * (añadirla al manifiesto de recursos) y completar `bio`.
+ * Fundadores. Retratos reales (`assets-src/`, optimizados con
+ * `pnpm assets:fetch`). Las biografías están pendientes: completar `bio`.
  */
 export const founders: Founder[] = [
   {
     name: 'Andrea',
     role: 'Cofundadora',
     portrait: 'portrait-andrea',
-    placeholderPortrait: true,
+    placeholderPortrait: false,
     bio: null,
   },
   {
     name: 'Juan',
     role: 'Cofundador',
     portrait: 'portrait-juan',
-    placeholderPortrait: true,
+    placeholderPortrait: false,
     bio: null,
   },
 ];

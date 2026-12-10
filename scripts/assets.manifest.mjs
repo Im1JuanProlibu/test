@@ -33,15 +33,11 @@ export const images = [
     id: '3cct2HPsNbA',
     usage: 'Servicio — Experiencias interactivas',
   },
-  // Estudio y fundadores (retratos provisionales)
+  // Estudio y fundadores (retratos reales en assets-src/)
   { name: 'studio-night', id: 'QN1Sz74hVjg', usage: 'Nosotros — ambiente de estudio' },
   { name: 'studio-desk', id: 'OxU08SFhPbI', usage: 'Nosotros — detalle de trabajo' },
-  {
-    name: 'portrait-andrea',
-    id: 'A_1xdHndhbs',
-    usage: 'Retrato PROVISIONAL de Andrea (reemplazar)',
-  },
-  { name: 'portrait-juan', id: 'uZD3ROCizqQ', usage: 'Retrato PROVISIONAL de Juan (reemplazar)' },
+  { name: 'portrait-andrea', file: 'assets-src/andrea.png', usage: 'Retrato de Andrea' },
+  { name: 'portrait-juan', file: 'assets-src/juan.png', usage: 'Retrato de Juan' },
   // Texturas
   { name: 'texture-chrome', id: 'Pu8TpkTVJzI', usage: 'Textura cromada — fondos y transiciones' },
 ];

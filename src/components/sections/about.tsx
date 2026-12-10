@@ -52,7 +52,7 @@ export function FounderPortrait({
 
 /**
  * 06 — Nosotros: "DOS PERSPECTIVAS. UNA MISMA VISIÓN."
- * Retratos provisionales claramente señalados; sin biografías ni credenciales
+ * Retratos reales de Andrea y Juan; sin biografías ni credenciales
  * inventadas. Los retratos se desplazan a distinta velocidad (parallax).
  */
 export function About() {

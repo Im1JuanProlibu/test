@@ -204,9 +204,8 @@ ${rows.join('\n')}
   Ninguna foto contiene marcas de agua.
 - **Mixkit Stock Video Free License**: uso comercial gratuito en proyectos, sin atribución.
   No permite redistribuir los clips como recursos independientes.
-- Los retratos de \`portrait-andrea\` y \`portrait-juan\` son **personas ajenas a la
-  agencia**: se muestran con la etiqueta "Retrato provisional" y deben reemplazarse
-  por fotografías reales de los fundadores.
+- Los retratos de \`portrait-andrea\` y \`portrait-juan\` son fotografías reales de los
+  fundadores, aportadas por ellos (\`assets-src/\`).
 
 ## Identidad de marca
 

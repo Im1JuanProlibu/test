@@ -64,10 +64,6 @@ export default function AboutPage() {
               </div>
             </Parallax>
           </div>
-          <p className="mt-16 max-w-xl text-sm text-muted-light">
-            Retratos provisionales de banco de imágenes. Las fotografías y biografías reales de
-            Andrea y Juan se incorporarán aquí (ver <code>docs/CONTENIDO.md</code>).
-          </p>
         </div>
       </section>
 

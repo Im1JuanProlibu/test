@@ -242,26 +242,30 @@
     "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAsAA4BaJaQAAbINprjAAP70kiwiZO9eHu5yW+cFcWXomc8QzV4WVOFcaqisfHgi7NaeDMJSAAAA"
   },
   "portrait-andrea": {
-    "id": "A_1xdHndhbs",
-    "width": 1600,
-    "height": 2341,
-    "color": "#262626",
-    "alt": "",
-    "author": "Vitaliy Shevchenko",
-    "authorUrl": "https://unsplash.com/@vitaliyshev89",
-    "url": "https://unsplash.com/photos/A_1xdHndhbs",
-    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABwAwCdASoQABcAPu1iqU2ppaOiMAgBMB2JaQAD4ioN/qtWN4AA/vKY5bTjwDnLuZWHvtAUvMTMnbGo+wS/DPll0QAAAA=="
+    "id": "assets-src/andrea.png",
+    "width": 1086,
+    "height": 1448,
+    "color": "#080808",
+    "alt": "Retrato de Andrea",
+    "author": "2.0 by Andrea y Juan",
+    "authorUrl": "",
+    "url": "assets-src/andrea.png",
+    "license": "Propiedad de 2.0",
+    "own": true,
+    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JaQAAW+urhjZvt2hAAP70JyO/Pvab0ORfeutbIRGHXn4buWsdAgEaz1N4C8qFsYJ+ai4wAAA="
   },
   "portrait-juan": {
-    "id": "uZD3ROCizqQ",
-    "width": 1600,
-    "height": 1999,
-    "color": "#262626",
-    "alt": "",
-    "author": "Nik Bagherzadegan",
-    "authorUrl": "https://unsplash.com/@nik_brz",
-    "url": "https://unsplash.com/photos/uZD3ROCizqQ",
-    "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAgCdASoQABQAPu1iqU2ppaQiMAgBMB2JaQAAeyAA/vEMFh4kp3Vk83wAAA=="
+    "id": "assets-src/juan.png",
+    "width": 1122,
+    "height": 1402,
+    "color": "#080808",
+    "alt": "Retrato de Juan",
+    "author": "2.0 by Andrea y Juan",
+    "authorUrl": "",
+    "url": "assets-src/juan.png",
+    "license": "Propiedad de 2.0",
+    "own": true,
+    "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoQABQAPu1krU6ppaSiMAgBMB2JaQAAW+vlOfnFCvtOolRAAP70G/wg33dzCsIlq2KYbYMtK6yYaX/wrvqe0YbvHV5D3XgyMUswrf6+vLGvSzo153BNjhkQBqVAAAAA"
   },
   "texture-chrome": {
     "id": "Pu8TpkTVJzI",
