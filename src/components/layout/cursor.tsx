@@ -10,10 +10,33 @@ const LABELS: Partial<Record<CursorState, string>> = {
   drag: 'Arrastra',
 };
 
+const LIME = [200, 255, 0];
+
+/**
+ * ¿El fondo visible bajo el puntero es neón? Recorre la pila de pintado en ese
+ * punto (incluye capas decorativas que no son ancestros, como las del menú) y
+ * se queda con el primer fondo opaco. Imágenes, video, canvas y fondos con
+ * imagen cortan la búsqueda: sobre ellos el cursor conserva su color.
+ */
+function limeAt(x: number, y: number) {
+  for (const node of document.elementsFromPoint(x, y)) {
+    if (node.matches('img, video, canvas, picture')) return false;
+    const style = getComputedStyle(node);
+    if (style.backgroundImage !== 'none') return false;
+    const m = style.backgroundColor.match(/[\d.]+/g);
+    if (!m) continue;
+    const [r, g, b, a = 1] = m.map(Number);
+    if (a < 0.5 || Number(style.opacity) < 0.5) continue;
+    return Math.abs(r - LIME[0]) + Math.abs(g - LIME[1]) + Math.abs(b - LIME[2]) < 90;
+  }
+  return false;
+}
+
 /**
  * Cursor inspirado en el cuadro verde de la marca.
  * Estados por atributo `data-cursor` en el elemento bajo el puntero:
- * link · view ("VER PROYECTO") · drag · text · hide. Solo con puntero fino;
+ * link · view ("VER PROYECTO") · drag · text · hide. Sobre fondos neón pasa a
+ * negro (`data-tone="dark"`) para no perderse. Solo con puntero fino;
  * en táctil y con movimiento reducido se mantiene el cursor nativo.
  */
 export function Cursor() {
@@ -34,6 +57,22 @@ export function Cursor() {
     const yTo = gsap.quickTo(el, 'y', { duration: 0.35, ease: 'power3.out' });
     let current: CursorState = 'default';
     let visible = false;
+    let px = -1;
+    let py = -1;
+    let toneRaf = 0;
+
+    // Tono según el fondo: al mover, al hacer scroll y mientras algo se anima
+    // bajo un puntero quieto (menú, transiciones), con un sondeo ligero.
+    const checkTone = () => {
+      toneRaf = 0;
+      if (px < 0) return;
+      const dark = limeAt(px, py);
+      if ((el.dataset.tone === 'dark') !== dark) el.dataset.tone = dark ? 'dark' : 'light';
+    };
+    const queueTone = () => {
+      if (!toneRaf) toneRaf = requestAnimationFrame(checkTone);
+    };
+    const poll = window.setInterval(() => visible && queueTone(), 250);
 
     const apply = (state: CursorState) => {
       if (state === current) return;
@@ -76,8 +115,11 @@ export function Cursor() {
         gsap.set(el, { x: e.clientX, y: e.clientY });
         gsap.to(el, { autoAlpha: current === 'hide' ? 0 : 1, duration: 0.3 });
       }
-      xTo(e.clientX);
-      yTo(e.clientY);
+      px = e.clientX;
+      py = e.clientY;
+      xTo(px);
+      yTo(py);
+      queueTone();
     };
     const over = (e: PointerEvent) => apply(resolve(e.target));
     const leave = () => {
@@ -88,6 +130,7 @@ export function Cursor() {
     const up = () => gsap.to(el, { scale: 1, duration: 0.4, ease: 'elastic.out(1, 0.5)' });
 
     window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('scroll', queueTone, { passive: true });
     document.addEventListener('pointerover', over, { passive: true });
     document.documentElement.addEventListener('pointerleave', leave);
     window.addEventListener('pointerdown', down);
@@ -96,6 +139,9 @@ export function Cursor() {
     return () => {
       document.documentElement.classList.remove('has-custom-cursor');
       window.removeEventListener('pointermove', move);
+      window.removeEventListener('scroll', queueTone);
+      window.clearInterval(poll);
+      cancelAnimationFrame(toneRaf);
       document.removeEventListener('pointerover', over);
       document.documentElement.removeEventListener('pointerleave', leave);
       window.removeEventListener('pointerdown', down);
@@ -108,11 +154,12 @@ export function Cursor() {
       ref={dot}
       aria-hidden="true"
       data-state="default"
-      className="cursor pointer-events-none fixed top-0 left-0 z-(--z-cursor) flex size-3 items-center justify-center bg-lime opacity-0 mix-blend-normal"
+      data-tone="light"
+      className="cursor pointer-events-none fixed top-0 left-0 z-(--z-cursor) flex size-3 items-center justify-center opacity-0"
     >
       <span
         ref={label}
-        className="label invisible px-2 text-center text-[0.62rem] leading-tight font-bold text-black"
+        className="label invisible px-2 text-center text-[0.62rem] leading-tight font-bold"
       />
     </div>
   );

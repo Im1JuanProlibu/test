@@ -427,9 +427,31 @@ html[data-loading='true'] .cursor {
 }
 
 /* Cursor: estado "link" como contorno, "view/drag" como placa con texto */
+.cursor {
+  --cursor-ink: var(--c-lime);
+  --cursor-text: var(--c-black);
+  /* Contorno fino: separa el cursor de textos o detalles neón sobre fondo oscuro */
+  --cursor-edge: 0 0 0 1px rgb(0 0 0 / 0.6);
+  background: var(--cursor-ink);
+  box-shadow: var(--cursor-edge);
+  transition:
+    background-color 0.25s,
+    box-shadow 0.25s;
+}
+/* Sobre fondos neón el cursor se invierte a negro para no perderse */
+.cursor[data-tone='dark'] {
+  --cursor-ink: var(--c-black);
+  --cursor-text: var(--c-lime);
+  --cursor-edge: 0 0 0 0 transparent;
+}
+.cursor > span {
+  color: var(--cursor-text);
+}
 .cursor[data-state='link'] {
   background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--c-lime);
+  box-shadow:
+    inset 0 0 0 1.5px var(--cursor-ink),
+    var(--cursor-edge);
 }
 .cursor[data-state='view'],
 .cursor[data-state='drag'] {

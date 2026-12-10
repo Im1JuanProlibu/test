@@ -160,3 +160,30 @@ test('cargas en píxeles: transición por bloques e imágenes reveladas al entra
   expect(masked).toBe(0);
   expect(errors, errors.join('\n')).toEqual([]);
 });
+
+test('cursor: se vuelve negro sobre fondos neón y vuelve al verde fuera', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'el cursor propio solo existe con puntero fino');
+  await skipIntro(page);
+  await page.goto('/');
+  await waitReady(page);
+  const cursor = page.locator('.cursor');
+  await page.mouse.move(700, 500, { steps: 3 });
+  await expect(cursor).toHaveAttribute('data-tone', 'light');
+
+  const contact = page.locator('section.bg-lime').first();
+  await contact.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(800);
+  const box = (await contact.boundingBox())!;
+  await page.mouse.move(box.x + 200, Math.max(box.y, 0) + 160, { steps: 3 });
+  await expect(cursor).toHaveAttribute('data-tone', 'dark');
+  await expect
+    .poll(() => cursor.evaluate((el) => getComputedStyle(el).backgroundColor))
+    .not.toBe('rgb(200, 255, 0)');
+
+  // Sin mover el ratón: el scroll saca el neón de debajo del puntero
+  await page.mouse.wheel(0, -1600);
+  await expect(cursor).toHaveAttribute('data-tone', 'light', { timeout: 4000 });
+});

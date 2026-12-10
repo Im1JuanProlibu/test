@@ -111,6 +111,14 @@ muestran solo el póster.
   La detección (`src/lib/webgl-support.ts`) se hace una sola vez por visita y
   también decide si se activa el efecto WebGL al pasar por los servicios.
 
+## Cursor
+
+Cuadro neón de 12 px (rombo en enlaces, cartela «Ver proyecto» en tarjetas).
+Sobre fondos neón —contacto, franja del marquee, menú, botones neón— pasa a
+**negro** (`data-tone="dark"`): detecta el fondo real bajo el puntero al
+mover, al hacer scroll y mientras algo se anima debajo. En los demás fondos
+lleva un contorno oscuro fino para no perderse sobre textos o detalles neón.
+
 ## Carga y estabilidad visual
 
 **Todas las cargas hablan el idioma del preloader (píxeles cuadrados):**
@@ -176,7 +184,7 @@ Notas honestas sobre estas cifras:
 
 ## Pruebas automáticas
 
-`pnpm test` (Playwright, 53 pruebas, escritorio + Pixel 7): todas las rutas
+`pnpm test` (Playwright, 54 pruebas, escritorio + Pixel 7): todas las rutas
 cargan sin errores de consola/hidratación, metadatos y canonical presentes,
 404, sitemap/robots/JSON-LD, preloader una vez por sesión, menú (foco y
 Escape), navegación con transición, validación accesible del formulario,
