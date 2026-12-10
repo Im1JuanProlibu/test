@@ -76,18 +76,25 @@ export default function AboutPage() {
             <SplitReveal as="h2" id="valores-title" className="t-h1">
               Una agencia pensada como un sistema que evoluciona.
             </SplitReveal>
-            <div className="chamfer relative mt-12 aspect-[4/3] overflow-hidden bg-graphite">
-              <Parallax speed={0.08} scale={[1.2, 1.02]} className="absolute inset-0">
-                <div className="h-full w-full">
-                  <Picture
-                    image="studio-night"
-                    alt=""
-                    sizes="(min-width: 1024px) 38vw, 92vw"
-                    className="h-full w-full"
-                  />
-                </div>
-              </Parallax>
-            </div>
+            <figure className="mt-12">
+              <div className="chamfer relative aspect-[4/5] overflow-hidden bg-graphite">
+                <Parallax speed={0.08} scale={[1.12, 1.02]} className="absolute inset-0">
+                  <div className="h-full w-full">
+                    <Picture
+                      image="team-together"
+                      alt="Andrea y Juan, fundadores de 2.0, juntos"
+                      sizes="(min-width: 1024px) 38vw, 92vw"
+                      className="h-full w-full"
+                      imgClassName="grayscale"
+                    />
+                  </div>
+                </Parallax>
+              </div>
+              <figcaption className="label mt-4 flex items-center gap-3 text-muted">
+                <span className="size-2 bg-lime" aria-hidden="true" />
+                Andrea y Juan · 2.0
+              </figcaption>
+            </figure>
           </div>
           <Reveal as="ol" items="li" className="flex flex-col lg:col-span-6 lg:col-start-7">
             {values.map((v, i) => (

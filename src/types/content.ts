@@ -56,4 +56,6 @@ export type Founder = {
   bio: string | null;
   /** Frase personal, sin comillas (se añaden al mostrarla). */
   quote: string | null;
+  /** Usuario de Instagram personal, sin @ (null si no hay). */
+  instagram: string | null;
 };

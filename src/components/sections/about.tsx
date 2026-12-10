@@ -4,7 +4,8 @@ import { SplitReveal } from '@/components/motion/split-reveal';
 import { ButtonLink } from '@/components/ui/button';
 import { SectionLabel } from '@/components/ui/label';
 import { Picture } from '@/components/ui/picture';
-import { founders, teamIntro } from '@/data/founders';
+import { ArrowUpRight } from 'lucide-react';
+import { founders, instagramUrl, teamIntro } from '@/data/founders';
 import { cn } from '@/lib/utils';
 import type { Founder } from '@/types/content';
 
@@ -50,6 +51,19 @@ export function FounderPortrait({
             <span className="mt-[0.45em] size-2.5 shrink-0 bg-violet" aria-hidden="true" />
             <p className="font-semibold text-balance">«{founder.quote}»</p>
           </blockquote>
+        )}
+        {founder.instagram && (
+          <a
+            href={instagramUrl(founder.instagram)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="label mt-6 inline-flex items-center gap-2 border-b border-current/30 pb-1 opacity-80 transition-opacity hover:opacity-100"
+            data-cursor="link"
+          >
+            Instagram · @{founder.instagram}
+            <ArrowUpRight className="size-3.5" strokeWidth={2} aria-hidden="true" />
+            <span className="visually-hidden"> (se abre en una pestaña nueva)</span>
+          </a>
         )}
       </figcaption>
     </figure>

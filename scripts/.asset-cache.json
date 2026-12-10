@@ -277,5 +277,18 @@
     "authorUrl": "https://unsplash.com/@loganvoss",
     "url": "https://unsplash.com/photos/Pu8TpkTVJzI",
     "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoQAAkAA4BaJaQAD4cxZymdc8agAP5NlcozXNwXun6+iDOX6ArJGssuZM3QK5bDLMQJ5RO/6vLN9rgzI8RWkc5zpPHpUVT0LgV06O6Osw5ZiYW2QOrDtZUE9gAAAA=="
+  },
+  "team-together": {
+    "id": "assets-src/equipo.png",
+    "width": 1086,
+    "height": 1448,
+    "color": "#080808",
+    "alt": "Andrea y Juan, fundadores de 2.0",
+    "author": "2.0 by Andrea y Juan",
+    "authorUrl": "",
+    "url": "assets-src/equipo.png",
+    "license": "Propiedad de 2.0",
+    "own": true,
+    "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoQABUAPu1mqk2ppaQiMAgBMB2JaQAAW+oK9oy0aDrawAD+9Bv+RrNNwIU3Yl1f6SAJhHziy7y6o1hui3pRXJsck8ssnIKlKcKfM6AAAAA="
   }
 }

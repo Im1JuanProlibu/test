@@ -14,6 +14,7 @@ export const founders: Founder[] = [
     bio: 'Originaria de Güicán, Boyacá, y estudiante de Medicina. Amante de la fotografía, el diseño y la estética, es el alma creativa de 2.0. Su sensibilidad visual, curiosidad y pasión por los pequeños detalles le permiten transformar ideas en experiencias visuales auténticas, memorables y con personalidad.',
     quote:
       'Encuentro belleza en los pequeños detalles e inspiración en cada mirada. Para mí, diseñar es transformar lo que vemos en algo que nos haga sentir.',
+    instagram: 'juliethandrea_1020',
   },
   {
     name: 'Juan',
@@ -23,8 +24,11 @@ export const founders: Founder[] = [
     placeholderPortrait: false,
     bio: 'Originario de Suesca, Cundinamarca, e ingeniero en Multimedia. Es la mente tecnológica detrás de 2.0, quien convierte las ideas creativas en experiencias digitales que cobran vida. Apasionado por la innovación, encuentra en cada desafío una oportunidad para crear, experimentar y hacer posible lo que imaginamos.',
     quote: 'Detrás de cada gran idea hay un mundo de posibilidades por programar.',
+    instagram: 'juanca.rincon',
   },
 ];
+
+export const instagramUrl = (user: string) => `https://www.instagram.com/${user}/`;
 
 /** Encabezado de la sección del equipo (inicio y /nosotros). */
 export const teamIntro = {

@@ -264,6 +264,17 @@
       "color": "#080808",
       "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoQABQAPu1krU6ppaSiMAgBMB2JaQAAW+vlOfnFCvtOolRAAP70G/wg33dzCsIlq2KYbYMtK6yYaX/wrvqe0YbvHV5D3XgyMUswrf6+vLGvSzo153BNjhkQBqVAAAAA"
     },
+    "team-together": {
+      "src": "/images/team-together",
+      "widths": [
+        800,
+        1600
+      ],
+      "width": 1086,
+      "height": 1448,
+      "color": "#080808",
+      "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoQABUAPu1mqk2ppaQiMAgBMB2JaQAAW+oK9oy0aDrawAD+9Bv+RrNNwIU3Yl1f6SAJhHziy7y6o1hui3pRXJsck8ssnIKlKcKfM6AAAAA="
+    },
     "texture-chrome": {
       "src": "/images/texture-chrome",
       "widths": [

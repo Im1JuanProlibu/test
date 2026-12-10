@@ -38,6 +38,11 @@ export const images = [
   { name: 'studio-desk', id: 'OxU08SFhPbI', usage: 'Nosotros — detalle de trabajo' },
   { name: 'portrait-andrea', file: 'assets-src/andrea.png', usage: 'Retrato de Andrea' },
   { name: 'portrait-juan', file: 'assets-src/juan.png', usage: 'Retrato de Juan' },
+  {
+    name: 'team-together',
+    file: 'assets-src/equipo.png',
+    usage: 'Andrea y Juan, fundadores de 2.0',
+  },
   // Texturas
   { name: 'texture-chrome', id: 'Pu8TpkTVJzI', usage: 'Textura cromada — fondos y transiciones' },
 ];
