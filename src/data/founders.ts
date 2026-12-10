@@ -17,6 +17,7 @@ export const founders: Founder[] = [
     instagram: 'juliethandrea_1020',
     linkedin: null,
     website: null,
+    vsco: 'juliethandreacarre',
   },
   {
     name: 'Juan',
@@ -29,6 +30,7 @@ export const founders: Founder[] = [
     instagram: 'juanca.rincon',
     linkedin: 'juan-alaguna-1576bb21a',
     website: 'https://im1juanr.github.io/Potafolio/',
+    vsco: null,
   },
 ];
 
@@ -44,6 +46,11 @@ export const founderLinks = (f: Founder) =>
       network: 'LinkedIn',
       text: 'Perfil',
       url: `https://www.linkedin.com/in/${f.linkedin}/`,
+    },
+    f.vsco && {
+      network: 'VSCO',
+      text: 'Fotografía',
+      url: `https://vsco.co/${f.vsco}/gallery`,
     },
     f.website && { network: 'Portafolio', text: 'Sitio web', url: f.website },
   ].filter((l): l is { network: string; text: string; url: string } => Boolean(l));

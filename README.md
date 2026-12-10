@@ -78,7 +78,7 @@ docs/               LOGO, CONTENIDO, DESPLIEGUE, DIRECCION-DE-ARTE
 
 ## Estado del contenido
 
-- **Proyectos:** los 6 casos son **demostrativos** (marcados como tales en todo el sitio).
+- **Proyectos:** los 6 casos son **demostrativos**, marcas ficticias por industria (restaurante, panadería, barbería, salón de belleza, contadores, taller), marcados como tales en todo el sitio.
 - **Fotos de Andrea y Juan:** retratos reales (`assets-src/`).
 - **Biografías, correo, WhatsApp y redes:** no se inventaron; se muestran como "por configurar" hasta definir las variables de entorno.
 - **Política de privacidad:** plantilla para revisar con un asesor legal.

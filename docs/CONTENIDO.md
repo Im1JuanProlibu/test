@@ -38,6 +38,22 @@ título, frase corta, descripción, entregables e imagen.
 `src/data/projects.ts`. Los 6 actuales son **demostrativos** (`demo: true`): se
 marcan con la etiqueta "Demo" en tarjetas, índice, caso de estudio y OG.
 
+Son marcas **ficticias** por industria, pensadas para los sectores de los
+prospectos (Bogotá, Sabana y Tunja), para enviar a cada prospecto el caso de su
+sector:
+
+| Caso           | Industria                            | Enlace                      |
+| -------------- | ------------------------------------ | --------------------------- |
+| Brasa Sabanera | Restaurantes campestres y asaderos   | `/proyectos/brasa-sabanera` |
+| Miga           | Panaderías, pastelerías y cafés      | `/proyectos/miga`           |
+| Filo           | Barberías                            | `/proyectos/filo`           |
+| Raíz           | Peluquerías, uñas y estética         | `/proyectos/raiz`           |
+| Cifra          | Contadores y servicios profesionales | `/proyectos/cifra`          |
+| Torque         | Talleres automotrices                | `/proyectos/torque`         |
+
+Ninguna usa nombres ni datos de negocios reales (se verificó contra la lista de
+prospectos). Fotos de Unsplash y videos de Mixkit (ver `ASSET_LICENSES.md`).
+
 Para publicar un proyecto real:
 
 1. Copia un objeto, cambia `slug`, `title`, `client`, `year`, `category`,
@@ -66,7 +82,7 @@ archivo, y se usa en el inicio y en `/nosotros`. Para cambiar una foto:
 3. `pnpm assets:fetch --force` → genera AVIF/WebP y actualiza `ASSET_LICENSES.md`.
 4. Para cambiar textos, edita `fullName`, `role`, `bio` o `quote` en `founders.ts`
    (la frase va sin comillas: se añaden al mostrarla).
-5. `instagram` es el usuario sin @, `linkedin` la parte tras `/in/` y `website`
+5. `instagram` y `vsco` son el usuario sin @, `linkedin` la parte tras `/in/` y `website`
    la URL completa del portafolio personal (los enlaces
    se arman sin parámetros de rastreo; `null` si no hay).
 

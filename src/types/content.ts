@@ -62,4 +62,6 @@ export type Founder = {
   linkedin: string | null;
   /** Portafolio o sitio personal: URL completa (null si no hay). */
   website: string | null;
+  /** Usuario de VSCO (galería de fotografía), sin @ (null si no hay). */
+  vsco: string | null;
 };

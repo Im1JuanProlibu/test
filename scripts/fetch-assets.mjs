@@ -17,7 +17,8 @@ import { images, videos } from './assets.manifest.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const force = process.argv.includes('--force');
-const WIDTHS = [800, 1600];
+// 400: miniaturas (lista de servicios en móvil, tarjetas pequeñas) sin bajar la de 800.
+const WIDTHS = [400, 800, 1600];
 const UA = { 'User-Agent': 'asset-fetch-script/1.0' };
 
 const exists = (p) =>
@@ -65,7 +66,7 @@ for (const img of images) {
     const tiny = await src.clone().resize(16).webp({ quality: 40 }).toBuffer();
     const { dominant } = await src.stats();
     meta = {
-      id: high ? `${key}#high` : key,
+      id: key,
       width,
       height,
       color: `#${[dominant.r, dominant.g, dominant.b].map((c) => c.toString(16).padStart(2, '0')).join('')}`,
@@ -114,6 +115,25 @@ for (const img of images) {
     await writeFile(cachePath, JSON.stringify(cache, null, 2));
     await new Promise((r) => setTimeout(r, 1500));
     console.log(`✓ ${img.name} (${img.id}) — ${meta.author}`);
+  }
+  // Anchos añadidos después de procesar el recurso: se derivan de la versión
+  // grande ya optimizada (sin volver a descargar el original).
+  for (const w of WIDTHS) {
+    if (await exists(`${outBase}-${w}.webp`)) continue;
+    const high = img.quality === 'high';
+    const r = sharp(await readFile(`${outBase}-1600.webp`)).resize({
+      width: Math.min(w, meta.width),
+      kernel: 'lanczos3',
+    });
+    await r
+      .clone()
+      .webp({ quality: high ? 90 : 80 })
+      .toFile(`${outBase}-${w}.webp`);
+    await r
+      .clone()
+      .avif({ quality: high ? 74 : 60, effort: 6 })
+      .toFile(`${outBase}-${w}.avif`);
+    console.log(`✓ ${img.name} — ${w}px derivado`);
   }
   media.images[img.name] = {
     src: `/images/${img.name}`,
@@ -175,6 +195,30 @@ for (const v of videos) {
           .toFile(poster);
     }
     console.log(`✓ video ${v.name} (${v.mixkitId})`);
+  }
+  // Sin miniatura en Mixkit: el póster sale de un fotograma del propio video.
+  if (!(await exists(poster))) {
+    const frame = execFileSync(
+      ffmpegPath,
+      [
+        '-loglevel',
+        'error',
+        '-ss',
+        '1',
+        '-i',
+        out,
+        '-frames:v',
+        '1',
+        '-f',
+        'image2pipe',
+        '-vcodec',
+        'png',
+        '-',
+      ],
+      { maxBuffer: 64 * 1024 * 1024 },
+    );
+    await sharp(frame).webp({ quality: 70 }).toFile(poster);
+    console.log(`✓ póster ${v.name} (fotograma del video)`);
   }
   media.videos[v.name] = { src: `/videos/${v.name}.mp4`, poster: `/videos/${v.name}-poster.webp` };
 }

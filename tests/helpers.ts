@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 export const routes = [
   '/',
   '/proyectos',
-  '/proyectos/nebula',
+  '/proyectos/brasa-sabanera',
   '/servicios',
   '/nosotros',
   '/contacto',

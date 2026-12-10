@@ -147,7 +147,7 @@ export function Methodology() {
             className="relative mx-auto aspect-square w-[min(30vw,46vh)] overflow-hidden"
           >
             <div data-shape-inner className="absolute inset-[-20%]">
-              <Picture image="project-vertice-2" alt="" sizes="30vw" className="h-full w-full" />
+              <Picture image="texture-chrome" alt="" sizes="30vw" className="h-full w-full" />
               <div className="absolute inset-0 bg-violet mix-blend-color" />
             </div>
           </div>

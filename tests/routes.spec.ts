@@ -30,7 +30,7 @@ test('sitemap, robots y JSON-LD', async ({ page, request }) => {
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.ok()).toBeTruthy();
   const xml = await sitemap.text();
-  expect(xml).toContain('/proyectos/nebula');
+  expect(xml).toContain('/proyectos/brasa-sabanera');
   const robots = await (await request.get('/robots.txt')).text();
   expect(robots).toMatch(/Sitemap:/i);
   await skipIntro(page);
@@ -41,6 +41,6 @@ test('sitemap, robots y JSON-LD', async ({ page, request }) => {
 
 test('los proyectos demostrativos están señalados', async ({ page }) => {
   await skipIntro(page);
-  await page.goto('/proyectos/nebula');
+  await page.goto('/proyectos/brasa-sabanera');
   await expect(page.getByText('Proyecto demostrativo').first()).toBeVisible();
 });

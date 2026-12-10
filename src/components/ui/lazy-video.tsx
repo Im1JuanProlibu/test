@@ -16,13 +16,16 @@ type Props = {
 };
 
 /**
- * Video decorativo: carga diferida al entrar en pantalla, sin audio, en bucle
- * y pausado fuera del viewport. Con movimiento reducido muestra solo el póster.
+ * Video decorativo: póster y video se cargan al acercarse a la pantalla, sin
+ * audio, en bucle y pausado fuera del viewport. Con movimiento reducido muestra solo el póster.
  */
 export function LazyVideo({ video, className, controlled = false, active = false, label }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [inView, setInView] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  // `poster` se descarga aunque el video esté lejos (incluso con preload="none"):
+  // se asigna al acercarse para no competir con la carga inicial.
+  const [near, setNear] = useState(false);
   const reduced = useReducedMotion();
   const meta = getVideo(video);
 
@@ -38,8 +41,20 @@ export function LazyVideo({ video, className, controlled = false, active = false
         rootMargin: '200px 0px',
       },
     );
+    const ioNear = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        ioNear.disconnect();
+      },
+      { rootMargin: '900px 0px' },
+    );
     io.observe(el);
-    return () => io.disconnect();
+    ioNear.observe(el);
+    return () => {
+      io.disconnect();
+      ioNear.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -54,7 +69,7 @@ export function LazyVideo({ video, className, controlled = false, active = false
     <video
       ref={ref}
       className={cn('h-full w-full object-cover', className)}
-      poster={meta.poster}
+      poster={near ? meta.poster : undefined}
       src={loaded && !reduced ? meta.src : undefined}
       muted
       loop

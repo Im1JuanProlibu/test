@@ -1,140 +1,225 @@
 {
   "images": {
-    "project-nebula": {
-      "src": "/images/project-nebula",
+    "project-brasa-sabanera": {
+      "src": "/images/project-brasa-sabanera",
       "widths": [
+        400,
         800,
         1600
       ],
-      "width": 1600,
-      "height": 900,
-      "color": "#260c26",
-      "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAQCdASoQAAkAA4BaJQBOgMV4p/s9TgAA/sBpCEJyPnb17rBMuF6zMLlQVM8Up6zrg6bl5OBSFXKs/eoY3W1UklomxJDPOUXz+MtkcZLtjZRFs24ux7i+AAA="
+      "width": 2400,
+      "height": 1600,
+      "color": "#0c2626",
+      "blur": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwAgCdASoQAAsAA4BaJQBOgCHu1rZAsnekAAD+QTnWnlZ4xpMkD6mbl/KJl9pWdg9tW/grX8OCWNyAutvHIp0ApLJdss52yNI37/Xm1SL9czfH3GzSKQedRPBhH5yecweatZB1x8vwKhAAAAA="
     },
-    "project-nebula-2": {
-      "src": "/images/project-nebula-2",
+    "project-brasa-sabanera-2": {
+      "src": "/images/project-brasa-sabanera-2",
       "widths": [
+        400,
         800,
         1600
       ],
-      "width": 1600,
-      "height": 900,
-      "color": "#592673",
-      "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwAQCdASoQAAkAA4BaJbACdADNilqAAP7pprGfeJl596Y72xUjo7qinim5VJS/kPddh5WwQe+5KxkEx8BsHwZyWjSs/DKE89w+hirVB//SJrA3q8Gu7/R343RwwAAA"
-    },
-    "project-monolito": {
-      "src": "/images/project-monolito",
-      "widths": [
-        800,
-        1600
-      ],
-      "width": 1600,
-      "height": 1067,
+      "width": 2400,
+      "height": 1800,
       "color": "#262626",
-      "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQAgCdASoQAAsAA4BaJYwCdAECqngx4T0wAPwPRIZ7uOKgdyZSl73hmXEk5JTUKqtTWX4CG83mR1sczptTVlOwAAA="
+      "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAAwAA4BaJZQCdAC6F585uQAAzjli+H+UC1tSU0P7OenXD+2VrC8w+igOQxEXvv1xH8BmdNt3FF9bfHv2v3zv0ZSUAKPYp+/uQFJ8vIk6wAAA"
     },
-    "project-monolito-2": {
-      "src": "/images/project-monolito-2",
+    "project-brasa-sabanera-3": {
+      "src": "/images/project-brasa-sabanera-3",
       "widths": [
+        400,
         800,
         1600
       ],
-      "width": 1600,
-      "height": 1171,
+      "width": 2400,
+      "height": 1600,
+      "color": "#262626",
+      "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQAgCdASoQAAsAA4BaJYgC7AYwT29uWPCojwAA/u+N0prFt8encjWu5KV4bFmx7wsY9XeEhgUcS75QZNMeA/2OvYhXITYlTPz1U0WcYbzvHda3c11j6tFztrhc3+xtwAA="
+    },
+    "project-miga": {
+      "src": "/images/project-miga",
+      "widths": [
+        400,
+        800,
+        1600
+      ],
+      "width": 2400,
+      "height": 1600,
+      "color": "#262626",
+      "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAsAA4BaJaACdADw29oekBAAAP7xFmHznqXzlscTvC+6bkzJOzPiQzpinRNywkj2geQgxwiPiMDr8JrCP2I9fgdtKaHxYceeQiDdmFAYAAAA"
+    },
+    "project-miga-2": {
+      "src": "/images/project-miga-2",
+      "widths": [
+        400,
+        800,
+        1600
+      ],
+      "width": 2400,
+      "height": 1600,
+      "color": "#594040",
+      "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAsAA4BaJQBOgCE7xmBfuAAA/uPluOYhhCNphl6ubmbH3QEPeXOnCuFaLk9dUcVH1qy2dRmqSX6V1f0QEKJhP8Bki/oW08lHQAfAAAA="
+    },
+    "project-miga-3": {
+      "src": "/images/project-miga-3",
+      "widths": [
+        400,
+        800,
+        1600
+      ],
+      "width": 2400,
+      "height": 1600,
+      "color": "#262626",
+      "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJZQCdAEPDxOPevh4AAD++RF7j6b9NYzDvbmQcGddmtWYJVztH+xAByOH5atBh7JlY+tLbscpnCmAFzDqRXQAAAA="
+    },
+    "project-filo": {
+      "src": "/images/project-filo",
+      "widths": [
+        400,
+        800,
+        1600
+      ],
+      "width": 2400,
+      "height": 1594,
       "color": "#260c0c",
-      "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAQCdASoQAAwAA4BaJZwAD4lubcHKoAD7+tokCeqMT1havhOUtxMBe+l3d38YY8b+PfDVgrPAR9QHFaDbhg9GhpfKM5hWdTA7f752N2L044xO+kHLkc3l5oAAAA=="
+      "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAQCdASoQAAsAA4BaJaACdAEf+XQZrUAA/vLpUOvF8NgbuY/Q1cFAS9hIRIYQmUmSssEcJefd6xcjw/VN97xanVnI6ggvihFPiXor9qfYwqw2zQMGfU27MqcY98m/j/Y4xaXEd3Y5WEl8ZwAAAA=="
     },
-    "project-pulso": {
-      "src": "/images/project-pulso",
+    "project-filo-2": {
+      "src": "/images/project-filo-2",
       "widths": [
+        400,
         800,
         1600
       ],
-      "width": 1600,
-      "height": 1067,
-      "color": "#0c260c",
-      "blur": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAABQAQCdASoQAAsAA4BaJQBOgCgAAP7z7SJT0X1uXkqK0xRrhQkAw4apfjf3FozYWIAAAA=="
+      "width": 2400,
+      "height": 1600,
+      "color": "#594040",
+      "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwAgCdASoQAAsAA4BaJQBOgCBsrwJnKUwfAAD+3gKefX/E6J19y/Oj7/Ha83EpgBKUq71D4oNgRfTbkX3Sf4eSkbavMnyIlEt10rlJBzJAAA=="
     },
-    "project-pulso-2": {
-      "src": "/images/project-pulso-2",
+    "project-filo-3": {
+      "src": "/images/project-filo-3",
       "widths": [
+        400,
         800,
         1600
       ],
-      "width": 1600,
-      "height": 921,
+      "width": 2400,
+      "height": 1600,
+      "color": "#40260c",
+      "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQAgCdASoQAAsAA4BaJaACdAD7jbpdbpgEAP7rhTtrCwDil8ztLMO09kyuKR9WBhSwkQoFZ0F+v5Wavk7yUjFYQe8VlNYPEU4Aqo90/DoqDV/vbITWQIFFI7IdTfkFuXPOYaZW3AA="
+    },
+    "project-raiz": {
+      "src": "/images/project-raiz",
+      "widths": [
+        400,
+        800,
+        1600
+      ],
+      "width": 2400,
+      "height": 1666,
+      "color": "#0c2626",
+      "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAsAA4BaJZwAAsbrVBU4CDAAAP7zOGAHKIlw7MY4ytML8BkTwn6+2zWgcJpbbqPV52IFR8Nk2tH0zxQJNueDOXFfXX1Xe9UB3GqWBAA="
+    },
+    "project-raiz-2": {
+      "src": "/images/project-raiz-2",
+      "widths": [
+        400,
+        800,
+        1600
+      ],
+      "width": 2400,
+      "height": 1602,
+      "color": "#d9d9d9",
+      "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAQCdASoQAAsAA4BaJbACdADHny8JfAAA/uiRJI36RW+pMLlpyuAYg1xVJuIt6YltFgE67kCKr08XhiMCSNHZWF/rsDE2D/ylfohX7/sOC9quiWJ+0tQLViFMQAS5aO6cDU9IDegAAA=="
+    },
+    "project-raiz-3": {
+      "src": "/images/project-raiz-3",
+      "widths": [
+        400,
+        800,
+        1600
+      ],
+      "width": 2400,
+      "height": 1350,
+      "color": "#f3d9d9",
+      "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAkAA4BaJZgCdADSGDQ5AAD+SZ/7Q/NYJM40F+Ezu7Gp2pHwy4YXgbkYN+7QAqQyvZ5YEa68RRTaaqNpm68WUAA="
+    },
+    "project-cifra": {
+      "src": "/images/project-cifra",
+      "widths": [
+        400,
+        800,
+        1600
+      ],
+      "width": 2400,
+      "height": 1349,
+      "color": "#d9d9d9",
+      "blur": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwAgCdASoQAAkAA4BaJbACdG1/Atmaq2FQbloAAP7p4+q1+ClTwJEETRIgF4Fgn2x1PQAFlmS1lX9T13b+K8YJ8ZJxBCaIW/JtrkyMzF0b6WdATX+WQGf6RFgY0c7DvPvbyfJUjU5zG0bhgAA="
+    },
+    "project-cifra-2": {
+      "src": "/images/project-cifra-2",
+      "widths": [
+        400,
+        800,
+        1600
+      ],
+      "width": 2400,
+      "height": 1601,
+      "color": "#c0c0c0",
+      "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAAsAA4BaJYwC7ADaPqOkxgAA/vReaXmyQGVs+qBdjb6snaJyELVZt7dEuyxgmB+rFLDKKyZRjEWBPaofrV209dWhpit/E8p7JsT7JuFpdMQA"
+    },
+    "project-cifra-3": {
+      "src": "/images/project-cifra-3",
+      "widths": [
+        400,
+        800,
+        1600
+      ],
+      "width": 2400,
+      "height": 1349,
+      "color": "#c0c0c0",
+      "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAkAA4BaJZQCdAEKBYwSdcAA9kfeVElmXMR57Ng1Qb8pEFkiISPonRbq0rztVPVT89HeCfX1zpN9/tEEIEBQAAA="
+    },
+    "project-torque": {
+      "src": "/images/project-torque",
+      "widths": [
+        400,
+        800,
+        1600
+      ],
+      "width": 2400,
+      "height": 1600,
       "color": "#262626",
-      "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAkAA4BaJZwCdADcTkeAEIAA/vLnbb54HXhUka/at2+3HNYmbX/acedpPcnEwhMshmSp3hKUHZq6CajfXoOaAAA="
+      "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoQAAsAA4BaJQBOgB+Fn1P9gAD+tABOBTdAPH8selyO6ucDyN8bvPU3e/d7LvSwVEEXwrh56ayP3XTlLDhuaaFAM4X6YiJ7sBn50z4AAAA="
     },
-    "project-aurum": {
-      "src": "/images/project-aurum",
+    "project-torque-2": {
+      "src": "/images/project-torque-2",
       "widths": [
+        400,
         800,
         1600
       ],
-      "width": 1600,
-      "height": 1067,
+      "width": 2400,
+      "height": 1600,
       "color": "#262626",
-      "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAsAA4BaJZwAAup2OJoEAAD+9o5VEs3pm07AsTjwRmM+EbQPtfU4d9AGs9u4h5aSmpmZBVzQAA=="
+      "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAQCdASoQAAsAA4BaJZQCdAEfv7RiyUAA/trVFXatS/XC9jIOcHoauP69y/UjNU9+dhByU9N8BNEuHWXJ8rFRuq5ERxZMje2MxMR0ZjNuUw57TmJc9qrYAAA="
     },
-    "project-aurum-2": {
-      "src": "/images/project-aurum-2",
+    "project-torque-3": {
+      "src": "/images/project-torque-3",
       "widths": [
+        400,
         800,
         1600
       ],
-      "width": 1600,
-      "height": 1067,
-      "color": "#262626",
-      "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAsAA4BaJZwATgAGEH5TvQAA/veCBZXnSEfXfxK4teaMK2e4DYQmk9gLG0KL3bJx+h2VrvlAEbKuuPGOKqAA"
-    },
-    "project-prisma": {
-      "src": "/images/project-prisma",
-      "widths": [
-        800,
-        1600
-      ],
-      "width": 1600,
-      "height": 900,
-      "color": "#404040",
-      "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwAgCdASoQAAkAA4BaJaACdAEQ/eImvP4GAAD+8bM19dIbbjSoByIXp5k/LGjpMEGAq+uM8nNztSm5W7K4KclS5wR8bH69TbObrRKAc37XJK/bmAAAAA=="
-    },
-    "project-prisma-2": {
-      "src": "/images/project-prisma-2",
-      "widths": [
-        800,
-        1600
-      ],
-      "width": 1600,
-      "height": 900,
-      "color": "#a673c0",
-      "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAkAA4BaJagCdAEHRNj4AAD966YpPH9Akx73jFMMwdvkCwH3/8BjfllgdGi22tTt0n6oEAZ2OtX4AAA="
-    },
-    "project-vertice": {
-      "src": "/images/project-vertice",
-      "widths": [
-        800,
-        1600
-      ],
-      "width": 1600,
-      "height": 900,
-      "color": "#260c26",
-      "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkAA4BaJQBOgCB5Khs15kAA/sC81V/bbSVL5sw8LLqO0d46rfraw8GPF4FlXskHrTLjlPPFFgSvVHydDxROC7HCgAAA"
-    },
-    "project-vertice-2": {
-      "src": "/images/project-vertice-2",
-      "widths": [
-        800,
-        1600
-      ],
-      "width": 1600,
-      "height": 879,
-      "color": "#260c59",
-      "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAkAA4BaJbACdADp7xL+gAD+9q6HaVywOYXVMQZkP9Z8rc+GUW/5jRRdtknPGw94Y96mRaDMOwfgAAA="
+      "width": 2400,
+      "height": 1800,
+      "color": "#260c0c",
+      "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAQCdASoQAAwAA4BaJYgCdAEUe5UVkgAA/vM1XD4ejan7Y82rWb/LhfFr9bVQu07FJhrrDqtZz9Koz72dtP0doj0IeSm1umRg+PTlF8TviZd9S1H/TFcAAAA="
     },
     "service-estrategia": {
       "src": "/images/service-estrategia",
       "widths": [
+        400,
         800,
         1600
       ],
@@ -146,6 +231,7 @@
     "service-branding": {
       "src": "/images/service-branding",
       "widths": [
+        400,
         800,
         1600
       ],
@@ -157,6 +243,7 @@
     "service-marketing": {
       "src": "/images/service-marketing",
       "widths": [
+        400,
         800,
         1600
       ],
@@ -168,6 +255,7 @@
     "service-web": {
       "src": "/images/service-web",
       "widths": [
+        400,
         800,
         1600
       ],
@@ -179,6 +267,7 @@
     "service-redes": {
       "src": "/images/service-redes",
       "widths": [
+        400,
         800,
         1600
       ],
@@ -190,6 +279,7 @@
     "service-audiovisual": {
       "src": "/images/service-audiovisual",
       "widths": [
+        400,
         800,
         1600
       ],
@@ -201,6 +291,7 @@
     "service-publicidad": {
       "src": "/images/service-publicidad",
       "widths": [
+        400,
         800,
         1600
       ],
@@ -212,6 +303,7 @@
     "service-interactivas": {
       "src": "/images/service-interactivas",
       "widths": [
+        400,
         800,
         1600
       ],
@@ -223,6 +315,7 @@
     "studio-night": {
       "src": "/images/studio-night",
       "widths": [
+        400,
         800,
         1600
       ],
@@ -234,6 +327,7 @@
     "studio-desk": {
       "src": "/images/studio-desk",
       "widths": [
+        400,
         800,
         1600
       ],
@@ -245,6 +339,7 @@
     "portrait-andrea": {
       "src": "/images/portrait-andrea",
       "widths": [
+        400,
         800,
         1600
       ],
@@ -256,6 +351,7 @@
     "portrait-juan": {
       "src": "/images/portrait-juan",
       "widths": [
+        400,
         800,
         1600
       ],
@@ -267,6 +363,7 @@
     "team-together": {
       "src": "/images/team-together",
       "widths": [
+        400,
         800,
         1600
       ],
@@ -278,6 +375,7 @@
     "texture-chrome": {
       "src": "/images/texture-chrome",
       "widths": [
+        400,
         800,
         1600
       ],
@@ -288,21 +386,29 @@
     }
   },
   "videos": {
-    "nebula": {
-      "src": "/videos/nebula.mp4",
-      "poster": "/videos/nebula-poster.webp"
+    "brasa-sabanera": {
+      "src": "/videos/brasa-sabanera.mp4",
+      "poster": "/videos/brasa-sabanera-poster.webp"
     },
-    "monolito": {
-      "src": "/videos/monolito.mp4",
-      "poster": "/videos/monolito-poster.webp"
+    "miga": {
+      "src": "/videos/miga.mp4",
+      "poster": "/videos/miga-poster.webp"
     },
-    "pulso": {
-      "src": "/videos/pulso.mp4",
-      "poster": "/videos/pulso-poster.webp"
+    "filo": {
+      "src": "/videos/filo.mp4",
+      "poster": "/videos/filo-poster.webp"
     },
-    "aurum": {
-      "src": "/videos/aurum.mp4",
-      "poster": "/videos/aurum-poster.webp"
+    "raiz": {
+      "src": "/videos/raiz.mp4",
+      "poster": "/videos/raiz-poster.webp"
+    },
+    "cifra": {
+      "src": "/videos/cifra.mp4",
+      "poster": "/videos/cifra-poster.webp"
+    },
+    "torque": {
+      "src": "/videos/torque.mp4",
+      "poster": "/videos/torque-poster.webp"
     },
     "studio": {
       "src": "/videos/studio.mp4",
