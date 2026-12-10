@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <title>Filo · Barbería | Demo 2.0</title>
+    <meta name="description" content="Página de muestra de 2.0: barbería ficticia." />
+    <link rel="stylesheet" href="kit/demo.css" />
+    <style>
+      :root {
+        --bg: #0f0f0f;
+        --ink: #ece6dc;
+        --accent: #c9a45c;
+        --accent-ink: #0f0f0f;
+        --surface: #1a1a1a;
+        --line: #ece6dc22;
+        --radius: 4px;
+        --display: Impact, 'Haettenschweiler', 'Arial Narrow Bold', 'Franklin Gothic Bold', sans-serif;
+      }
+      h1,
+      h2 {
+        text-transform: uppercase;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+        line-height: 0.92;
+      }
+      h3 {
+        font-family: var(--body);
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+      .btn {
+        border-radius: 2px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 14px;
+      }
+      .brand {
+        font: 400 30px/1 var(--display);
+        letter-spacing: 0.06em;
+      }
+      .brand i {
+        color: var(--accent);
+        font-style: normal;
+      }
+      .hero {
+        position: relative;
+        min-height: min(94vh, 900px);
+        margin-top: -78px;
+        display: grid;
+        align-items: end;
+        overflow: hidden;
+      }
+      .hero video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(0.6) contrast(1.1);
+      }
+      .hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, #0f0f0fcc, #0f0f0f33 40%, #0f0f0f 100%);
+      }
+      .hero__copy {
+        position: relative;
+        z-index: 1;
+        padding: 140px var(--pad) clamp(48px, 7vw, 90px);
+      }
+      .hero h1 {
+        font-size: clamp(64px, 13vw, 210px);
+      }
+      .hero h1 span {
+        color: var(--accent);
+      }
+      .hero__row {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 24px;
+        flex-wrap: wrap;
+        margin-top: 26px;
+      }
+      .prices {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 clamp(24px, 5vw, 80px);
+        margin-top: 30px;
+      }
+      .price-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 16px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+        cursor: pointer;
+        transition: padding 0.3s var(--ease);
+      }
+      .price-row:hover {
+        padding-left: 12px;
+      }
+      .price-row:hover h3 {
+        color: var(--accent);
+      }
+      .price-row b {
+        font: 400 28px var(--display);
+        color: var(--accent);
+      }
+      .price-row p {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .wizard {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+        margin-top: 30px;
+      }
+      .steps {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 26px;
+      }
+      .steps span {
+        flex: 1;
+        height: 4px;
+        background: var(--line);
+        position: relative;
+        overflow: hidden;
+      }
+      .steps span::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.5s var(--ease);
+      }
+      .steps span.is-on::after {
+        transform: none;
+      }
+      .step {
+        display: none;
+        animation: fade 0.45s var(--ease);
+      }
+      .step.is-on {
+        display: block;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateX(18px);
+        }
+      }
+      .options {
+        display: grid;
+        gap: 10px;
+      }
+      .option {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 16px;
+        align-items: center;
+        padding: 18px;
+        border: 1.5px solid var(--line);
+        background: transparent;
+        text-align: left;
+        border-radius: var(--radius);
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .option:hover {
+        border-color: var(--ink);
+      }
+      .option[aria-pressed='true'] {
+        border-color: var(--accent);
+        background: #c9a45c14;
+      }
+      .option .avatar {
+        border-radius: 2px;
+        background: #2a2a2a;
+        color: var(--accent);
+        font-family: var(--display);
+        font-size: 20px;
+      }
+      .nav-steps {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 24px;
+        gap: 12px;
+      }
+      .summary {
+        position: sticky;
+        top: 100px;
+        border: 1.5px solid var(--accent);
+        padding: 28px;
+        background: repeating-linear-gradient(-45deg, #c9a45c08 0 10px, transparent 10px 20px);
+      }
+      .summary dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 12px 16px;
+        margin: 18px 0 0;
+      }
+      .summary dt {
+        color: var(--muted);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .summary dd {
+        margin: 0;
+        text-align: right;
+        font-weight: 700;
+      }
+      .summary .total {
+        font: 400 44px var(--display);
+        color: var(--accent);
+        text-align: right;
+        margin-top: 16px;
+      }
+      .done {
+        text-align: center;
+        padding: 30px 10px;
+      }
+      .done .code {
+        display: inline-block;
+        margin: 16px 0;
+        padding: 10px 18px;
+        border: 1.5px dashed var(--accent);
+        font: 400 30px var(--display);
+        letter-spacing: 0.2em;
+        color: var(--accent);
+      }
+      .cuts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 26px;
+      }
+      .cut {
+        position: relative;
+        aspect-ratio: 3 / 4;
+        overflow: hidden;
+        border-radius: var(--radius);
+        transition:
+          opacity 0.4s,
+          transform 0.4s var(--ease);
+      }
+      .cut img {
+        width: 100%;
+        height: 100%;
+        filter: grayscale(1);
+        transition:
+          filter 0.6s,
+          transform 1s var(--ease);
+      }
+      .cut:hover img {
+        filter: none;
+        transform: scale(1.05);
+      }
+      .cut figcaption {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        padding: 5px 10px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .cut.is-off {
+        display: none;
+      }
+      .loyalty {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(24px, 5vw, 70px);
+        align-items: center;
+      }
+      .card-loyal {
+        aspect-ratio: 1.6;
+        border-radius: 14px;
+        padding: clamp(20px, 3vw, 32px);
+        background:
+          radial-gradient(circle at 85% 0%, #c9a45c44, transparent 50%),
+          linear-gradient(135deg, #222, #0b0b0b);
+        border: 1px solid #c9a45c55;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 30px 60px -30px #000;
+      }
+      .stamps {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+      }
+      .stamp {
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: 1.5px dashed #ece6dc55;
+        display: grid;
+        place-items: center;
+        font-size: clamp(14px, 2vw, 20px);
+      }
+      .stamp.is-on {
+        border: 0;
+        background: var(--accent);
+        color: var(--accent-ink);
+        animation: stamp 0.45s var(--ease);
+      }
+      @keyframes stamp {
+        from {
+          transform: scale(1.8) rotate(-20deg);
+          opacity: 0;
+        }
+      }
+      .place {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: clamp(24px, 5vw, 70px);
+        align-items: center;
+      }
+      .hours {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      .hours td {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .hours td:last-child {
+        text-align: right;
+        font-weight: 700;
+      }
+      @media (max-width: 900px) {
+        .prices,
+        .wizard,
+        .loyalty,
+        .place {
+          grid-template-columns: 1fr;
+        }
+        .summary {
+          position: relative;
+          top: 0;
+        }
+        .cuts {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-bar">
+      <span><b>Proyecto demostrativo</b> · Filo, barbería ficticia</span>
+      <a href="index.html">← Portafolio 2.0</a>
+    </div>
+
+    <header class="top">
+      <a class="brand" href="#inicio">FILO<i>/</i></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#cortes">Cortes</a>
+        <a href="#fidelidad">Fidelidad</a>
+        <a href="#local">Local</a>
+        <a class="btn" href="#agenda">Agendar</a>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <video autoplay muted loop playsinline poster="../videos/filo-poster.webp" aria-hidden="true">
+          <source src="../videos/filo.mp4" type="video/mp4" />
+        </video>
+        <div class="hero__copy">
+          <p class="status" id="status" style="margin-bottom: 18px">Consultando horario…</p>
+          <h1>Precisión<br /><span>es actitud.</span></h1>
+          <div class="hero__row">
+            <p class="lead" style="color: #ece6dccc">Cortes, barba y toalla caliente. Elige barbero, día y hora sin llamar a nadie.</p>
+            <a class="btn" href="#agenda">Agendar mi cita →</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" style="font-family: var(--display); text-transform: uppercase; font-weight: 400"><span>Fade</span><span>Barba con navaja</span><span>Toalla caliente</span><span>Diseños</span><span>Cejas</span><span>Fade</span><span>Barba con navaja</span><span>Toalla caliente</span><span>Diseños</span><span>Cejas</span></div>
+      </div>
+
+      <section class="section" id="servicios">
+        <p class="eyebrow">01 · Servicios</p>
+        <h2 data-reveal>Hazlo a tu manera.</h2>
+        <div class="prices" id="prices"></div>
+        <p class="small muted" style="margin-top: 14px">Toca un servicio para agendarlo. Precios de ejemplo.</p>
+      </section>
+
+      <section class="section" id="agenda" style="background: #151515">
+        <p class="eyebrow">02 · Agenda</p>
+        <h2 data-reveal>Tu silla te espera.</h2>
+        <div class="wizard">
+          <div>
+            <div class="steps" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <div class="step" data-step="0">
+              <h3 style="margin-bottom: 14px">1. ¿Qué te vas a hacer?</h3>
+              <div class="options" id="w-services"></div>
+            </div>
+            <div class="step" data-step="1">
+              <h3 style="margin-bottom: 14px">2. ¿Con quién?</h3>
+              <div class="options" id="w-barbers"></div>
+            </div>
+            <div class="step" data-step="2">
+              <h3 style="margin-bottom: 14px">3. ¿Cuándo? <span class="small muted">(domingo cerrado)</span></h3>
+              <div class="days" id="w-days"></div>
+              <div class="chips" id="w-slots" style="margin-top: 16px"><p class="small muted">Elige un día para ver los turnos.</p></div>
+            </div>
+            <div class="step" data-step="3">
+              <h3 style="margin-bottom: 14px">4. Tus datos</h3>
+              <div class="field"><label for="w-name">Nombre</label><input class="input" id="w-name" placeholder="Nombre de ejemplo" autocomplete="off" /></div>
+              <p class="small muted">Es una simulación: no escribas datos reales, no se guardan ni se envían.</p>
+            </div>
+            <div class="step" data-step="4">
+              <div class="done">
+                <p style="font-size: 40px">✂️</p>
+                <h3 style="font-size: 26px">¡Cita agendada!</h3>
+                <p class="muted">Muestra este código al llegar.</p>
+                <p class="code" id="w-code">FILO-000</p>
+                <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap">
+                  <button class="btn" id="w-remind">Recordatorio por WhatsApp</button>
+                  <button class="btn btn--ghost" id="w-again">Agendar otra</button>
+                </div>
+              </div>
+            </div>
+            <div class="nav-steps" id="w-nav">
+              <button class="btn btn--ghost" id="w-back">← Atrás</button>
+              <button class="btn" id="w-next">Siguiente →</button>
+            </div>
+          </div>
+          <aside class="summary" aria-live="polite">
+            <p class="eyebrow">Resumen</p>
+            <dl>
+              <dt>Servicio</dt><dd id="s-service">—</dd>
+              <dt>Barbero</dt><dd id="s-barber">—</dd>
+              <dt>Día</dt><dd id="s-day">—</dd>
+              <dt>Hora</dt><dd id="s-time">—</dd>
+              <dt>Duración</dt><dd id="s-dur">—</dd>
+            </dl>
+            <p class="total" id="s-total">$0</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="cortes">
+        <p class="eyebrow">03 · Inspiración</p>
+        <h2 data-reveal>Encuentra tu corte.</h2>
+        <div class="chips" id="cut-filter" style="margin-top: 24px">
+          <button class="chip" aria-pressed="true" data-f="Todos">Todos</button>
+          <button class="chip" aria-pressed="false" data-f="Fade">Fade</button>
+          <button class="chip" aria-pressed="false" data-f="Clásico">Clásico</button>
+          <button class="chip" aria-pressed="false" data-f="Barba">Barba</button>
+          <button class="chip" aria-pressed="false" data-f="Diseño">Diseño</button>
+        </div>
+        <div class="cuts" data-lightbox>
+          <figure class="cut" data-tag="Diseño" style="margin: 0"><img data-img="demo-filo-diseno" alt="Fade con líneas de diseño" data-sizes="(min-width: 900px) 33vw, 50vw" /><figcaption>Diseño</figcaption></figure>
+          <figure class="cut" data-tag="Fade" style="margin: 0"><img data-img="demo-filo-rizos" alt="Fade con rizos arriba" data-sizes="(min-width: 900px) 33vw, 50vw" /><figcaption>Fade</figcaption></figure>
+          <figure class="cut" data-tag="Barba" style="margin: 0"><img data-img="demo-filo-navaja" alt="Perfilado con navaja" data-sizes="(min-width: 900px) 33vw, 50vw" /><figcaption>Barba</figcaption></figure>
+          <figure class="cut" data-tag="Clásico" style="margin: 0"><img data-img="demo-filo-barbero" alt="Corte clásico con tijera" data-sizes="(min-width: 900px) 33vw, 50vw" /><figcaption>Clásico</figcaption></figure>
+          <figure class="cut" data-tag="Barba" style="margin: 0"><img data-img="demo-filo-barba" alt="Arreglo de barba con tijera" data-sizes="(min-width: 900px) 33vw, 50vw" /><figcaption>Barba</figcaption></figure>
+          <figure class="cut" data-tag="Clásico" style="margin: 0"><img data-img="project-filo-3" alt="Corte clásico degradado" data-sizes="(min-width: 900px) 33vw, 50vw" /><figcaption>Clásico</figcaption></figure>
+        </div>
+        <p class="small muted" style="margin-top: 12px">Pasa el mouse para ver el color; toca para ampliar.</p>
+      </section>
+
+      <section class="section loyalty" id="fidelidad" style="padding-top: 0">
+        <div data-reveal>
+          <p class="eyebrow">04 · Cliente fiel</p>
+          <h2>El décimo corte va por la casa.</h2>
+          <p class="lead" style="margin: 18px 0 26px">Cada visita suma un sello en tu tarjeta digital. Sin papeles que se pierden.</p>
+          <button class="btn" id="visit">Simular una visita</button>
+        </div>
+        <div class="card-loyal" data-reveal>
+          <div style="display: flex; justify-content: space-between; align-items: start">
+            <span class="brand">FILO<i>/</i></span>
+            <span class="small muted" id="loyal-count">0 / 10</span>
+          </div>
+          <div class="stamps" id="stamps"></div>
+          <span class="small muted">Tarjeta de fidelidad · ejemplo</span>
+        </div>
+      </section>
+
+      <section class="section place" id="local" style="background: #151515">
+        <div class="media" style="aspect-ratio: 16/11" data-reveal><img data-img="demo-filo-local" alt="Interior de la barbería con sillas de cuero" /></div>
+        <div data-reveal>
+          <p class="eyebrow">05 · El local</p>
+          <h2>Pasa sin afán.</h2>
+          <p class="muted" style="margin-top: 14px">Café, buena música y Wi-Fi mientras esperas. Ubicación ilustrativa.</p>
+          <table class="hours" id="hours"></table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Ejemplo conceptual · Marca ficticia · Imágenes de banco (Unsplash, Mixkit) · Sin operaciones reales</span>
+      <span>Diseñado por 2.0 / Andrea &amp; Juan</span>
+    </footer>
+
+    <button class="fab" id="wa" aria-label="Escribir por WhatsApp (simulación)">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3Z" /></svg>
+    </button>
+
+    <script src="kit/demo.js"></script>
+    <script>
+      const { $, $$, toast, money, days, dateLabel, status, wa } = Demo;
+      const HOURS = { 1: [10, 20], 2: [9, 20], 3: [9, 20], 4: [9, 20], 5: [9, 21], 6: [8, 19] };
+      status($('#status'), HOURS);
+      const DOWN = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+      const fh = (h) => (h === 12 ? '12 m.' : h > 12 ? h - 12 + ' p. m.' : h + ' a. m.');
+      $('#hours').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) => `<tr><td>${DOWN[d]}</td><td>${HOURS[d] ? fh(HOURS[d][0]) + ' – ' + fh(HOURS[d][1]) : 'Cerrado'}</td></tr>`).join('');
+
+      const SERVICES = [
+        ['Corte clásico', 'Tijera y máquina, lavado y peinado.', 30, 25000],
+        ['Fade + diseño', 'Degradado a la piel con líneas a mano.', 45, 32000],
+        ['Corte + barba', 'El combo completo con toalla caliente.', 60, 42000],
+        ['Arreglo de barba', 'Perfilado con navaja y aceite.', 30, 18000],
+        ['Experiencia Filo', 'Corte, barba, cejas, mascarilla y bebida.', 90, 65000],
+        ['Corte niño', 'Hasta 12 años.', 30, 20000],
+      ];
+      const BARBERS = [
+        ['JM', 'Julián M.', 'Fades y diseños', '4,9'],
+        ['SR', 'Santi R.', 'Clásicos y tijera', '4,8'],
+        ['DA', 'Dani A.', 'Barba con navaja', '5,0'],
+      ];
+      $('#prices').innerHTML = SERVICES.map(([n, d, m, p], i) => `<div class="price-row" data-reveal role="button" tabindex="0" data-pick="${i}"><h3>${n}</h3><b>${money(p)}</b><p>${d}</p><p>${m} min</p></div>`).join('');
+      Demo.reveal($('#prices'));
+
+      const W = { step: 0, service: null, barber: null, day: null, time: null };
+      const opt = (i, left, title, sub, right, group) => `<button class="option" aria-pressed="false" data-${group}="${i}">${left}<span><b>${title}</b><br><span class="small muted">${sub}</span></span><span>${right}</span></button>`;
+      $('#w-services').innerHTML = SERVICES.map(([n, d, m, p], i) => opt(i, '<span class="avatar">✂</span>', n, `${m} min`, money(p), 'svc')).join('');
+      $('#w-barbers').innerHTML =
+        BARBERS.map(([a, n, s, r], i) => opt(i, `<span class="avatar">${a}</span>`, n, s, `★ ${r}`, 'bar')).join('') +
+        opt(3, '<span class="avatar">?</span>', 'Cualquiera', 'El primero disponible', '', 'bar');
+      const ready = () => [W.service !== null, W.barber !== null, W.day && W.time, $('#w-name').value.trim().length > 1][W.step];
+      const sync = () => {
+        $$('.step').forEach((s) => s.classList.toggle('is-on', +s.dataset.step === W.step));
+        $$('.steps span').forEach((s, i) => s.classList.toggle('is-on', i < W.step + (W.step === 4 ? 0 : 1)));
+        $('#w-nav').classList.toggle('hide', W.step === 4);
+        $('#w-back').style.visibility = W.step ? 'visible' : 'hidden';
+        $('#w-next').textContent = W.step === 3 ? 'Confirmar cita' : 'Siguiente →';
+        $('#w-next').disabled = !ready();
+        const s = SERVICES[W.service];
+        $('#s-service').textContent = s ? s[0] : '—';
+        $('#s-barber').textContent = W.barber === null ? '—' : W.barber === 3 ? 'Cualquiera' : BARBERS[W.barber][1];
+        $('#s-day').textContent = W.day ? dateLabel(W.day) : '—';
+        $('#s-time').textContent = W.time || '—';
+        $('#s-dur').textContent = s ? s[2] + ' min' : '—';
+        $('#s-total').textContent = money(s ? s[3] : 0);
+      };
+      const pickIn = (box, attr, key) =>
+        box.addEventListener('click', (e) => {
+          const b = e.target.closest(`[data-${attr}]`);
+          if (!b) return;
+          $$(`[data-${attr}]`, box).forEach((x) => x.setAttribute('aria-pressed', x === b));
+          W[key] = +b.dataset[attr];
+          if (key === 'barber' && W.day) slots(W.day);
+          sync();
+        });
+      pickIn($('#w-services'), 'svc', 'service');
+      pickIn($('#w-barbers'), 'bar', 'barber');
+      const TIMES = ['9:00', '9:45', '10:30', '11:15', '2:00', '2:45', '3:30', '4:15', '5:00', '6:00'];
+      const slots = (d) => {
+        W.time = null;
+        $('#w-slots').innerHTML = TIMES.map((t, i) => {
+          const busy = (d.getDate() * 3 + i + (W.barber || 0) * 2) % 5 === 0;
+          const label = t + (i < 4 ? ' a. m.' : ' p. m.');
+          return `<button class="chip" aria-pressed="false" ${busy ? 'disabled title="Ocupado"' : ''}>${label}</button>`;
+        }).join('');
+      };
+      days($('#w-days'), { n: 12, skip: [0], onPick: (d) => ((W.day = d), slots(d), sync()) });
+      $('#w-slots').addEventListener('click', (e) => {
+        const b = e.target.closest('.chip:not([disabled])');
+        if (!b) return;
+        $$('#w-slots .chip').forEach((x) => x.setAttribute('aria-pressed', x === b));
+        W.time = b.textContent;
+        sync();
+      });
+      $('#w-name').oninput = sync;
+      $('#w-next').onclick = () => {
+        if (W.step === 3) $('#w-code').textContent = 'FILO-' + Math.floor(100 + Math.random() * 900);
+        W.step++;
+        sync();
+      };
+      $('#w-back').onclick = () => (W.step--, sync());
+      $('#w-again').onclick = () => {
+        W.step = 0;
+        sync();
+      };
+      $('#w-remind').onclick = () =>
+        wa(`💈 Filo · Recordatorio\nHola ${$('#w-name').value.trim()}, te esperamos el ${dateLabel(W.day)} a las ${W.time} para ${SERVICES[W.service][0].toLowerCase()}.\nCódigo: ${$('#w-code').textContent}\nSi no puedes venir, responde CANCELAR.`, { to: 'Filo · Barbería', note: 'Así le llegaría el recordatorio automático al cliente un día antes. Simulación.' });
+      const pickService = (i) => {
+        W.service = i;
+        W.step = 0;
+        $$('[data-svc]').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.svc === i));
+        sync();
+        $('#agenda').scrollIntoView({ behavior: 'smooth' });
+        toast(`${SERVICES[i][0]} seleccionado`);
+      };
+      $('#prices').addEventListener('click', (e) => {
+        const r = e.target.closest('[data-pick]');
+        if (r) pickService(+r.dataset.pick);
+      });
+      $('#prices').addEventListener('keydown', (e) => {
+        const r = e.target.closest('[data-pick]');
+        if (r && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          pickService(+r.dataset.pick);
+        }
+      });
+      sync();
+
+      /* Galería */
+      $('#cut-filter').addEventListener('click', (e) => {
+        const b = e.target.closest('.chip');
+        if (!b) return;
+        $$('#cut-filter .chip').forEach((x) => x.setAttribute('aria-pressed', x === b));
+        $$('.cut').forEach((c) => c.classList.toggle('is-off', b.dataset.f !== 'Todos' && c.dataset.tag !== b.dataset.f));
+      });
+
+      /* Fidelidad */
+      let visits = 6;
+      const stamps = () => {
+        $('#stamps').innerHTML = Array.from({ length: 10 }, (_, i) => `<span class="stamp ${i < visits ? 'is-on' : ''}">${i === 9 ? '★' : i < visits ? '✂' : ''}</span>`).join('');
+        $('#loyal-count').textContent = `${visits} / 10`;
+      };
+      stamps();
+      $('#visit').onclick = () => {
+        visits = visits >= 10 ? 1 : visits + 1;
+        stamps();
+        toast(visits === 10 ? '¡Tarjeta completa! Tu próximo corte es gratis 🎉' : `Sello ${visits} de 10`);
+      };
+      $('#wa').onclick = () => wa('Hola, Filo 💈\n¿Tienen turno hoy en la tarde para un fade?', { to: 'Filo · Barbería' });
+    </script>
+  </body>
+</html>

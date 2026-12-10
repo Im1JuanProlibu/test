@@ -25,6 +25,7 @@ export const projects: Project[] = [
     video: 'brasa-sabanera',
     accent: 'lime',
     industry: { label: 'Restaurante', icon: 'restaurant' },
+    sample: '/demos/restaurante.html',
     pitch: 'Una experiencia digital que convierte visitantes en comensales.',
     blocks: [
       {
@@ -69,6 +70,7 @@ export const projects: Project[] = [
     video: 'miga',
     accent: 'cream',
     industry: { label: 'Café o panadería', icon: 'bakery' },
+    sample: '/demos/panaderia.html',
     pitch: 'Una marca que se reconoce desde la vitrina hasta el feed.',
     blocks: [
       {
@@ -115,6 +117,7 @@ export const projects: Project[] = [
     video: 'filo',
     accent: 'violet',
     industry: { label: 'Barbería', icon: 'barber' },
+    sample: '/demos/barberia.html',
     pitch: 'Una web donde el cliente elige barbero y separa su turno sin llamar.',
     blocks: [
       {
@@ -150,6 +153,7 @@ export const projects: Project[] = [
     video: 'raiz',
     accent: 'cream',
     industry: { label: 'Salón de belleza', icon: 'beauty' },
+    sample: '/demos/peluqueria.html',
     pitch: 'Una presencia tan cuidada como el trabajo del salón.',
     blocks: [
       {
@@ -196,6 +200,7 @@ export const projects: Project[] = [
     video: 'cifra',
     accent: 'violet',
     industry: { label: 'Servicios profesionales', icon: 'office' },
+    sample: '/demos/contadores.html',
     pitch: 'Una presencia que transmite confianza y convierte visitas en consultas.',
     blocks: [
       {
@@ -236,6 +241,7 @@ export const projects: Project[] = [
     video: 'torque',
     accent: 'lime',
     industry: { label: 'Taller automotriz', icon: 'garage' },
+    sample: '/demos/taller.html',
     pitch: 'Una web para quien tiene el carro varado y busca desde el celular.',
     blocks: [
       {

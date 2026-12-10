@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <title>Torque · Taller automotriz | Demo 2.0</title>
+    <meta name="description" content="Página de muestra de 2.0: taller automotriz ficticio." />
+    <link rel="stylesheet" href="kit/demo.css" />
+    <style>
+      :root {
+        --bg: #111317;
+        --ink: #eef0f3;
+        --accent: #e5322d;
+        --accent-ink: #fff;
+        --surface: #1a1d23;
+        --line: #eef0f322;
+        --steel: #9aa3ad;
+        --radius: 10px;
+        --display: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+      }
+      h1,
+      h2 {
+        text-transform: uppercase;
+        font-style: italic;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+      }
+      h3 {
+        font-family: var(--body);
+        font-weight: 800;
+      }
+      .btn {
+        border-radius: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        font-size: 14px;
+      }
+      .brand {
+        font: italic 900 24px/1 var(--display);
+        text-transform: uppercase;
+      }
+      .brand i {
+        color: var(--accent);
+      }
+      .hero {
+        position: relative;
+        margin-top: -74px;
+        padding: calc(74px + clamp(40px, 6vw, 80px)) var(--pad) clamp(50px, 7vw, 90px);
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: clamp(24px, 4vw, 60px);
+        align-items: center;
+        overflow: hidden;
+        min-height: min(92vh, 860px);
+      }
+      .hero video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+      }
+      .hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(90deg, #111317f2 0%, #111317b3 55%, #11131766 100%);
+      }
+      .hero > * {
+        position: relative;
+        z-index: 2;
+      }
+      .hero h1 {
+        font-size: clamp(48px, 8vw, 120px);
+        line-height: 0.9;
+      }
+      .hero h1 span {
+        color: var(--accent);
+      }
+      .hero .lead {
+        color: #eef0f3bf;
+        margin: 22px 0 28px;
+      }
+      .sos {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 18px;
+        color: var(--steel);
+        font-size: 14px;
+        background: none;
+        border: 0;
+        padding: 0;
+      }
+      .sos b {
+        color: var(--ink);
+        text-decoration: underline;
+      }
+      .quote {
+        background: #111317e6;
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: clamp(22px, 3vw, 30px);
+      }
+      .quote .est {
+        margin-top: 18px;
+        padding: 16px 18px;
+        border-radius: 12px;
+        background: #e5322d18;
+        border: 1px solid #e5322d55;
+      }
+      .quote .est b {
+        display: block;
+        font: italic 900 clamp(26px, 3vw, 34px) var(--display);
+      }
+      .services {
+        grid-template-columns: repeat(3, 1fr);
+        margin-top: 28px;
+      }
+      .svc {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        display: grid;
+        gap: 8px;
+        text-align: left;
+        transition:
+          border-color 0.3s,
+          transform 0.4s var(--ease);
+      }
+      .svc:hover {
+        border-color: var(--accent);
+        transform: translateY(-3px);
+      }
+      .svc .ic {
+        font-size: 28px;
+      }
+      .svc .from {
+        color: var(--accent);
+        font-weight: 800;
+      }
+      .track {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: clamp(24px, 5vw, 70px);
+        align-items: start;
+      }
+      .track form {
+        display: flex;
+        gap: 10px;
+        margin-top: 22px;
+      }
+      .track form .input {
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 800;
+      }
+      .status-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: clamp(22px, 3vw, 32px);
+        min-height: 300px;
+      }
+      .stepper {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+        margin: 22px 0;
+        border: 0;
+        border-radius: 0;
+      }
+      .stepper div {
+        display: grid;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--steel);
+        text-align: center;
+      }
+      .stepper i {
+        height: 6px;
+        border-radius: 3px;
+        background: var(--line);
+        position: relative;
+        overflow: hidden;
+      }
+      .stepper i::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.5s var(--ease);
+        transition-delay: var(--d, 0s);
+      }
+      .stepper .is-done i::after {
+        transform: none;
+      }
+      .stepper .is-done {
+        color: var(--ink);
+        font-weight: 700;
+      }
+      .log {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+        font-size: 14px;
+      }
+      .log li {
+        display: grid;
+        grid-template-columns: 70px 1fr;
+        gap: 12px;
+        animation: rise 0.4s var(--ease) both;
+      }
+      .log time {
+        color: var(--steel);
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+      }
+      .approve {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        margin-top: 18px;
+        padding: 14px;
+        border-radius: 12px;
+        background: #ffffff08;
+        border: 1px dashed var(--line);
+        flex-wrap: wrap;
+      }
+      .approve > div {
+        flex: 1 1 140px;
+      }
+      .approve img {
+        width: 90px;
+        height: 70px;
+        border-radius: 8px;
+      }
+      .km {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(24px, 5vw, 70px);
+        align-items: center;
+      }
+      .gauge {
+        position: relative;
+        height: 18px;
+        border-radius: 9px;
+        background: var(--surface);
+        overflow: hidden;
+        margin: 20px 0 10px;
+      }
+      .gauge i {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, #2fbf71, #f2a541 70%, #e5322d);
+        transform-origin: left;
+        transition: transform 0.4s var(--ease);
+      }
+      input[type='range'] {
+        width: 100%;
+        accent-color: var(--accent);
+      }
+      .km .big {
+        font: italic 900 clamp(40px, 6vw, 72px) / 1 var(--display);
+      }
+      .plans {
+        grid-template-columns: repeat(3, 1fr);
+        margin-top: 28px;
+      }
+      .plan {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 28px;
+        display: grid;
+        gap: 12px;
+        align-content: start;
+      }
+      .plan.is-pop {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent);
+      }
+      .plan .price {
+        font: italic 900 38px var(--display);
+      }
+      .plan ul {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--steel);
+        display: grid;
+        gap: 6px;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        grid-template-rows: 220px 220px;
+        gap: 10px;
+        margin-top: 26px;
+      }
+      .gallery .media:first-child {
+        grid-row: span 2;
+      }
+      @media (max-width: 960px) {
+        .hero,
+        .track,
+        .km {
+          grid-template-columns: 1fr;
+        }
+        .services,
+        .plans {
+          grid-template-columns: 1fr;
+        }
+        .gallery {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: 200px 140px 140px;
+        }
+        .gallery .media:first-child {
+          grid-column: span 2;
+          grid-row: span 1;
+        }
+        .stepper div span {
+          font-size: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-bar">
+      <span><b>Proyecto demostrativo</b> · Torque, taller automotriz ficticio</span>
+      <a href="index.html">← Portafolio 2.0</a>
+    </div>
+
+    <header class="top">
+      <a class="brand" href="#inicio">Torque<i>//</i></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#seguimiento">Seguimiento</a>
+        <a href="#mantenimiento">Mantenimiento</a>
+        <a href="#planes">Planes</a>
+        <a class="btn" href="#inicio" id="top-quote">Cotizar</a>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <video autoplay muted loop playsinline poster="../videos/torque-poster.webp" aria-hidden="true">
+          <source src="../videos/torque.mp4" type="video/mp4" />
+        </video>
+        <div data-reveal>
+          <p class="status" id="status" style="margin-bottom: 18px">Consultando horario…</p>
+          <h1>Siempre en <span>movimiento.</span></h1>
+          <p class="lead">Diagnóstico, mantenimiento y reparación con precios claros desde antes de entrar. Te mandamos fotos de lo que encontramos y tú apruebas.</p>
+          <a class="btn" href="#seguimiento">Ver estado de mi carro</a>
+          <br />
+          <button class="sos" id="sos">🚨 ¿Varado? <b>Pide grúa ahora</b></button>
+        </div>
+        <form class="quote" id="quote" data-reveal>
+          <h3 style="font-size: 22px; margin-bottom: 16px">Cotiza en 10 segundos</h3>
+          <div class="field"><label for="q-svc">Servicio</label><select class="input" id="q-svc"></select></div>
+          <div class="field"><label for="q-car">Tipo de vehículo</label>
+            <select class="input" id="q-car"><option value="1">Automóvil</option><option value="1.2">Camioneta / SUV</option><option value="1.45">Pick-up / 4x4</option></select>
+          </div>
+          <div class="field"><label for="q-year">Año del modelo: <b id="q-year-v">2018</b></label><input type="range" id="q-year" min="2005" max="2025" value="2018" /></div>
+          <div class="est" aria-live="polite"><span class="small muted">Estimado</span><b id="q-est">$0</b><span class="small muted" id="q-time"></span></div>
+          <button class="btn btn--block" style="margin-top: 16px">Agendar este servicio</button>
+          <p class="small muted" style="margin-top: 10px">Valores de ejemplo; el precio final se confirma tras el diagnóstico.</p>
+        </form>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" style="font-family: var(--display); font-style: italic; text-transform: uppercase"><span>Escáner computarizado</span><span>Frenos</span><span>Suspensión</span><span>Aire acondicionado</span><span>Alineación</span><span>Escáner computarizado</span><span>Frenos</span><span>Suspensión</span><span>Aire acondicionado</span><span>Alineación</span></div>
+      </div>
+
+      <section class="section" id="servicios">
+        <p class="eyebrow">01 · Servicios</p>
+        <h2 data-reveal>Lo que hacemos.</h2>
+        <div class="grid services" id="services" data-stagger></div>
+        <p class="small muted" style="margin-top: 12px">Toca un servicio para cotizarlo arriba.</p>
+      </section>
+
+      <section class="section track" id="seguimiento" style="background: #15181d">
+        <div data-reveal>
+          <p class="eyebrow">02 · Seguimiento</p>
+          <h2>¿Cómo va mi carro?</h2>
+          <p class="lead" style="margin-top: 16px">Escribe el código de tu orden. Prueba con <b style="color: var(--ink)">DEMO20</b> o <b style="color: var(--ink)">TQ-1234</b>.</p>
+          <form id="track">
+            <input class="input" id="code" value="DEMO20" aria-label="Código de la orden" autocomplete="off" />
+            <button class="btn">Consultar</button>
+          </form>
+        </div>
+        <div class="status-card" id="status-card" aria-live="polite">
+          <p class="muted">Aquí verás el avance de tu vehículo en tiempo real.</p>
+        </div>
+      </section>
+
+      <section class="section km" id="mantenimiento">
+        <div data-reveal>
+          <p class="eyebrow">03 · Mantenimiento</p>
+          <h2>¿Cuándo te toca el aceite?</h2>
+          <div class="field" style="margin-top: 22px"><label for="km-last">Kilometraje del último cambio: <b id="km-last-v"></b></label><input type="range" id="km-last" min="0" max="120000" step="500" value="45000" /></div>
+          <div class="field"><label for="km-now">Kilometraje actual: <b id="km-now-v"></b></label><input type="range" id="km-now" min="0" max="130000" step="500" value="49500" /></div>
+          <div class="chips" id="oil">
+            <button class="chip" aria-pressed="true" data-i="5000">Mineral · 5.000 km</button>
+            <button class="chip" aria-pressed="false" data-i="10000">Sintético · 10.000 km</button>
+          </div>
+        </div>
+        <div class="card" style="background: var(--surface)" data-reveal>
+          <p class="small muted">Te faltan</p>
+          <p class="big" id="km-left">0 km</p>
+          <div class="gauge"><i id="km-bar"></i></div>
+          <p id="km-msg" class="muted"></p>
+          <button class="btn" id="km-remind" style="margin-top: 18px">Recordármelo por WhatsApp</button>
+        </div>
+      </section>
+
+      <section class="section" id="planes" style="background: #15181d">
+        <p class="eyebrow">04 · Planes</p>
+        <h2 data-reveal>Mantenimiento sin pensarlo.</h2>
+        <div class="grid plans" data-stagger>
+          <article class="plan" data-reveal><h3>Básico</h3><p class="price">$149.000</p><ul><li>Cambio de aceite y filtro</li><li>Revisión de 20 puntos</li><li>Nivel de líquidos</li></ul></article>
+          <article class="plan is-pop" data-reveal><h3>Preventivo <span class="small" style="color: var(--accent)">· más elegido</span></h3><p class="price">$289.000</p><ul><li>Todo lo del Básico</li><li>Revisión de frenos</li><li>Rotación de llantas</li><li>Escáner computarizado</li></ul></article>
+          <article class="plan" data-reveal><h3>Completo</h3><p class="price">$489.000</p><ul><li>Todo lo del Preventivo</li><li>Alineación y balanceo</li><li>Sincronización</li><li>Lavado de motor</li></ul></article>
+        </div>
+        <p class="small muted" style="margin-top: 12px">Precios de ejemplo.</p>
+      </section>
+
+      <section class="section">
+        <p class="eyebrow">05 · El taller</p>
+        <h2 data-reveal>Herramienta de verdad.</h2>
+        <div class="gallery" data-lightbox>
+          <div class="media" data-reveal><img data-img="demo-torque-taller" alt="Taller con carros en reparación" /></div>
+          <div class="media" data-reveal><img data-img="demo-torque-motor-azul" alt="Motor restaurado" data-sizes="(min-width: 960px) 25vw, 50vw" /></div>
+          <div class="media" data-reveal><img data-img="demo-torque-elevador" alt="Carros en elevadores" data-sizes="(min-width: 960px) 25vw, 50vw" /></div>
+          <div class="media" data-reveal><img data-img="demo-torque-servicio" alt="Mecánico revisando un carro" data-sizes="(min-width: 960px) 25vw, 50vw" /></div>
+          <div class="media" data-reveal><img data-img="project-torque-3" alt="Manos trabajando con una llave" data-sizes="(min-width: 960px) 25vw, 50vw" /></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Ejemplo conceptual · Marca ficticia · Imágenes de banco (Unsplash, Mixkit) · Sin operaciones reales</span>
+      <span>Diseñado por 2.0 / Andrea &amp; Juan</span>
+    </footer>
+
+    <button class="fab" id="wa" aria-label="Escribir por WhatsApp (simulación)">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3Z" /></svg>
+    </button>
+
+    <script src="kit/demo.js"></script>
+    <script>
+      const { $, $$, toast, money, status, wa } = Demo;
+      status($('#status'), { 1: [7, 18], 2: [7, 18], 3: [7, 18], 4: [7, 18], 5: [7, 18], 6: [8, 14] });
+
+      /* Servicios y cotizador: [icono, nombre, detalle, precio base, horas] */
+      const SV = [
+        ['🛢️', 'Cambio de aceite', 'Aceite, filtro y revisión de 20 puntos.', 140000, 1],
+        ['🛑', 'Frenos', 'Pastillas, discos y líquido de frenos.', 220000, 2],
+        ['🔌', 'Diagnóstico electrónico', 'Escáner y reporte con fotos.', 90000, 1],
+        ['🌀', 'Suspensión', 'Amortiguadores, tijeras y bujes.', 380000, 4],
+        ['❄️', 'Aire acondicionado', 'Carga de gas y limpieza del sistema.', 160000, 2],
+        ['🎯', 'Alineación y balanceo', 'Con equipo computarizado.', 95000, 1],
+      ];
+      $('#services').innerHTML = SV.map(([ic, n, d, p], i) => `<button class="svc" data-reveal data-svc="${i}"><span class="ic">${ic}</span><h3>${n}</h3><p class="muted small">${d}</p><span class="from">desde ${money(p)}</span></button>`).join('');
+      Demo.reveal($('#services'));
+      $('#q-svc').innerHTML = SV.map(([, n], i) => `<option value="${i}">${n}</option>`).join('');
+      const est = () => {
+        const s = SV[$('#q-svc').value];
+        const y = +$('#q-year').value;
+        const k = +$('#q-car').value * (y < 2012 ? 1.15 : 1);
+        const lo = Math.round((s[3] * k) / 1000) * 1000;
+        $('#q-year-v').textContent = y;
+        $('#q-est').textContent = `${money(lo)} – ${money(Math.round((lo * 1.25) / 1000) * 1000)}`;
+        $('#q-time').textContent = `Tiempo aproximado: ${s[4]} ${s[4] === 1 ? 'hora' : 'horas'}`;
+      };
+      ['q-svc', 'q-car', 'q-year'].forEach((id) => $('#' + id).addEventListener('input', est));
+      est();
+      $('#services').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-svc]');
+        if (!b) return;
+        $('#q-svc').value = b.dataset.svc;
+        est();
+        $('#inicio').scrollIntoView({ behavior: 'smooth' });
+        toast(`${SV[b.dataset.svc][1]} listo para cotizar`);
+      });
+      $('#quote').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const s = SV[$('#q-svc').value];
+        wa(`Hola, Torque 🔧\nQuiero agendar: ${s[1]}\nVehículo: ${$('#q-car').selectedOptions[0].text}, modelo ${$('#q-year').value}\nEstimado que vi en la web: ${$('#q-est').textContent}`, { to: 'Torque · Taller' });
+      });
+
+      /* Seguimiento */
+      const STEPS = ['Recibido', 'Diagnóstico', 'Repuestos', 'Reparación', 'Listo'];
+      const ORDERS = {
+        DEMO20: { car: 'Mazda 3 · 2019', plate: 'ABC 123', step: 2, eta: 'Hoy, 5:00 p. m.', log: [['7:45', 'Vehículo recibido y fotografiado'], ['9:10', 'Escáner: sensor de oxígeno con falla'], ['10:30', 'Presupuesto enviado; esperando tu aprobación']] },
+        'TQ-1234': { car: 'Chevrolet Tracker · 2016', plate: 'XYZ 789', step: 4, eta: 'Listo para entregar', log: [['Ayer', 'Recibido'], ['Ayer', 'Cambio de pastillas y discos'], ['8:00', 'Prueba de ruta aprobada'], ['9:15', 'Lavado de cortesía terminado']] },
+      };
+      $('#track').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = $('#code').value.trim().toUpperCase();
+        const o = ORDERS[code];
+        const card = $('#status-card');
+        if (!o) {
+          card.innerHTML = '<h3>No encontramos esa orden</h3><p class="muted" style="margin-top:8px">Prueba con DEMO20 o TQ-1234.</p>';
+          return;
+        }
+        card.innerHTML = `<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><p class="small muted">Orden ${code}</p><h3 style="font-size:22px">${o.car}</h3><p class="small muted">Placa ${o.plate}</p></div><div style="text-align:right"><p class="small muted">Entrega estimada</p><b>${o.eta}</b></div></div>
+          <div class="stepper">${STEPS.map((s, i) => `<div class="${i <= o.step ? 'is-done' : ''}"><i style="--d:${i * 0.18}s"></i><span>${s}</span></div>`).join('')}</div>
+          <ul class="log">${o.log.map(([t, m], i) => `<li style="animation-delay:${0.4 + i * 0.12}s"><time>${t}</time><span>${m}</span></li>`).join('')}</ul>
+          ${o.step === 2 ? `<div class="approve"><img src="../images/demo-torque-motor-400.webp" alt="Foto del diagnóstico"><div><b>Sensor de oxígeno</b><p class="small muted">Repuesto + mano de obra: $410.000</p></div><button class="btn" id="approve">Aprobar</button></div>` : `<button class="btn" style="margin-top:18px" id="pickup">Agendar recogida</button>`}`;
+        card.querySelectorAll('.stepper div').forEach((d) => d.classList.remove('is-done'));
+        requestAnimationFrame(() => requestAnimationFrame(() => card.querySelectorAll('.stepper div').forEach((d, i) => i <= o.step && d.classList.add('is-done'))));
+      });
+      document.addEventListener('click', (e) => {
+        if (e.target.id === 'approve') {
+          ORDERS.DEMO20.step = 3;
+          ORDERS.DEMO20.eta = 'Hoy, 6:30 p. m.';
+          ORDERS.DEMO20.log.push(['Ahora', 'Presupuesto aprobado por el cliente ✓']);
+          $('#track').requestSubmit();
+          toast('Presupuesto aprobado (simulación)');
+        }
+        if (e.target.id === 'pickup') toast('Recogida simulada: te esperamos en el taller');
+      });
+      $('#track').requestSubmit();
+
+      /* Kilometraje */
+      const km = () => {
+        const last = +$('#km-last').value;
+        let now = +$('#km-now').value;
+        if (now < last) {
+          now = last;
+          $('#km-now').value = last;
+        }
+        const every = +$('#oil [aria-pressed="true"]').dataset.i;
+        const used = now - last;
+        const left = every - used;
+        $('#km-last-v').textContent = last.toLocaleString('es-CO') + ' km';
+        $('#km-now-v').textContent = now.toLocaleString('es-CO') + ' km';
+        $('#km-left').textContent = left > 0 ? left.toLocaleString('es-CO') + ' km' : '¡Ya!';
+        $('#km-left').style.color = left <= 0 ? 'var(--accent)' : left < every * 0.2 ? '#f2a541' : '';
+        $('#km-bar').style.transform = `scaleX(${Math.min(1, Math.max(0, used / every))})`;
+        $('#km-msg').textContent = left <= 0 ? `Te pasaste ${(-left).toLocaleString('es-CO')} km. Agenda tu cambio cuanto antes.` : `Próximo cambio a los ${(last + every).toLocaleString('es-CO')} km.`;
+      };
+      ['km-last', 'km-now'].forEach((id) => $('#' + id).addEventListener('input', km));
+      $('#oil').addEventListener('click', (e) => {
+        const b = e.target.closest('.chip');
+        if (!b) return;
+        $$('#oil .chip').forEach((x) => x.setAttribute('aria-pressed', x === b));
+        km();
+      });
+      km();
+      $('#km-remind').onclick = () => wa(`🔧 Torque · Recordatorio\nTu próximo cambio de aceite es a los ${(+$('#km-last').value + +$('#oil [aria-pressed="true"]').dataset.i).toLocaleString('es-CO')} km.\n¿Te agendamos? Responde SÍ.`, { to: 'Torque · Taller', note: 'Así le llegaría al cliente el recordatorio automático. Simulación.' });
+
+      $('#sos').onclick = () => wa('🚨 Hola, Torque. Estoy varado en la vía y necesito grúa.\nMi ubicación: (se compartiría desde el celular)', { to: 'Torque · Emergencias' });
+      $('#top-quote').onclick = () => setTimeout(() => $('#q-svc').focus(), 500);
+      $('#wa').onclick = () => wa('Hola, Torque 🔧\n¿Tienen cupo mañana para revisión de frenos?', { to: 'Torque · Taller' });
+    </script>
+  </body>
+</html>

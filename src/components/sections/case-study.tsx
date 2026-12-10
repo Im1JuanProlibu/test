@@ -2,10 +2,12 @@ import { Parallax } from '@/components/motion/parallax';
 import { Reveal } from '@/components/motion/reveal';
 import { SplitReveal } from '@/components/motion/split-reveal';
 import { Arrow } from '@/components/ui/arrow';
+import { ButtonLink } from '@/components/ui/button';
 import { SectionLabel } from '@/components/ui/label';
 import { LazyVideo } from '@/components/ui/lazy-video';
 import { Picture } from '@/components/ui/picture';
 import { TransitionLink } from '@/components/ui/transition-link';
+import { withBase } from '@/lib/base-path';
 import { cn } from '@/lib/utils';
 import type { Project, ProjectBlock } from '@/types/content';
 
@@ -122,6 +124,11 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
           <div className="mt-12 grid gap-10 border-t border-cream/15 pt-8 md:grid-cols-12">
             <Reveal className="md:col-span-6">
               <p className="t-lead">{project.summary}</p>
+              {project.sample && (
+                <ButtonLink href={withBase(project.sample)} external className="mt-8 w-fit">
+                  Ver la página de muestra
+                </ButtonLink>
+              )}
             </Reveal>
             <Reveal
               as="ul"

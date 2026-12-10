@@ -45,14 +45,33 @@ test('los proyectos demostrativos están señalados', async ({ page }) => {
   await expect(page.getByText('Proyecto demostrativo').first()).toBeVisible();
 });
 
-test('encuentra tu industria: cada opción abre su propuesta', async ({ page }) => {
+test('encuentra tu industria: cada opción abre su página de muestra', async ({ page, context }) => {
   await skipIntro(page);
   await page.goto('/proyectos');
   await waitReady(page);
-  await page
-    .locator('#tu-industria')
-    .getByRole('link', { name: /Taller automotriz/ })
-    .click();
-  await expect(page).toHaveURL(/\/proyectos\/torque\/?$/);
-  await expect(page.locator('h1')).toHaveText(/Torque/i);
+  const tile = page.locator('#tu-industria').getByRole('link', { name: /Taller automotriz/ });
+  await expect(tile).toHaveAttribute('href', /\/demos\/taller\.html$/);
+  await expect(tile).toHaveAttribute('target', '_blank');
+  const [demo] = await Promise.all([context.waitForEvent('page'), tile.click()]);
+  await demo.waitForLoadState();
+  await expect(demo).toHaveTitle(/Taller automotriz \| Demo 2\.0/);
+  await expect(demo.getByText('Proyecto demostrativo').first()).toBeVisible();
+});
+
+test('cada caso enlaza su página de muestra', async ({ page, request }) => {
+  await skipIntro(page);
+  await page.goto('/proyectos/miga');
+  const btn = page.getByRole('link', { name: /Ver la página de muestra/ });
+  await expect(btn).toHaveAttribute('href', /\/demos\/panaderia\.html$/);
+  for (const f of [
+    'index',
+    'restaurante',
+    'panaderia',
+    'barberia',
+    'peluqueria',
+    'contadores',
+    'taller',
+  ]) {
+    expect((await request.get(`/demos/${f}.html`)).status()).toBe(200);
+  }
 });

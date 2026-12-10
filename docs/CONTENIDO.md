@@ -56,6 +56,33 @@ mismos objetos: `industry` (nombre e ícono de la opción) y `pitch` (frase cort
 Cada opción abre directamente el caso de esa industria; agregar un caso con esos
 campos agrega una opción al selector.
 
+**Páginas de muestra** (`public/demos/`): una web navegable por industria, con
+la misma marca ficticia del caso, más un índice (`/demos/index.html`) que las
+filtra por lo que hacen (agendar, pedidos, cotizar, fidelizar).
+
+| Archivo | Marca | Interacciones |
+| --- | --- | --- |
+| `restaurante.html` | Brasa Sabanera | menú por pestañas con pedido, reservas, cotizador de eventos, cómo llegar |
+| `panaderia.html` | Miga | horno en vivo, carrito con domicilio, torta a la medida |
+| `barberia.html` | Filo | agenda en 4 pasos con barbero, galería filtrable, tarjeta de sellos |
+| `peluqueria.html` | Raíz | arma tu cita (precio según largo), simulador de color, test de cabello, reservas |
+| `contadores.html` | Cifra | diagnóstico, calendario de vencimientos por NIT, planes mensual/anual, formulario |
+| `taller.html` | Torque | cotizador, estado del carro por código (`DEMO20`, `TQ-1234`), aprobar presupuesto, recordatorio de aceite |
+
+Comparten un kit en `public/demos/kit/` (`demo.css` con los componentes y
+`demo.js`, que expone `window.Demo`: días, horario abierto/cerrado, toast,
+lightbox, comparador, contadores y la vista previa de WhatsApp). Cada página
+define su tema con variables CSS en `:root`. Las imágenes se cargan con
+`<img data-img="nombre">` desde `public/images/` (las `demo-*` están en
+`scripts/assets.manifest.mjs`) y los videos desde `public/videos/`, con rutas
+relativas para que funcionen con cualquier `basePath`.
+
+Todo es simulado: nada se guarda ni se envía, y los «mensajes de WhatsApp» son
+una vista previa que lo dice. Llevan `noindex` para que los buscadores no las
+muestren como negocios reales. Se enlazan con el campo `sample` del proyecto: el
+selector de industria y el botón «Ver la página de muestra» de cada caso abren
+esa página en una pestaña nueva.
+
 Ninguna usa nombres ni datos de negocios reales (se verificó contra la lista de
 prospectos). Fotos de Unsplash y videos de Mixkit (ver `ASSET_LICENSES.md`).
 

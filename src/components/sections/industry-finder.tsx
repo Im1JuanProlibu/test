@@ -13,6 +13,7 @@ import { ButtonLink } from '@/components/ui/button';
 import { SectionLabel } from '@/components/ui/label';
 import { TransitionLink } from '@/components/ui/transition-link';
 import { projects } from '@/data/projects';
+import { withBase } from '@/lib/base-path';
 import type { IndustryIcon } from '@/types/content';
 
 const icons: Record<IndustryIcon, LucideIcon> = {
@@ -93,34 +94,54 @@ export function IndustryFinder({
             ¿Qué tipo de negocio tienes?
           </SplitReveal>
           <p className="mt-6 max-w-sm text-muted">
-            Elige tu industria y mira la propuesta que haríamos para tu marca.
+            Elige tu industria y navega la página web de muestra que haríamos para tu marca.
           </p>
         </div>
 
         <ul className="grid grid-cols-2 gap-3 self-end sm:grid-cols-3 lg:col-span-7">
           {projects.map((p) => {
             const Icon = icons[p.industry.icon];
+            const cls =
+              'group/opt flex h-full min-h-32 flex-col justify-between gap-6 border border-cream/15 p-4 transition-colors duration-300 hover:border-lime hover:bg-lime/10 focus-visible:border-lime sm:p-5';
+            const body = (
+              <>
+                <span className="flex items-start justify-between gap-3">
+                  <Icon
+                    aria-hidden="true"
+                    strokeWidth={1.6}
+                    className="size-6 text-violet-light transition-colors group-hover/opt:text-lime"
+                  />
+                  <Arrow className="text-muted transition-colors group-hover/opt:text-lime" />
+                </span>
+                <span>
+                  <span className="block leading-tight font-medium">{p.industry.label}</span>
+                  <span className="mt-2 hidden text-sm text-muted lg:block">{p.pitch}</span>
+                  <span className="sr-only">
+                    {p.sample
+                      ? ' — ver página de muestra (se abre en una pestaña nueva)'
+                      : ' — ver propuesta'}
+                  </span>
+                </span>
+              </>
+            );
             return (
               <li key={p.slug}>
-                <TransitionLink
-                  href={`/proyectos/${p.slug}`}
-                  data-cursor="link"
-                  className="group/opt flex h-full min-h-32 flex-col justify-between gap-6 border border-cream/15 p-4 transition-colors duration-300 hover:border-lime hover:bg-lime/10 focus-visible:border-lime sm:p-5"
-                >
-                  <span className="flex items-start justify-between gap-3">
-                    <Icon
-                      aria-hidden="true"
-                      strokeWidth={1.6}
-                      className="size-6 text-violet-light transition-colors group-hover/opt:text-lime"
-                    />
-                    <Arrow className="text-muted transition-colors group-hover/opt:text-lime" />
-                  </span>
-                  <span>
-                    <span className="block leading-tight font-medium">{p.industry.label}</span>
-                    <span className="mt-2 hidden text-sm text-muted lg:block">{p.pitch}</span>
-                    <span className="sr-only"> — ver propuesta</span>
-                  </span>
-                </TransitionLink>
+                {/* Con página de muestra: se abre la web navegable de ese negocio. */}
+                {p.sample ? (
+                  <a
+                    href={withBase(p.sample)}
+                    target="_blank"
+                    rel="noopener"
+                    data-cursor="link"
+                    className={cls}
+                  >
+                    {body}
+                  </a>
+                ) : (
+                  <TransitionLink href={`/proyectos/${p.slug}`} data-cursor="link" className={cls}>
+                    {body}
+                  </TransitionLink>
+                )}
               </li>
             );
           })}

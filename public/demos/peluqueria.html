@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <title>Raíz · Peluquería y estética | Demo 2.0</title>
+    <meta name="description" content="Página de muestra de 2.0: salón de belleza ficticio." />
+    <link rel="stylesheet" href="kit/demo.css" />
+    <style>
+      :root {
+        --bg: #faf6f1;
+        --ink: #43302b;
+        --accent: #a8706b;
+        --accent-ink: #fff;
+        --sage: #8d9a7f;
+        --blush: #efdcd5;
+        --radius: 20px;
+        --display: 'Didot', 'Bodoni 72', 'Iowan Old Style', Georgia, serif;
+      }
+      h1,
+      h2 {
+        font-weight: 400;
+      }
+      h1 em,
+      h2 em {
+        color: var(--accent);
+      }
+      .brand {
+        font: 400 28px/1 var(--display);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: clamp(28px, 5vw, 80px);
+        align-items: center;
+        padding: clamp(24px, 4vw, 50px) var(--pad) clamp(60px, 8vw, 110px);
+      }
+      .hero .lead {
+        margin: 22px 0 30px;
+      }
+      .arch {
+        aspect-ratio: 4 / 5;
+        border-radius: 999px 999px var(--radius) var(--radius);
+        position: relative;
+      }
+      .arch-wrap {
+        position: relative;
+      }
+      .float {
+        position: absolute;
+        right: -10px;
+        bottom: 30px;
+        background: #fff;
+        border-radius: 16px;
+        padding: 14px 18px;
+        box-shadow: 0 20px 40px -24px #43302b80;
+        font-size: 14px;
+      }
+      .float b {
+        display: block;
+        font: 400 26px var(--display);
+        color: var(--accent);
+      }
+      .rituals {
+        background: var(--blush);
+        padding: 18px var(--pad);
+        display: flex;
+        justify-content: space-around;
+        gap: 20px;
+        flex-wrap: wrap;
+        font: italic 400 clamp(18px, 2vw, 24px) var(--display);
+      }
+      .svc-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: clamp(24px, 4vw, 60px);
+        margin-top: 28px;
+        align-items: start;
+      }
+      .svc {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 6px 16px;
+        align-items: center;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .svc h3 {
+        font-family: var(--body);
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .svc p {
+        grid-column: 1;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .svc .price {
+        font: 400 22px var(--display);
+        white-space: nowrap;
+      }
+      .svc .toggle {
+        grid-row: span 2;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1.5px solid var(--accent);
+        background: transparent;
+        color: var(--accent);
+        font-size: 20px;
+        transition: all 0.25s var(--ease);
+      }
+      .svc .toggle[aria-pressed='true'] {
+        background: var(--accent);
+        color: #fff;
+        transform: rotate(45deg);
+      }
+      .basket {
+        position: sticky;
+        top: 100px;
+        background: #fff;
+      }
+      .basket ul {
+        list-style: none;
+        padding: 0;
+        margin: 14px 0;
+        display: grid;
+        gap: 8px;
+        font-size: 15px;
+      }
+      .basket li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .basket .sum {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        font-weight: 700;
+      }
+      .tone {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(24px, 5vw, 70px);
+        align-items: center;
+      }
+      .tone .compare {
+        aspect-ratio: 4 / 5;
+      }
+      .swatches {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 22px 0;
+      }
+      .swatch {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        border: 3px solid #fff;
+        box-shadow: 0 0 0 1.5px var(--line);
+        transition: transform 0.25s var(--ease);
+      }
+      .swatch[aria-pressed='true'] {
+        box-shadow: 0 0 0 2.5px var(--accent);
+        transform: scale(1.08);
+      }
+      .quiz {
+        background: #43302b;
+        color: #faf6f1;
+        --ink: #faf6f1;
+        --line: #faf6f128;
+        --surface: #ffffff10;
+        border-radius: 0;
+      }
+      .quiz__box {
+        max-width: 880px;
+        margin: 30px auto 0;
+        text-align: center;
+      }
+      .quiz__q {
+        display: none;
+        animation: rise 0.5s var(--ease);
+      }
+      .quiz__q.is-on {
+        display: block;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+      }
+      .quiz__opts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 22px;
+      }
+      .quiz__opts button {
+        padding: 26px 16px;
+        border-radius: var(--radius);
+        border: 1.5px solid var(--line);
+        background: var(--surface);
+        font-size: 16px;
+        transition: all 0.25s var(--ease);
+      }
+      .quiz__opts button:hover {
+        border-color: var(--bg);
+        transform: translateY(-3px);
+      }
+      .quiz__opts span {
+        display: block;
+        font-size: 28px;
+        margin-bottom: 8px;
+      }
+      .result {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 26px;
+        text-align: left;
+        align-items: center;
+      }
+      .result .media {
+        aspect-ratio: 4 / 5;
+        border-radius: 999px 999px var(--radius) var(--radius);
+      }
+      .progress {
+        height: 3px;
+        background: var(--line);
+        margin: 0 auto 26px;
+        max-width: 320px;
+      }
+      .progress i {
+        display: block;
+        height: 100%;
+        background: var(--accent);
+        transition: width 0.5s var(--ease);
+      }
+      .masonry {
+        columns: 3;
+        column-gap: 12px;
+        margin-top: 26px;
+      }
+      .masonry .media {
+        margin-bottom: 12px;
+        break-inside: avoid;
+      }
+      .book {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+      @media (max-width: 900px) {
+        .hero,
+        .svc-grid,
+        .tone,
+        .book {
+          grid-template-columns: 1fr;
+        }
+        .basket {
+          position: relative;
+          top: 0;
+        }
+        .quiz__opts {
+          grid-template-columns: 1fr;
+        }
+        .result {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .result .media {
+          max-width: 220px;
+          margin: 0 auto;
+        }
+        .masonry {
+          columns: 2;
+        }
+        .float {
+          right: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-bar">
+      <span><b>Proyecto demostrativo</b> · Raíz, salón de belleza ficticio</span>
+      <a href="index.html">← Portafolio 2.0</a>
+    </div>
+
+    <header class="top">
+      <a class="brand" href="#inicio">Raíz</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#color">Color</a>
+        <a href="#ritual">Tu ritual</a>
+        <a href="#galeria">Galería</a>
+        <a class="btn" href="#reservar">Reservar</a>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div data-reveal>
+          <p class="status" id="status" style="margin-bottom: 20px">Consultando horario…</p>
+          <h1>Belleza que nace <em>de la raíz.</em></h1>
+          <p class="lead">Cabello, color, uñas y cuidado facial en un espacio tranquilo. Arma tu cita con los servicios que quieras y te decimos cuánto dura y cuánto cuesta.</p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap">
+            <a class="btn" href="#servicios">Armar mi cita →</a>
+            <a class="btn btn--ghost" href="#ritual">¿Qué necesito?</a>
+          </div>
+        </div>
+        <div class="arch-wrap" data-reveal>
+          <div class="media arch"><img data-img="project-raiz-2" alt="Estilista secando y peinando el cabello de una clienta" loading="eager" /></div>
+          <div class="float"><b>4,9 ★</b>reseñas de ejemplo</div>
+        </div>
+      </section>
+
+      <div class="rituals" aria-hidden="true"><span>✦ Coloración</span><span>✧ Cuidado capilar</span><span>♡ Uñas</span><span>❀ Facial</span></div>
+
+      <section class="section" id="servicios">
+        <p class="eyebrow">01 · Servicios</p>
+        <h2 data-reveal>El arte de <em>cuidarte.</em></h2>
+        <div class="chips" role="tablist" data-tabs aria-label="Tipo de servicio" style="margin-top: 24px">
+          <button class="chip" role="tab" aria-selected="true" aria-controls="t-cabello">Cabello</button>
+          <button class="chip" role="tab" aria-controls="t-color">Color</button>
+          <button class="chip" role="tab" aria-controls="t-unas">Uñas</button>
+          <button class="chip" role="tab" aria-controls="t-facial">Facial</button>
+        </div>
+        <div class="svc-grid">
+          <div>
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px">
+              <span class="label">Largo de tu cabello:</span>
+              <div class="chips" id="length">
+                <button class="chip" aria-pressed="false" data-k="1">Corto</button>
+                <button class="chip" aria-pressed="true" data-k="1.25">Medio</button>
+                <button class="chip" aria-pressed="false" data-k="1.5">Largo</button>
+              </div>
+            </div>
+            <div id="t-cabello" role="tabpanel"></div>
+            <div id="t-color" role="tabpanel" hidden></div>
+            <div id="t-unas" role="tabpanel" hidden></div>
+            <div id="t-facial" role="tabpanel" hidden></div>
+          </div>
+          <aside class="card basket" aria-live="polite">
+            <p class="eyebrow">Tu cita</p>
+            <ul id="basket"><li class="muted">Toca + para agregar servicios.</li></ul>
+            <p class="sum"><span>Duración</span><span id="b-dur">0 min</span></p>
+            <p class="sum" style="border: 0; padding-top: 6px"><span>Total aproximado</span><span id="b-total">$0</span></p>
+            <a class="btn btn--block" href="#reservar" style="margin-top: 16px">Elegir día y hora</a>
+          </aside>
+        </div>
+        <p class="small muted" style="margin-top: 14px">Precios de ejemplo; el valor final depende de la valoración.</p>
+      </section>
+
+      <section class="section tone" id="color" style="background: #f3ebe3">
+        <div data-reveal>
+          <div class="compare" data-compare>
+            <img data-img="demo-raiz-rubio" alt="Cabello en su tono natural" data-sizes="(min-width: 900px) 45vw, 100vw" />
+            <img data-img="demo-raiz-rubio" alt="Simulación del cabello con el tono elegido" id="tinted" data-sizes="(min-width: 900px) 45vw, 100vw" />
+            <span class="compare__line"></span>
+            <span class="compare__tag" style="left: 12px">Natural</span>
+            <span class="compare__tag" style="right: 12px" id="tone-tag">Cobrizo</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Comparar tono natural y tono elegido" />
+          </div>
+        </div>
+        <div data-reveal>
+          <p class="eyebrow">02 · Simulador de color</p>
+          <h2>Prueba un tono <em>antes de decidir.</em></h2>
+          <p class="lead" style="margin-top: 16px">Elige un color y desliza la imagen para compararlo con el tono natural.</p>
+          <div class="swatches" id="swatches">
+            <button class="swatch" aria-pressed="true" style="background: linear-gradient(135deg, #b5552d, #7d2d16)" data-name="Cobrizo" data-f="sepia(.55) saturate(2.2) hue-rotate(-18deg) brightness(.85)" aria-label="Cobrizo"></button>
+            <button class="swatch" aria-pressed="false" style="background: linear-gradient(135deg, #c99a5b, #8a5a2b)" data-name="Miel" data-f="sepia(.45) saturate(1.5) brightness(.95)" aria-label="Miel"></button>
+            <button class="swatch" aria-pressed="false" style="background: linear-gradient(135deg, #5a3a2a, #2b1a12)" data-name="Chocolate" data-f="sepia(.5) saturate(1.2) brightness(.55)" aria-label="Chocolate"></button>
+            <button class="swatch" aria-pressed="false" style="background: linear-gradient(135deg, #e6dfd2, #b9ad99)" data-name="Rubio ceniza" data-f="grayscale(.75) brightness(1.18)" aria-label="Rubio ceniza"></button>
+            <button class="swatch" aria-pressed="false" style="background: linear-gradient(135deg, #8d4f7a, #4a2140)" data-name="Borgoña" data-f="sepia(.5) saturate(2) hue-rotate(-60deg) brightness(.65)" aria-label="Borgoña"></button>
+          </div>
+          <p id="tone-desc" class="muted">Cálido e intenso. Ideal para pieles con subtono dorado.</p>
+          <p class="small muted" style="margin-top: 12px">Simulación aproximada con filtros de color; no es un resultado real.</p>
+        </div>
+      </section>
+
+      <section class="section quiz" id="ritual">
+        <div style="text-align: center">
+          <p class="eyebrow" style="color: #faf6f1aa">03 · Tu ritual</p>
+          <h2>¿Qué necesita <em>tu cabello?</em></h2>
+        </div>
+        <div class="quiz__box">
+          <div class="progress"><i id="q-progress" style="width: 0"></i></div>
+          <div class="quiz__q is-on" data-q="0">
+            <h3>¿Cómo sientes tu cabello hoy?</h3>
+            <div class="quiz__opts">
+              <button data-a="hidratar"><span>🌵</span>Seco y opaco</button>
+              <button data-a="reparar"><span>⚡</span>Quebradizo o con frizz</button>
+              <button data-a="color"><span>🎨</span>Bien, pero quiero cambiar</button>
+            </div>
+          </div>
+          <div class="quiz__q" data-q="1">
+            <h3>¿Cada cuánto usas plancha o secador?</h3>
+            <div class="quiz__opts">
+              <button data-a="reparar"><span>🔥</span>Casi todos los días</button>
+              <button data-a="hidratar"><span>🌤</span>De vez en cuando</button>
+              <button data-a="color"><span>🍃</span>Casi nunca</button>
+            </div>
+          </div>
+          <div class="quiz__q" data-q="2">
+            <h3>¿Cuánto tiempo tienes?</h3>
+            <div class="quiz__opts">
+              <button data-a="hidratar"><span>⏱</span>Una hora</button>
+              <button data-a="reparar"><span>☕</span>Una mañana</button>
+              <button data-a="color"><span>🌿</span>Todo el tiempo del mundo</button>
+            </div>
+          </div>
+          <div class="quiz__q" data-q="3">
+            <div class="result" id="q-result"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="galeria">
+        <p class="eyebrow">04 · Galería</p>
+        <h2 data-reveal>Inspiración.</h2>
+        <div class="masonry" data-lightbox>
+          <div class="media" data-reveal style="aspect-ratio: 3/4"><img data-img="demo-raiz-ondas" alt="Ondas con tenaza" data-sizes="(min-width: 900px) 33vw, 50vw" /></div>
+          <div class="media" data-reveal style="aspect-ratio: 1"><img data-img="demo-raiz-nail-art" alt="Uñas decoradas" data-sizes="(min-width: 900px) 33vw, 50vw" /></div>
+          <div class="media" data-reveal style="aspect-ratio: 4/5"><img data-img="demo-raiz-peinado" alt="Recogido para evento" data-sizes="(min-width: 900px) 33vw, 50vw" /></div>
+          <div class="media" data-reveal style="aspect-ratio: 4/3"><img data-img="demo-raiz-salon" alt="Interior del salón" data-sizes="(min-width: 900px) 33vw, 50vw" /></div>
+          <div class="media" data-reveal style="aspect-ratio: 3/4"><img data-img="demo-raiz-oscuro" alt="Cabello oscuro en movimiento" data-sizes="(min-width: 900px) 33vw, 50vw" /></div>
+          <div class="media" data-reveal style="aspect-ratio: 1"><img data-img="project-raiz-3" alt="Manos con manicure" data-sizes="(min-width: 900px) 33vw, 50vw" /></div>
+        </div>
+      </section>
+
+      <section class="section book" id="reservar" style="background: var(--blush)">
+        <div data-reveal>
+          <p class="eyebrow">05 · Reserva</p>
+          <h2>Es tu <em>momento.</em></h2>
+          <p class="lead" style="margin: 16px 0 24px" id="book-sum">Aún no has elegido servicios.</p>
+          <div class="faq">
+            <details><summary>¿Necesito valoración antes del color?</summary><p>Para cambios grandes sí: la primera cita incluye diagnóstico del cabello.</p></details>
+            <details><summary>¿Puedo cancelar?</summary><p>Hasta 6 horas antes, sin costo, desde el mensaje de recordatorio.</p></details>
+            <details><summary>¿Atienden novias?</summary><p>Sí, con prueba de peinado y maquillaje una semana antes.</p></details>
+          </div>
+        </div>
+        <div class="card" style="background: #fff" data-reveal>
+          <span class="label">Día <span class="muted small">(lunes cerrado)</span></span>
+          <div class="days" id="days" style="margin: 10px 0 18px"></div>
+          <span class="label">Hora</span>
+          <div class="chips" id="slots" style="margin: 10px 0 22px"><p class="small muted">Elige un día.</p></div>
+          <button class="btn btn--block" id="book" disabled>Reservar por WhatsApp</button>
+          <p class="small muted" style="margin-top: 10px">Simulación: no se crea ninguna cita.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Ejemplo conceptual · Marca ficticia · Imágenes de banco (Unsplash) · Sin operaciones reales</span>
+      <span>Diseñado por 2.0 / Andrea &amp; Juan</span>
+    </footer>
+
+    <button class="fab" id="wa" aria-label="Escribir por WhatsApp (simulación)">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3Z" /></svg>
+    </button>
+
+    <script src="kit/demo.js"></script>
+    <script>
+      const { $, $$, toast, money, days, dateLabel, status, wa } = Demo;
+      status($('#status'), { 0: [9, 14], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 20], 6: [8, 18] });
+
+      /* Servicios: [nombre, detalle, minutos, precio, depende del largo] */
+      const S = {
+        't-cabello': [['Corte y peinado', 'Lavado, corte y secado con cepillo.', 60, 45000, 1], ['Hidratación profunda', 'Mascarilla y vapor, 30 minutos.', 45, 60000, 1], ['Alisado de keratina', 'Hasta 4 meses de duración.', 180, 220000, 1], ['Peinado para evento', 'Ondas o recogido.', 60, 70000, 0]],
+        't-color': [['Retoque de raíz', 'Mismo tono, cubre canas.', 90, 85000, 0], ['Color global', 'Un tono de medios a puntas.', 120, 140000, 1], ['Balayage', 'Iluminación a mano alzada.', 210, 320000, 1]],
+        't-unas': [['Manicure tradicional', 'Limado, cutícula y esmalte.', 45, 25000, 0], ['Semipermanente', 'Dura hasta tres semanas.', 60, 45000, 0], ['Uñas esculpidas', 'Acrílico o gel con diseño.', 120, 95000, 0]],
+        't-facial': [['Limpieza facial', 'Extracción, mascarilla e hidratación.', 75, 90000, 0], ['Diseño de cejas', 'Con hilo o pinza.', 30, 25000, 0], ['Lifting de pestañas', 'Dura de 6 a 8 semanas.', 60, 80000, 0]],
+      };
+      let k = 1.25;
+      const chosen = new Set();
+      const price = ([, , , p, l]) => Math.round((l ? p * k : p) / 1000) * 1000;
+      const renderSvc = () => {
+        for (const [id, list] of Object.entries(S)) {
+          $('#' + id).innerHTML = list.map((s, i) => `<div class="svc"><h3>${s[0]}</h3><span class="price">${s[4] ? 'desde ' : ''}${money(price(s))}</span><button class="toggle" aria-pressed="${chosen.has(id + i)}" data-svc="${id}:${i}" aria-label="Agregar ${s[0]}">+</button><p>${s[1]} · ${s[2]} min</p></div>`).join('');
+        }
+        const items = [...chosen].map((c) => S[c.slice(0, -1)][+c.slice(-1)]);
+        $('#basket').innerHTML = items.length ? items.map((s) => `<li><span>${s[0]}</span><b>${money(price(s))}</b></li>`).join('') : '<li class="muted">Toca + para agregar servicios.</li>';
+        const mins = items.reduce((a, s) => a + s[2], 0);
+        $('#b-dur').textContent = mins >= 60 ? `${Math.floor(mins / 60)} h ${mins % 60 ? (mins % 60) + ' min' : ''}` : `${mins} min`;
+        $('#b-total').textContent = money(items.reduce((a, s) => a + price(s), 0));
+        $('#book-sum').textContent = items.length ? `${items.map((s) => s[0]).join(' + ')} · ${$('#b-dur').textContent} · ${$('#b-total').textContent}` : 'Aún no has elegido servicios: puedes reservar igual y decidir en el salón.';
+      };
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-svc]');
+        if (!b) return;
+        const [id, i] = b.dataset.svc.split(':');
+        const key = id + i;
+        chosen.has(key) ? chosen.delete(key) : (chosen.add(key), toast(`${S[id][i][0]} agregado a tu cita`));
+        renderSvc();
+      });
+      $('#length').addEventListener('click', (e) => {
+        const b = e.target.closest('.chip');
+        if (!b) return;
+        $$('#length .chip').forEach((x) => x.setAttribute('aria-pressed', x === b));
+        k = +b.dataset.k;
+        renderSvc();
+      });
+      renderSvc();
+
+      /* Simulador de color */
+      const DESC = { Cobrizo: 'Cálido e intenso. Ideal para pieles con subtono dorado.', Miel: 'Luminoso y natural; suaviza las facciones.', Chocolate: 'Profundo y brillante; fácil de mantener.', 'Rubio ceniza': 'Frío y moderno; requiere matizador.', Borgoña: 'Atrevido, con reflejos violeta bajo la luz.' };
+      const setTone = (b) => {
+        $$('#swatches .swatch').forEach((x) => x.setAttribute('aria-pressed', x === b));
+        $('#tinted').style.filter = b.dataset.f;
+        $('#tone-tag').textContent = b.dataset.name;
+        $('#tone-desc').textContent = DESC[b.dataset.name];
+      };
+      $('#swatches').addEventListener('click', (e) => e.target.closest('.swatch') && setTone(e.target.closest('.swatch')));
+      setTone($('#swatches .swatch'));
+
+      /* Test de ritual */
+      const RESULT = {
+        hidratar: ['Ritual de hidratación', 'Mascarilla profunda, vapor y corte de puntas. Tu cabello vuelve a brillar en una hora.', 'demo-raiz-lavado', ['t-cabello', 1]],
+        reparar: ['Ritual de reparación', 'Keratina y tratamiento de bond para devolverle fuerza a la fibra capilar.', 'demo-raiz-ondas', ['t-cabello', 2]],
+        color: ['Ritual de color', 'Valoración, balayage a mano alzada y matizador para un cambio con brillo.', 'demo-raiz-rubio', ['t-color', 2]],
+      };
+      const votes = [];
+      $('.quiz__box').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-a]');
+        if (b) {
+          votes.push(b.dataset.a);
+          const q = votes.length;
+          $$('.quiz__q').forEach((x) => x.classList.toggle('is-on', +x.dataset.q === q));
+          $('#q-progress').style.width = (q / 3) * 100 + '%';
+          if (q === 3) {
+            const win = Object.entries(votes.reduce((m, v) => ((m[v] = (m[v] || 0) + 1), m), {})).sort((a, b) => b[1] - a[1])[0][0];
+            const [t, d, img, [tab, idx]] = RESULT[win];
+            $('#q-result').innerHTML = `<div class="media"><img src="../images/${img}-800.webp" alt=""></div><div><p class="eyebrow" style="color:#faf6f1aa">Te recomendamos</p><h3 style="font-size:34px;font-family:var(--display);font-weight:400">${t}</h3><p style="margin:12px 0 22px;opacity:.8">${d}</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:inherit"><button class="btn" data-add-ritual="${tab}:${idx}">Agregar a mi cita</button><button class="btn btn--ghost" id="q-again">Repetir test</button></div></div>`;
+          }
+        }
+        const r = e.target.closest('[data-add-ritual]');
+        if (r) {
+          const [tab, idx] = r.dataset.addRitual.split(':');
+          chosen.add(tab + idx);
+          renderSvc();
+          toast('Ritual agregado a tu cita');
+          $('#reservar').scrollIntoView({ behavior: 'smooth' });
+        }
+        if (e.target.id === 'q-again') {
+          votes.length = 0;
+          $('#q-progress').style.width = 0;
+          $$('.quiz__q').forEach((x) => x.classList.toggle('is-on', x.dataset.q === '0'));
+        }
+      });
+
+      /* Reserva */
+      let day = null, time = null;
+      const SL = ['8:00 a. m.', '9:30 a. m.', '11:00 a. m.', '1:00 p. m.', '2:30 p. m.', '4:00 p. m.', '5:30 p. m.'];
+      days($('#days'), {
+        n: 12,
+        skip: [1],
+        onPick: (d) => {
+          day = d;
+          time = null;
+          $('#book').disabled = true;
+          $('#slots').innerHTML = SL.map((s, i) => `<button class="chip" aria-pressed="false" ${(d.getDate() + i * 2) % 6 === 0 ? 'disabled' : ''}>${s}</button>`).join('');
+        },
+      });
+      $('#slots').addEventListener('click', (e) => {
+        const b = e.target.closest('.chip:not([disabled])');
+        if (!b) return;
+        $$('#slots .chip').forEach((x) => x.setAttribute('aria-pressed', x === b));
+        time = b.textContent;
+        $('#book').disabled = false;
+      });
+      $('#book').onclick = () => {
+        const items = [...chosen].map((c) => S[c.slice(0, -1)][+c.slice(-1)][0]);
+        wa(`Hola, Raíz 🌿\nQuiero reservar para el ${dateLabel(day)} a las ${time}.\n${items.length ? 'Servicios:\n' + items.map((x) => '• ' + x).join('\n') + `\nTotal aproximado: ${$('#b-total').textContent}` : 'Quiero una valoración.'}`, { to: 'Raíz · Reservas' });
+      };
+      $('#wa').onclick = () => wa('Hola, Raíz 🌿\n¿Tienen cita para manicure semipermanente este sábado?', { to: 'Raíz · Salón' });
+    </script>
+  </body>
+</html>

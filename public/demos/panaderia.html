@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <title>Miga · Café y panadería artesanal | Demo 2.0</title>
+    <meta name="description" content="Página de muestra de 2.0: panadería artesanal ficticia." />
+    <link rel="stylesheet" href="kit/demo.css" />
+    <style>
+      :root {
+        --bg: #fbf4e6;
+        --ink: #3b2318;
+        --accent: #7a2531;
+        --accent-ink: #fff;
+        --butter: #f1c965;
+        --radius: 22px;
+        --display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+      }
+      .brand {
+        font-style: italic;
+        font-size: 26px;
+      }
+      .cart-btn {
+        position: relative;
+      }
+      .cart-btn .badge {
+        display: inline-grid;
+        place-items: center;
+        min-width: 24px;
+        height: 24px;
+        padding: 0 6px;
+        border-radius: 999px;
+        background: var(--butter);
+        color: var(--ink);
+        font-size: 13px;
+      }
+      .cart-btn.bump {
+        animation: bump 0.4s var(--ease);
+      }
+      @keyframes bump {
+        40% {
+          transform: scale(1.12);
+        }
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1.05fr;
+        gap: clamp(28px, 5vw, 80px);
+        align-items: center;
+        padding: clamp(28px, 5vw, 60px) var(--pad) clamp(60px, 8vw, 110px);
+      }
+      .hero h1 {
+        font-weight: 500;
+      }
+      .hero h1 em {
+        color: var(--accent);
+      }
+      .hero .lead {
+        margin: 22px 0 30px;
+      }
+      .hero__pic {
+        position: relative;
+        aspect-ratio: 5 / 6;
+        border-radius: 260px 260px var(--radius) var(--radius);
+      }
+      .sticker {
+        position: absolute;
+        left: -34px;
+        bottom: 40px;
+        width: 128px;
+        height: 128px;
+        border-radius: 50%;
+        background: var(--butter);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 14px 30px -14px #0007;
+      }
+      .sticker svg {
+        position: absolute;
+        inset: 0;
+        animation: spin 16s linear infinite;
+      }
+      .sticker b {
+        font: 700 30px var(--display);
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sticker svg {
+          animation: none;
+        }
+      }
+      .oven {
+        background: #3b2318;
+        color: #fbf4e6;
+        --ink: #fbf4e6;
+        --line: #fbf4e62a;
+      }
+      .oven__grid {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: clamp(28px, 5vw, 70px);
+        align-items: center;
+      }
+      .countdown {
+        font: 600 clamp(48px, 7vw, 96px) / 1 var(--display);
+        color: var(--butter);
+        margin: 14px 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .timeline {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+      }
+      .timeline li {
+        display: grid;
+        grid-template-columns: 110px 1fr auto;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 20px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+      }
+      .timeline time {
+        font: 600 22px var(--display);
+      }
+      .timeline .st {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #fbf4e61a;
+      }
+      .timeline li.is-done {
+        opacity: 0.5;
+      }
+      .timeline li.is-next {
+        background: var(--butter);
+        color: #3b2318;
+        border-color: var(--butter);
+      }
+      .timeline li.is-next .st {
+        background: #3b2318;
+        color: var(--butter);
+      }
+      .products {
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 26px;
+      }
+      .product {
+        background: #fff;
+        border-radius: var(--radius);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 1px 0 var(--line);
+        transition:
+          transform 0.4s var(--ease),
+          box-shadow 0.4s var(--ease);
+      }
+      .product:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 34px -22px #3b231880;
+      }
+      .product .media {
+        aspect-ratio: 1;
+        border-radius: 0;
+      }
+      .product__body {
+        padding: 16px 18px 18px;
+        display: grid;
+        gap: 6px;
+        flex: 1;
+      }
+      .product__row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: auto;
+        padding-top: 10px;
+      }
+      .product .price {
+        font: 600 20px var(--display);
+      }
+      .plus {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--accent);
+        color: #fff;
+        font-size: 22px;
+        transition: transform 0.25s var(--ease);
+      }
+      .plus:hover {
+        transform: rotate(90deg) scale(1.06);
+      }
+      .product.hide {
+        display: none;
+      }
+      .cake {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(24px, 5vw, 70px);
+        align-items: center;
+      }
+      .cake__stage {
+        background: #f3e6cc;
+        border-radius: var(--radius);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .cake__stage svg {
+        width: 82%;
+        height: auto;
+        transition: transform 0.6s var(--ease);
+      }
+      .cake__stage svg * {
+        transition:
+          fill 0.5s,
+          transform 0.6s var(--ease);
+      }
+      .cake__price {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        background: #fff;
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-weight: 800;
+      }
+      .opt {
+        margin-bottom: 22px;
+      }
+      .opt .label {
+        display: block;
+        margin-bottom: 10px;
+      }
+      .story {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(28px, 5vw, 70px);
+        align-items: center;
+      }
+      .story blockquote {
+        margin: 0;
+        font: italic 500 clamp(26px, 3vw, 40px) / 1.2 var(--display);
+      }
+      .insta {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+      }
+      .insta .tile {
+        padding: 0;
+        border: 0;
+        background: none;
+        position: relative;
+        aspect-ratio: 1;
+        overflow: hidden;
+        border-radius: 12px;
+      }
+      .insta img {
+        width: 100%;
+        height: 100%;
+      }
+      .insta span {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #3b2318aa;
+        color: #fff;
+        font-weight: 700;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .insta .tile:hover span,
+      .insta .tile:focus-visible span {
+        opacity: 1;
+      }
+      .cart-line {
+        display: grid;
+        grid-template-columns: 56px 1fr auto;
+        gap: 12px;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .cart-line img {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+      }
+      .qty {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .qty button {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1.5px solid var(--line);
+        background: transparent;
+      }
+      .drawer .dialog__body {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      #cart-items {
+        flex: 1;
+        overflow: auto;
+      }
+      @media (max-width: 1000px) {
+        .products {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 860px) {
+        .hero,
+        .oven__grid,
+        .cake,
+        .story {
+          grid-template-columns: 1fr;
+        }
+        .sticker {
+          left: 12px;
+          bottom: 12px;
+          width: 100px;
+          height: 100px;
+        }
+        .insta {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .timeline li {
+          grid-template-columns: 70px 1fr;
+        }
+        .timeline .st {
+          grid-column: 2;
+          justify-self: start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-bar">
+      <span><b>Proyecto demostrativo</b> · Miga, panadería artesanal ficticia</span>
+      <a href="index.html">← Portafolio 2.0</a>
+    </div>
+
+    <header class="top">
+      <a class="brand" href="#inicio">Miga</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#horno">Horno en vivo</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#tortas">Tortas</a>
+        <a href="#historia">Historia</a>
+        <button class="btn cart-btn" id="cart-btn" data-open="cart">Mi pedido <span class="badge" id="count">0</span></button>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div data-reveal>
+          <p class="status" id="status" style="margin-bottom: 20px">Consultando horario…</p>
+          <h1>Pan de verdad, desde las <em>5 de la mañana.</em></h1>
+          <p class="lead">Masa madre de 48 horas, mantequilla de verdad y café de origen. Pide desde el celular y recoge sin hacer fila.</p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap">
+            <a class="btn" href="#catalogo">Hacer mi pedido →</a>
+            <a class="btn btn--ghost" href="#tortas">Diseñar una torta</a>
+          </div>
+        </div>
+        <div class="media hero__pic" data-reveal>
+          <img data-img="project-miga-3" alt="Canasta de panes artesanales" loading="eager" data-sizes="(min-width: 860px) 48vw, 100vw" />
+          <div class="sticker" aria-hidden="true">
+            <svg viewBox="0 0 128 128"><defs><path id="c" d="M64 64m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0" /></defs><text font-size="11" font-weight="700" letter-spacing="3" fill="#3b2318"><textPath href="#c">RECIÉN HORNEADO · RECIÉN HORNEADO ·</textPath></text></svg>
+            <b>48h</b>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track"><span>Masa madre</span><span>Croissants de mantequilla</span><span>Almojábanas</span><span>Café de origen</span><span>Tortas por encargo</span><span>Masa madre</span><span>Croissants de mantequilla</span><span>Almojábanas</span><span>Café de origen</span><span>Tortas por encargo</span></div>
+      </div>
+
+      <section class="section oven" id="horno">
+        <div class="oven__grid">
+          <div data-reveal>
+            <p class="eyebrow" style="color: #fbf4e6aa">01 · Horno en vivo</p>
+            <h2>¿Qué sale ahora?</h2>
+            <p style="margin-top: 18px; opacity: 0.75">Próxima horneada:</p>
+            <p class="countdown" id="countdown" aria-live="off">--:--</p>
+            <p id="next-name" style="font-size: 20px">—</p>
+          </div>
+          <ol class="timeline" id="timeline" data-reveal></ol>
+        </div>
+      </section>
+
+      <section class="section" id="catalogo">
+        <p class="eyebrow">02 · Catálogo</p>
+        <h2 data-reveal>Arma tu pedido.</h2>
+        <div class="chips" id="filters" style="margin-top: 24px">
+          <button class="chip" aria-pressed="true" data-cat="Todo">Todo</button>
+          <button class="chip" aria-pressed="false" data-cat="Panes">Panes</button>
+          <button class="chip" aria-pressed="false" data-cat="Hojaldre">Hojaldre</button>
+          <button class="chip" aria-pressed="false" data-cat="Dulces">Dulces</button>
+          <button class="chip" aria-pressed="false" data-cat="Café">Café</button>
+        </div>
+        <div class="grid products" id="products" data-stagger></div>
+        <p class="small muted" style="margin-top: 14px">Precios de ejemplo en pesos colombianos.</p>
+      </section>
+
+      <section class="section" id="tortas" style="background: #f6ead3">
+        <div class="cake">
+          <div class="cake__stage" data-reveal>
+            <span class="cake__price" id="cake-price">$0</span>
+            <svg viewBox="0 0 300 260" role="img" aria-label="Vista previa de la torta">
+              <ellipse cx="150" cy="232" rx="128" ry="16" fill="#3b231822" />
+              <rect x="40" y="222" width="220" height="8" rx="4" fill="#d9c7a3" />
+              <g id="tier3"><rect x="52" y="160" width="196" height="64" rx="10" id="c3" fill="#6b3b26" /><rect x="52" y="160" width="196" height="16" rx="8" class="icing" fill="#fff7ea" /></g>
+              <g id="tier2"><rect x="76" y="102" width="148" height="60" rx="10" id="c2" fill="#6b3b26" /><rect x="76" y="102" width="148" height="15" rx="7" class="icing" fill="#fff7ea" /></g>
+              <g id="tier1"><rect x="100" y="50" width="100" height="54" rx="10" id="c1" fill="#6b3b26" /><rect x="100" y="50" width="100" height="14" rx="7" class="icing" fill="#fff7ea" /></g>
+              <g id="fruit"><circle cx="128" cy="46" r="7" fill="#c0283b" /><circle cx="150" cy="42" r="7" fill="#c0283b" /><circle cx="172" cy="46" r="7" fill="#c0283b" /></g>
+              <text id="cake-msg" x="150" y="200" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#fff7ea">Feliz día</text>
+            </svg>
+          </div>
+          <div data-reveal>
+            <p class="eyebrow">03 · Tortas por encargo</p>
+            <h2 style="margin-bottom: 24px">Diseña tu torta.</h2>
+            <div class="opt"><span class="label">Tamaño</span><div class="chips" id="size">
+              <button class="chip" aria-pressed="true" data-v="1" data-p="68000">8 porciones</button>
+              <button class="chip" aria-pressed="false" data-v="2" data-p="98000">15 porciones</button>
+              <button class="chip" aria-pressed="false" data-v="3" data-p="148000">25 porciones</button>
+            </div></div>
+            <div class="opt"><span class="label">Sabor</span><div class="chips" id="flavor">
+              <button class="chip" aria-pressed="true" data-c="#6b3b26" data-p="0">Chocolate</button>
+              <button class="chip" aria-pressed="false" data-c="#c98a4b" data-p="0">Zanahoria</button>
+              <button class="chip" aria-pressed="false" data-c="#f2dfb6" data-p="6000">Tres leches</button>
+              <button class="chip" aria-pressed="false" data-c="#a3243a" data-p="9000">Red velvet</button>
+            </div></div>
+            <div class="opt"><span class="label">Decoración</span><div class="chips" id="topping">
+              <button class="chip" aria-pressed="true" data-t="fruit" data-p="0">Frutos rojos</button>
+              <button class="chip" aria-pressed="false" data-t="none" data-p="-4000">Sencilla</button>
+            </div></div>
+            <div class="field"><label for="msg">Mensaje sobre la torta</label><input class="input" id="msg" maxlength="22" value="Feliz día" /></div>
+            <span class="label">¿Para cuándo? <span class="muted small">(mínimo 2 días)</span></span>
+            <div class="days" id="cake-days" style="margin: 10px 0 20px"></div>
+            <button class="btn btn--block" id="cake-order" disabled>Encargar torta</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section story" id="historia">
+        <div class="media" style="aspect-ratio: 4/5" data-reveal><img data-img="project-miga-2" alt="Panadero sacando pan del horno" /></div>
+        <div data-reveal>
+          <p class="eyebrow">04 · Nuestra historia</p>
+          <blockquote>“Mi abuela decía que el pan no se apura. Seguimos haciéndole caso.”</blockquote>
+          <p class="lead" style="margin-top: 20px">Veinte años en el mismo barrio, el mismo horno y la misma masa madre. Lo nuevo es que ahora puedes pedir desde aquí.</p>
+          <div style="display: flex; gap: 36px; margin-top: 30px">
+            <div><b style="font: 600 44px var(--display); color: var(--accent)" data-count="20">0</b><br /><span class="small muted">años horneando</span></div>
+            <div><b style="font: 600 44px var(--display); color: var(--accent)" data-count="1200">0</b><br /><span class="small muted">panes al día</span></div>
+          </div>
+          <p class="small muted" style="margin-top: 10px">Historia y cifras de ejemplo.</p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0">
+        <p class="eyebrow">05 · Instagram</p>
+        <h2 data-reveal style="margin-bottom: 26px">@miga.demo</h2>
+        <div class="insta" data-lightbox>
+          <button type="button" class="tile"><img data-img="demo-miga-croissants" alt="Vitrina de croissants" /><span>♥ 248</span></button>
+          <button type="button" class="tile"><img data-img="demo-miga-masa-madre" alt="Pan de masa madre" /><span>♥ 312</span></button>
+          <button type="button" class="tile"><img data-img="demo-miga-tortas" alt="Tortas en vitrina" /><span>♥ 190</span></button>
+          <button type="button" class="tile"><img data-img="demo-miga-barista" alt="Barista en la barra" /><span>♥ 155</span></button>
+          <button type="button" class="tile"><img data-img="demo-miga-amasado" alt="Hojaldres sobre la mesa" /><span>♥ 276</span></button>
+          <button type="button" class="tile"><img data-img="project-miga" alt="Panadero frente a la estantería" /><span>♥ 204</span></button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Ejemplo conceptual · Marca ficticia · Imágenes de banco (Unsplash) · Sin operaciones reales</span>
+      <span>Diseñado por 2.0 / Andrea &amp; Juan</span>
+    </footer>
+
+    <dialog class="drawer" id="cart" aria-label="Tu pedido">
+      <button class="dialog__close" data-close aria-label="Cerrar">✕</button>
+      <div class="dialog__body">
+        <p class="eyebrow">Tu pedido</p>
+        <h3 style="font-size: 30px; margin-bottom: 10px">Miga</h3>
+        <div id="cart-items"></div>
+        <div style="padding-top: 16px">
+          <span class="label">¿Cómo lo recibes?</span>
+          <div class="chips" id="mode" style="margin: 10px 0 16px">
+            <button class="chip" aria-pressed="true">Recoger en tienda</button>
+            <button class="chip" aria-pressed="false">Domicilio (+$4.000)</button>
+          </div>
+          <p style="display: flex; justify-content: space-between; font-size: 18px; margin-bottom: 14px"><span>Total</span><b id="total">$0</b></p>
+          <button class="btn btn--block" id="checkout">Enviar pedido por WhatsApp</button>
+          <p class="small muted" style="margin-top: 10px">Simulación: no se envía ni se cobra nada.</p>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="kit/demo.js"></script>
+    <script>
+      const { $, $$, toast, money, days, dateLabel, status, wa } = Demo;
+      status($('#status'), { 0: [7, 13], 1: [6, 20], 2: [6, 20], 3: [6, 20], 4: [6, 20], 5: [6, 20], 6: [6, 20] });
+
+      /* Horno en vivo */
+      const BAKES = [
+        [5.5, 'Pan campesino y masa madre'],
+        [7, 'Almojábanas y pan de bono'],
+        [9, 'Croissants de mantequilla'],
+        [11.5, 'Pain au chocolat'],
+        [15, 'Rolls de canela'],
+        [17.5, 'Segunda horneada de pan campesino'],
+      ];
+      const hm = (x) => {
+        const h = Math.floor(x), m = Math.round((x - h) * 60);
+        return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')}<small style="font-size:.5em"> ${h < 12 ? 'a. m.' : 'p. m.'}</small>`;
+      };
+      const tick = () => {
+        const now = new Date();
+        const t = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
+        let next = BAKES.findIndex(([h]) => h > t);
+        const tomorrow = next === -1;
+        if (tomorrow) next = 0;
+        const target = BAKES[next][0] + (tomorrow ? 24 : 0);
+        const left = Math.max(0, (target - t) * 3600);
+        const H = Math.floor(left / 3600), M = Math.floor((left % 3600) / 60), Sx = Math.floor(left % 60);
+        $('#countdown').textContent = (H ? H + ':' : '') + String(M).padStart(2, '0') + ':' + String(Sx).padStart(2, '0');
+        $('#next-name').textContent = BAKES[next][1] + (tomorrow ? ' (mañana)' : '');
+        $('#timeline').innerHTML = BAKES.map(([h, n], i) => {
+          const done = !tomorrow && i < next;
+          const cls = i === next ? 'is-next' : done ? 'is-done' : '';
+          const st = i === next ? 'Siguiente' : done ? 'Ya salió' : 'Programado';
+          return `<li class="${cls}"><time>${hm(h)}</time><span>${n}</span><span class="st">${st}</span></li>`;
+        }).join('');
+      };
+      tick();
+      setInterval(tick, 1000);
+
+      /* Catálogo y carrito */
+      const P = [
+        ['Hogaza de masa madre', 'Panes', 'demo-miga-masa-madre', 14000, 'Fermentación de 48 horas.'],
+        ['Pan campesino con semillas', 'Panes', 'demo-miga-hogazas', 12000, 'Girasol, linaza y centeno.'],
+        ['Croissant de mantequilla', 'Hojaldre', 'demo-miga-croissants', 5500, '27 capas, mantequilla de verdad.'],
+        ['Pain au chocolat', 'Hojaldre', 'demo-miga-hojaldre', 6500, 'Doble barra de chocolate.'],
+        ['Caja de mantecadas', 'Dulces', 'demo-miga-vitrina', 18000, 'Seis unidades surtidas.'],
+        ['Porción de torta de chocolate', 'Dulces', 'demo-miga-tortas', 9000, 'Con ganache y frutos rojos.'],
+        ['Café de origen + croissant', 'Café', 'demo-miga-barista', 12900, 'Combo de la mañana.'],
+        ['Almojábanas x 4', 'Panes', 'demo-miga-amasado', 10000, 'Calientes de 7 a 10 a. m.'],
+      ];
+      const img = (n, s = '(min-width: 1000px) 24vw, 50vw') =>
+        `<img src="../images/${n}-800.webp" srcset="../images/${n}-400.webp 400w, ../images/${n}-800.webp 800w" sizes="${s}" alt="" loading="lazy">`;
+      $('#products').innerHTML = P.map(
+        ([n, c, im, p, d], i) => `<article class="product" data-reveal data-cat="${c}"><div class="media">${img(im)}</div><div class="product__body"><span class="small muted">${c}</span><h3>${n}</h3><p class="small muted">${d}</p><div class="product__row"><span class="price">${money(p)}</span><button class="plus" data-add="${i}" aria-label="Agregar ${n}">+</button></div></div></article>`,
+      ).join('');
+      Demo.reveal($('#products'));
+      [...$('#products').children].forEach((c, i) => c.style.setProperty('--i', i % 4));
+      $('#filters').addEventListener('click', (e) => {
+        const b = e.target.closest('.chip');
+        if (!b) return;
+        $$('#filters .chip').forEach((x) => x.setAttribute('aria-pressed', x === b));
+        $$('.product').forEach((p) => p.classList.toggle('hide', b.dataset.cat !== 'Todo' && p.dataset.cat !== b.dataset.cat));
+      });
+      const cart = {};
+      let delivery = false;
+      const render = () => {
+        const ids = Object.keys(cart);
+        const count = ids.reduce((s, i) => s + cart[i], 0);
+        const sub = ids.reduce((s, i) => s + P[i][3] * cart[i], 0);
+        $('#count').textContent = count;
+        $('#cart-items').innerHTML = ids.length
+          ? ids.map((i) => `<div class="cart-line">${img(P[i][2], '56px')}<div><b>${P[i][0]}</b><br><span class="small muted">${money(P[i][3] * cart[i])}</span></div><div class="qty"><button data-less="${i}" aria-label="Quitar uno">−</button>${cart[i]}<button data-add="${i}" aria-label="Agregar uno">+</button></div></div>`).join('')
+          : '<p class="muted" style="padding: 30px 0">Tu pedido está vacío. Agrega algo rico del catálogo.</p>';
+        $('#total').textContent = money(sub + (delivery && sub ? 4000 : 0));
+        $('#checkout').disabled = !ids.length;
+      };
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('[data-add]');
+        const l = e.target.closest('[data-less]');
+        if (a) {
+          cart[a.dataset.add] = (cart[a.dataset.add] || 0) + 1;
+          if (!a.closest('dialog')) {
+            toast(`${P[a.dataset.add][0]} agregado al pedido`);
+            const cb = $('#cart-btn');
+            cb.classList.remove('bump');
+            void cb.offsetWidth;
+            cb.classList.add('bump');
+          }
+          render();
+        }
+        if (l && --cart[l.dataset.less] <= 0) delete cart[l.dataset.less];
+        if (l) render();
+      });
+      $('#mode').addEventListener('click', (e) => {
+        const b = e.target.closest('.chip');
+        if (!b) return;
+        $$('#mode .chip').forEach((x) => x.setAttribute('aria-pressed', x === b));
+        delivery = b.textContent.startsWith('Domicilio');
+        render();
+      });
+      $('#checkout').onclick = () => {
+        const lines = Object.keys(cart).map((i) => `• ${cart[i]} × ${P[i][0]}`).join('\n');
+        wa(`Hola, Miga 🥐\nMi pedido:\n${lines}\n\n${delivery ? '🛵 Domicilio' : '🏪 Recojo en tienda'}\nTotal: ${$('#total').textContent}`, { to: 'Miga · Pedidos' });
+      };
+      render();
+
+      /* Tortas */
+      const C = { size: $('#size .chip'), flavor: $('#flavor .chip'), topping: $('#topping .chip'), day: null };
+      const drawCake = () => {
+        const v = +C.size.dataset.v;
+        $('#tier1').style.display = v >= 3 ? '' : 'none';
+        $('#tier2').style.display = v >= 2 ? '' : 'none';
+        $('#fruit').style.transform = `translateY(${v === 3 ? 0 : v === 2 ? 58 : 116}px)`;
+        $('#fruit').style.display = C.topping.dataset.t === 'fruit' ? '' : 'none';
+        ['#c1', '#c2', '#c3'].forEach((id) => ($(id).style.fill = C.flavor.dataset.c));
+        const light = C.flavor.textContent === 'Tres leches';
+        $('#cake-msg').style.fill = light ? '#3b2318' : '#fff7ea';
+        $('#cake-msg').textContent = $('#msg').value || ' ';
+        const price = +C.size.dataset.p + +C.flavor.dataset.p + +C.topping.dataset.p;
+        $('#cake-price').textContent = money(price);
+        $('#cake-order').disabled = !C.day;
+        return price;
+      };
+      ['size', 'flavor', 'topping'].forEach((k) =>
+        $('#' + k).addEventListener('click', (e) => {
+          const b = e.target.closest('.chip');
+          if (!b) return;
+          $$(`#${k} .chip`).forEach((x) => x.setAttribute('aria-pressed', x === b));
+          C[k] = b;
+          drawCake();
+        }),
+      );
+      $('#msg').oninput = drawCake;
+      const cd = $('#cake-days');
+      days(cd, { n: 10, onPick: (d) => ((C.day = d), drawCake()) });
+      [...cd.children].slice(0, 2).forEach((b) => ((b.disabled = true), (b.style.opacity = 0.35)));
+      $('#cake-order').onclick = () =>
+        wa(`Hola, Miga 🎂\nQuiero encargar una torta:\n• ${C.size.textContent}\n• Sabor: ${C.flavor.textContent}\n• Decoración: ${C.topping.textContent}\n• Mensaje: “${$('#msg').value}”\n• Para el ${dateLabel(C.day)}\n\nValor: ${money(drawCake())}`, { to: 'Miga · Tortas' });
+      drawCake();
+    </script>
+  </body>
+</html>

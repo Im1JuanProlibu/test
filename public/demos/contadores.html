@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <title>Cifra · Firma de contadores | Demo 2.0</title>
+    <meta name="description" content="Página de muestra de 2.0: firma contable ficticia." />
+    <link rel="stylesheet" href="kit/demo.css" />
+    <style>
+      :root {
+        --bg: #f5f7fa;
+        --ink: #0f2340;
+        --accent: #1f8a70;
+        --accent-ink: #fff;
+        --navy: #0f2340;
+        --gold: #f2c14e;
+        --surface: #fff;
+        --radius: 16px;
+        --display: 'Avenir Next', 'Segoe UI', 'Helvetica Neue', system-ui, sans-serif;
+      }
+      h1,
+      h2 {
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      h3 {
+        font-weight: 700;
+      }
+      .btn {
+        border-radius: 10px;
+      }
+      .brand {
+        font: 800 22px/1 var(--display);
+        letter-spacing: -0.02em;
+      }
+      .brand span {
+        display: inline-grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 16px;
+      }
+      .hero {
+        background: var(--navy);
+        color: #fff;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: clamp(28px, 5vw, 70px);
+        align-items: center;
+        padding: clamp(50px, 7vw, 100px) var(--pad);
+        margin-top: -70px;
+        padding-top: calc(70px + clamp(40px, 6vw, 80px));
+      }
+      .top {
+        color: #fff;
+      }
+      .top.is-scrolled {
+        color: var(--ink);
+      }
+      .hero h1 {
+        font-size: clamp(42px, 6vw, 84px);
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--gold);
+      }
+      .hero .lead {
+        color: #ffffffb3;
+        margin: 22px 0 30px;
+      }
+      .hero .btn--ghost {
+        color: #fff;
+      }
+      .hero__pic {
+        position: relative;
+      }
+      .hero__pic .media {
+        aspect-ratio: 4 / 3.4;
+      }
+      .kpi {
+        position: absolute;
+        background: #fff;
+        color: var(--ink);
+        border-radius: 14px;
+        padding: 14px 18px;
+        box-shadow: 0 24px 50px -24px #0009;
+        font-size: 13px;
+        animation: floaty 6s ease-in-out infinite;
+      }
+      .kpi b {
+        display: block;
+        font-size: 26px;
+        color: var(--accent);
+      }
+      .kpi--a {
+        left: -24px;
+        bottom: 34px;
+      }
+      .kpi--b {
+        right: -14px;
+        top: 26px;
+        animation-delay: -3s;
+      }
+      @keyframes floaty {
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .kpi {
+          animation: none;
+        }
+      }
+      .logos {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 26px var(--pad);
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+      .who {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: clamp(24px, 5vw, 70px);
+        align-items: start;
+      }
+      .who ul {
+        list-style: none;
+        padding: 0;
+        margin: 22px 0 0;
+        display: grid;
+        gap: 12px;
+      }
+      .who li {
+        display: flex;
+        gap: 14px;
+        align-items: start;
+        padding: 18px 20px;
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 1px 0 var(--line);
+        animation: rise 0.5s var(--ease) both;
+      }
+      .who li::before {
+        content: '✓';
+        flex: none;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #1f8a7018;
+        color: var(--accent);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 13px;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+      }
+      .services {
+        grid-template-columns: repeat(3, 1fr);
+        margin-top: 28px;
+      }
+      .service {
+        background: #fff;
+        border-radius: var(--radius);
+        padding: 26px;
+        display: grid;
+        gap: 10px;
+        align-content: start;
+        border: 1px solid var(--line);
+        transition:
+          border-color 0.3s,
+          transform 0.4s var(--ease);
+      }
+      .service:hover {
+        border-color: var(--accent);
+        transform: translateY(-3px);
+      }
+      .service .ic {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: #0f234010;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+      }
+      .service details summary {
+        cursor: pointer;
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .service details ul {
+        margin: 10px 0 0;
+        padding-left: 18px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .tools {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(16px, 3vw, 28px);
+        margin-top: 28px;
+      }
+      .tool {
+        background: #fff;
+        border-radius: var(--radius);
+        padding: clamp(22px, 3vw, 34px);
+        border: 1px solid var(--line);
+      }
+      .ring {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        margin: 6px 0 18px;
+      }
+      .ring svg {
+        width: 120px;
+        height: 120px;
+        flex: none;
+        transform: rotate(-90deg);
+      }
+      .ring circle {
+        fill: none;
+        stroke-width: 12;
+      }
+      .ring .val {
+        stroke: var(--accent);
+        stroke-linecap: round;
+        transition:
+          stroke-dashoffset 0.8s var(--ease),
+          stroke 0.4s;
+      }
+      .checks label {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        cursor: pointer;
+        font-size: 15px;
+      }
+      .checks input {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--accent);
+      }
+      .cal {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        margin-top: 16px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .cal .h {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .cal .d {
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        position: relative;
+      }
+      .cal .d.is-today {
+        box-shadow: inset 0 0 0 1.5px var(--ink);
+      }
+      .cal .d.is-due {
+        background: var(--gold);
+        font-weight: 800;
+        animation: rise 0.4s var(--ease) both;
+      }
+      .cal .d.is-due::after {
+        content: '';
+        position: absolute;
+        bottom: 6px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--ink);
+      }
+      .due-list {
+        list-style: none;
+        padding: 0;
+        margin: 16px 0 0;
+        display: grid;
+        gap: 8px;
+        font-size: 14px;
+      }
+      .due-list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: #f2c14e22;
+      }
+      .switch {
+        display: inline-flex;
+        padding: 4px;
+        border-radius: 12px;
+        background: #0f234010;
+        margin: 24px 0 26px;
+        flex-wrap: wrap;
+      }
+      .switch button {
+        border: 0;
+        background: transparent;
+        padding: 10px 18px;
+        border-radius: 9px;
+        font-weight: 700;
+      }
+      .switch button[aria-pressed='true'] {
+        background: #fff;
+        box-shadow: 0 2px 8px -4px #0004;
+      }
+      .plans {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .plan {
+        background: #fff;
+        border-radius: var(--radius);
+        padding: 30px;
+        border: 1px solid var(--line);
+        display: grid;
+        gap: 14px;
+        align-content: start;
+      }
+      .plan.is-pop {
+        background: var(--navy);
+        color: #fff;
+        --muted: #ffffffa6;
+        --line: #ffffff22;
+        border: 0;
+        transform: translateY(-10px);
+      }
+      .plan .price {
+        font: 800 44px/1 var(--display);
+        letter-spacing: -0.03em;
+      }
+      .plan ul {
+        list-style: none;
+        padding: 0;
+        margin: 6px 0;
+        display: grid;
+        gap: 10px;
+        font-size: 15px;
+      }
+      .plan li::before {
+        content: '✓  ';
+        color: var(--accent);
+        font-weight: 800;
+      }
+      .plan.is-pop li::before {
+        color: var(--gold);
+      }
+      .badge-pop {
+        justify-self: start;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--gold);
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .contact {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: clamp(24px, 5vw, 70px);
+        align-items: start;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 26px;
+      }
+      .stats div {
+        background: #fff;
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .stats b {
+        font: 800 34px var(--display);
+        color: var(--accent);
+      }
+      @media (max-width: 960px) {
+        .hero,
+        .who,
+        .tools,
+        .contact {
+          grid-template-columns: 1fr;
+        }
+        .services,
+        .plans {
+          grid-template-columns: 1fr;
+        }
+        .plan.is-pop {
+          transform: none;
+        }
+        .kpi--a {
+          left: 10px;
+        }
+        .kpi--b {
+          right: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-bar">
+      <span><b>Proyecto demostrativo</b> · Cifra, firma contable ficticia</span>
+      <a href="index.html">← Portafolio 2.0</a>
+    </div>
+
+    <header class="top">
+      <a class="brand" href="#inicio"><span>C</span> Cifra</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#herramientas">Herramientas</a>
+        <a href="#planes">Planes</a>
+        <a class="btn" href="#contacto">Asesoría gratis</a>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div data-reveal>
+          <p class="eyebrow" style="color: #ffffff99">Contabilidad · Impuestos · Nómina</p>
+          <h1>Números claros. <em>Decisiones tranquilas.</em></h1>
+          <p class="lead">Llevamos la contabilidad de tu negocio y te explicamos cada cifra sin tecnicismos. Tú te dedicas a vender; nosotros, a que todo esté al día.</p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap">
+            <a class="btn" href="#contacto">Agendar asesoría →</a>
+            <a class="btn btn--ghost" href="#herramientas">Hacer el diagnóstico</a>
+          </div>
+        </div>
+        <div class="hero__pic" data-reveal>
+          <div class="media"><img data-img="demo-cifra-reunion" alt="Dos asesoras revisando información en un portátil" loading="eager" /></div>
+          <div class="kpi kpi--a"><b data-count="100">0</b>% declaraciones a tiempo</div>
+          <div class="kpi kpi--b"><b data-count="120">0</b>empresas acompañadas</div>
+        </div>
+      </section>
+
+      <div class="logos" aria-label="Sectores atendidos (ejemplo)"><span>Comercio</span><span>Restaurantes</span><span>Construcción</span><span>Salud</span><span>Transporte</span><span>Independientes</span></div>
+
+      <section class="section who">
+        <div data-reveal>
+          <p class="eyebrow">01 · Para quién</p>
+          <h2>Contabilidad a tu medida.</h2>
+          <div class="switch" id="who-switch">
+            <button aria-pressed="true" data-w="0">Empresa</button>
+            <button aria-pressed="false" data-w="1">Independiente</button>
+            <button aria-pressed="false" data-w="2">Persona natural</button>
+          </div>
+          <p class="lead" id="who-lead"></p>
+        </div>
+        <ul id="who-list" aria-live="polite"></ul>
+      </section>
+
+      <section class="section" id="servicios" style="padding-top: 0">
+        <p class="eyebrow">02 · Servicios</p>
+        <h2 data-reveal>Todo lo que tu negocio necesita.</h2>
+        <div class="grid services" data-stagger>
+          <article class="service" data-reveal><span class="ic">📊</span><h3>Contabilidad mensual</h3><p class="muted">Registros, conciliaciones y estados financieros cada mes.</p><details><summary>Qué incluye</summary><ul><li>Causación de facturas</li><li>Conciliación bancaria</li><li>Informe mensual explicado</li></ul></details></article>
+          <article class="service" data-reveal><span class="ic">🧾</span><h3>Impuestos</h3><p class="muted">IVA, retenciones, ICA y declaración de renta sin sustos.</p><details><summary>Qué incluye</summary><ul><li>Calendario personalizado</li><li>Preparación y presentación</li><li>Planeación tributaria</li></ul></details></article>
+          <article class="service" data-reveal><span class="ic">👥</span><h3>Nómina</h3><p class="muted">Liquidación, seguridad social y nómina electrónica.</p><details><summary>Qué incluye</summary><ul><li>Planilla de seguridad social</li><li>Prestaciones sociales</li><li>Certificados laborales</li></ul></details></article>
+          <article class="service" data-reveal><span class="ic">🏛️</span><h3>Constitución de empresa</h3><p class="muted">Te acompañamos desde el RUT hasta la primera factura.</p><details><summary>Qué incluye</summary><ul><li>Elección del tipo de sociedad</li><li>Registro mercantil y RUT</li><li>Facturación electrónica</li></ul></details></article>
+          <article class="service" data-reveal><span class="ic">📈</span><h3>Asesoría financiera</h3><p class="muted">Flujo de caja, costos y precios para crecer con datos.</p><details><summary>Qué incluye</summary><ul><li>Tablero de indicadores</li><li>Proyección de flujo de caja</li><li>Reunión trimestral</li></ul></details></article>
+          <article class="service" data-reveal><span class="ic">🛡️</span><h3>Revisoría y auditoría</h3><p class="muted">Control interno y revisión para empresas obligadas.</p><details><summary>Qué incluye</summary><ul><li>Dictamen de estados financieros</li><li>Revisión de procesos</li><li>Informe a la junta</li></ul></details></article>
+        </div>
+      </section>
+
+      <section class="section" id="herramientas" style="background: #e9eef5">
+        <p class="eyebrow">03 · Herramientas</p>
+        <h2 data-reveal>Pruébalas: no piden datos.</h2>
+        <div class="tools">
+          <div class="tool" data-reveal>
+            <h3>¿Qué tan ordenado está tu negocio?</h3>
+            <div class="ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" stroke="#0f234014" /><circle class="val" id="ring" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16" /></svg>
+              <div><b id="score" style="font-size: 38px">0%</b><p id="level" class="muted">Marca lo que ya tienes.</p></div>
+            </div>
+            <div class="checks" id="checks">
+              <label><input type="checkbox" /> Separo las cuentas personales de las del negocio</label>
+              <label><input type="checkbox" /> Facturo electrónicamente todas mis ventas</label>
+              <label><input type="checkbox" /> Sé cuánto gano realmente cada mes</label>
+              <label><input type="checkbox" /> Tengo un calendario de impuestos</label>
+              <label><input type="checkbox" /> Guardo los soportes de mis gastos</label>
+              <label><input type="checkbox" /> Pago la seguridad social a tiempo</label>
+            </div>
+            <p class="small muted" style="margin-top: 12px">Ejercicio orientativo; no reemplaza una asesoría.</p>
+          </div>
+          <div class="tool" data-reveal>
+            <h3>Tus fechas del mes</h3>
+            <p class="muted small" style="margin: 6px 0 12px">Elige el último dígito de tu NIT:</p>
+            <div class="chips" id="nit"></div>
+            <p style="margin-top: 16px; font-weight: 700" id="cal-title"></p>
+            <div class="cal" id="cal"></div>
+            <ul class="due-list" id="due"></ul>
+            <p class="small muted" style="margin-top: 12px">Fechas inventadas para esta muestra. Consulta siempre el calendario oficial de la DIAN.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="planes">
+        <div style="text-align: center">
+          <p class="eyebrow">04 · Planes</p>
+          <h2 data-reveal>Un precio fijo, sin sorpresas.</h2>
+          <div class="switch" id="billing">
+            <button aria-pressed="true" data-b="1">Mensual</button>
+            <button aria-pressed="false" data-b="0.85">Anual · ahorra 15%</button>
+          </div>
+        </div>
+        <div class="grid plans" data-stagger>
+          <article class="plan" data-reveal><h3>Emprende</h3><p class="muted small">Independientes y personas naturales</p><p class="price" data-p="290000">$290.000</p><p class="muted small" data-per>al mes</p><ul><li>Contabilidad básica</li><li>Declaraciones de IVA</li><li>Renta anual</li></ul><a class="btn btn--ghost" href="#contacto" data-plan="Emprende">Elegir</a></article>
+          <article class="plan is-pop" data-reveal><span class="badge-pop">Más elegido</span><h3>Negocio</h3><p class="muted small">Pymes con hasta 10 empleados</p><p class="price" data-p="690000">$690.000</p><p class="muted small" data-per>al mes</p><ul><li>Todo lo de Emprende</li><li>Nómina electrónica</li><li>Informe mensual explicado</li><li>Asesor asignado</li></ul><a class="btn" href="#contacto" data-plan="Negocio" style="background: var(--gold); color: var(--ink)">Elegir</a></article>
+          <article class="plan" data-reveal><h3>Empresa</h3><p class="muted small">Empresas en crecimiento</p><p class="price" data-p="1290000">$1.290.000</p><p class="muted small" data-per>al mes</p><ul><li>Todo lo de Negocio</li><li>Planeación tributaria</li><li>Tablero financiero</li><li>Reunión mensual</li></ul><a class="btn btn--ghost" href="#contacto" data-plan="Empresa">Elegir</a></article>
+        </div>
+        <p class="small muted" style="margin-top: 14px; text-align: center">Precios de ejemplo.</p>
+      </section>
+
+      <section class="section contact" id="contacto" style="background: #e9eef5">
+        <div data-reveal>
+          <p class="eyebrow">05 · Contacto</p>
+          <h2>Cuéntanos de tu negocio.</h2>
+          <p class="lead" style="margin-top: 16px">La primera asesoría es sin costo. Te respondemos en menos de un día hábil.</p>
+          <div class="stats">
+            <div><b data-count="15">0</b><br /><span class="small muted">años de experiencia</span></div>
+            <div><b data-count="4">0</b><br /><span class="small muted">contadores públicos</span></div>
+            <div><b data-count="24">0</b><span>h</span><br /><span class="small muted">tiempo de respuesta</span></div>
+          </div>
+          <div class="faq" style="margin-top: 26px">
+            <details><summary>¿Trabajan de forma remota?</summary><p>Sí. Todo se puede hacer en línea; nos reunimos en persona si lo prefieres.</p></details>
+            <details><summary>¿Qué necesito para empezar?</summary><p>RUT, últimos estados financieros (si existen) y acceso a tu facturación.</p></details>
+          </div>
+        </div>
+        <form class="card" id="form" data-reveal style="background: #fff">
+          <div class="field"><label for="f-name">Nombre o empresa</label><input class="input" id="f-name" placeholder="Nombre de ejemplo" autocomplete="off" required /></div>
+          <div class="field"><label for="f-mail">Correo</label><input class="input" id="f-mail" type="email" placeholder="ejemplo@correo.com" autocomplete="off" required /></div>
+          <div class="field"><label for="f-plan">Plan de interés</label><select class="input" id="f-plan"><option>Aún no sé</option><option>Emprende</option><option>Negocio</option><option>Empresa</option></select></div>
+          <div class="field"><label for="f-msg">¿En qué te ayudamos?</label><textarea class="input" id="f-msg" rows="4" placeholder="Ej.: quiero ponerme al día con la renta"></textarea></div>
+          <button class="btn btn--block">Solicitar asesoría</button>
+          <p class="small muted" style="margin-top: 10px">Simulación: no escribas datos reales; no se envía nada.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Ejemplo conceptual · Marca ficticia · Imágenes de banco (Unsplash) · Sin operaciones reales</span>
+      <span>Diseñado por 2.0 / Andrea &amp; Juan</span>
+    </footer>
+
+    <script src="kit/demo.js"></script>
+    <script>
+      const { $, $$, toast, money } = Demo;
+
+      /* Para quién */
+      const WHO = [
+        ['Para empresas que quieren crecer con información confiable.', ['Estados financieros cada mes', 'Nómina electrónica y seguridad social', 'Planeación de impuestos del año', 'Acompañamiento a la junta de socios']],
+        ['Para quienes facturan por su cuenta y no quieren sustos en renta.', ['Facturación electrónica sin enredos', 'Cálculo de seguridad social como independiente', 'Retenciones y declaración de renta', 'Recordatorios de cada vencimiento']],
+        ['Para personas que necesitan cumplir con la DIAN sin complicarse.', ['Revisión de si debes declarar renta', 'Preparación y presentación de la declaración', 'Certificados y soportes en orden', 'Respuesta a requerimientos']],
+      ];
+      const who = (i) => {
+        $('#who-lead').textContent = WHO[i][0];
+        $('#who-list').innerHTML = WHO[i][1].map((t, n) => `<li style="animation-delay:${n * 70}ms">${t}</li>`).join('');
+      };
+      $('#who-switch').addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        $$('#who-switch button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+        who(+b.dataset.w);
+      });
+      who(0);
+
+      /* Diagnóstico */
+      const checks = $$('#checks input');
+      const score = () => {
+        const n = checks.filter((c) => c.checked).length;
+        const pct = Math.round((n / checks.length) * 100);
+        $('#score').textContent = pct + '%';
+        $('#ring').style.strokeDashoffset = 314.16 * (1 - pct / 100);
+        $('#ring').style.stroke = pct < 40 ? '#d1495b' : pct < 80 ? '#f2a541' : '#1f8a70';
+        $('#level').textContent = n === 0 ? 'Marca lo que ya tienes.' : pct < 40 ? 'Hay mucho por ordenar: empecemos por lo básico.' : pct < 80 ? 'Vas bien; afinemos los detalles.' : '¡Excelente! Llevemos tus números a decisiones.';
+      };
+      checks.forEach((c) => c.addEventListener('change', score));
+
+      /* Calendario ilustrativo */
+      const now = new Date();
+      const MON = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+      $('#nit').innerHTML = [...Array(10).keys()].map((d) => `<button class="chip" aria-pressed="${d === 0}" data-d="${d}" style="padding:8px 13px">${d}</button>`).join('');
+      const cal = (digit) => {
+        const y = now.getFullYear(), m = now.getMonth();
+        const first = (new Date(y, m, 1).getDay() + 6) % 7;
+        const last = new Date(y, m + 1, 0).getDate();
+        const dues = [
+          [9 + digit, 'Retención en la fuente'],
+          [12 + Math.floor(digit / 2) * 2, 'IVA bimestral'],
+          [20 + (digit % 5), 'Industria y comercio'],
+        ].map(([d, n]) => [Math.min(d, last), n]);
+        $('#cal-title').textContent = MON[m][0].toUpperCase() + MON[m].slice(1) + ' ' + y;
+        $('#cal').innerHTML =
+          ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((h) => `<span class="h">${h}</span>`).join('') +
+          '<span></span>'.repeat(first) +
+          Array.from({ length: last }, (_, i) => {
+            const d = i + 1;
+            const due = dues.find(([x]) => x === d);
+            return `<span class="d ${due ? 'is-due' : ''} ${d === now.getDate() ? 'is-today' : ''}" ${due ? `title="${due[1]}"` : ''}>${d}</span>`;
+          }).join('');
+        $('#due').innerHTML = dues.map(([d, n]) => `<li><span>${n}</span><b>${d} de ${MON[m]}</b></li>`).join('');
+      };
+      $('#nit').addEventListener('click', (e) => {
+        const b = e.target.closest('.chip');
+        if (!b) return;
+        $$('#nit .chip').forEach((x) => x.setAttribute('aria-pressed', x === b));
+        cal(+b.dataset.d);
+      });
+      cal(0);
+
+      /* Planes */
+      $('#billing').addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        $$('#billing button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+        const k = +b.dataset.b;
+        $$('.plan .price').forEach((p) => {
+          const to = +p.dataset.p * k;
+          const from = +p.textContent.replace(/\D/g, '');
+          const t0 = performance.now();
+          const step = (t) => {
+            const q = Math.min(1, (t - t0) / 500);
+            p.textContent = money(Math.round((from + (to - from) * q) / 1000) * 1000);
+            if (q < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+        $$('[data-per]').forEach((x) => (x.textContent = k < 1 ? 'al mes, pago anual' : 'al mes'));
+      });
+      $$('[data-plan]').forEach((a) => a.addEventListener('click', () => ($('#f-plan').value = a.dataset.plan)));
+
+      /* Formulario */
+      $('#form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset();
+        toast('Solicitud simulada: en la web real te escribiríamos en menos de 24 h');
+      });
+    </script>
+  </body>
+</html>

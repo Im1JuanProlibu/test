@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <title>Brasa Sabanera · Restaurante campestre | Demo 2.0</title>
+    <meta name="description" content="Página de muestra de 2.0: restaurante campestre ficticio." />
+    <link rel="stylesheet" href="kit/demo.css" />
+    <style>
+      :root {
+        --bg: #f2eadb;
+        --ink: #1e2a1b;
+        --accent: #b4492a;
+        --accent-ink: #fff;
+        --green: #1e2a1b;
+        --gold: #e2a84b;
+        --display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+      }
+      .top {
+        color: #fff;
+      }
+      .top.is-scrolled {
+        color: var(--ink);
+      }
+      .hero {
+        position: relative;
+        min-height: min(92vh, 860px);
+        margin-top: -78px;
+        display: grid;
+        align-items: end;
+        color: #fff;
+        overflow: hidden;
+      }
+      .hero video,
+      .hero > img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, #0008 0%, #0000 30%, #0000 45%, #000c 100%),
+          linear-gradient(90deg, #000a, #0000 70%);
+      }
+      .hero__copy {
+        position: relative;
+        z-index: 1;
+        padding: 140px var(--pad) clamp(48px, 8vw, 96px);
+        max-width: 980px;
+      }
+      .hero h1 {
+        font-weight: 500;
+      }
+      .hero h1 em {
+        color: var(--gold);
+      }
+      .hero .lead {
+        color: #fffc;
+        margin: 22px 0 30px;
+      }
+      .hero__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 22px;
+        align-items: center;
+        margin-bottom: 26px;
+        font-size: 14px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: #fff2;
+        backdrop-filter: blur(8px);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .hero .btn--ghost {
+        color: #fff;
+      }
+      .story {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: clamp(32px, 6vw, 90px);
+        align-items: center;
+      }
+      .collage {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        grid-template-rows: 220px 220px;
+        gap: 14px;
+      }
+      .collage .media:first-child {
+        grid-row: span 2;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 36px;
+        border-top: 1px solid var(--line);
+        padding-top: 26px;
+      }
+      .stats b {
+        display: block;
+        font: 600 clamp(34px, 4vw, 52px) / 1 var(--display);
+        color: var(--accent);
+      }
+      .menu {
+        background: var(--green);
+        color: #f2eadb;
+        --ink: #f2eadb;
+        --line: #f2eadb2a;
+        --surface: #ffffff0d;
+      }
+      .menu__grid {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: clamp(28px, 5vw, 70px);
+        margin-top: 34px;
+      }
+      .menu__pic {
+        position: sticky;
+        top: 100px;
+        aspect-ratio: 4 / 5;
+      }
+      .dish {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 18px;
+        padding: 18px 0;
+        border-bottom: 1px dashed var(--line);
+      }
+      .dish h3 {
+        font-size: 21px;
+      }
+      .dish p {
+        grid-column: 1;
+        color: #f2eadbaa;
+        font-size: 14.5px;
+      }
+      .dish .price {
+        font: 600 19px var(--display);
+        color: var(--gold);
+      }
+      .tag {
+        display: inline-block;
+        margin-left: 8px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--gold);
+        color: #1e2a1b;
+        font: 700 10px var(--body);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        vertical-align: middle;
+      }
+      .tag--veg {
+        background: #8fbf7a;
+      }
+      .add {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: end;
+        border: 1.5px solid var(--line);
+        background: transparent;
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .add:hover {
+        background: var(--gold);
+        color: #1e2a1b;
+        border-color: var(--gold);
+      }
+      .order {
+        position: fixed;
+        left: 50%;
+        bottom: 18px;
+        z-index: 45;
+        translate: -50% 160%;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 10px 10px 10px 22px;
+        border-radius: 999px;
+        background: var(--gold);
+        color: #1e2a1b;
+        font-weight: 700;
+        box-shadow: 0 16px 34px -12px #000a;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          translate 0.5s var(--ease),
+          opacity 0.3s;
+      }
+      .order.is-on {
+        translate: -50% 0;
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .order .btn {
+        background: #1e2a1b;
+        padding: 11px 18px;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 230px;
+        gap: 12px;
+      }
+      .gallery .media:nth-child(1) {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+      .plans {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .plans .card {
+        background: #fff6;
+        border: 1px solid var(--line);
+        display: grid;
+        gap: 12px;
+        align-content: start;
+      }
+      .plans .card .icon {
+        font-size: 30px;
+      }
+      .booking {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+      .booking .card {
+        background: #fff8;
+      }
+      .booking h3 {
+        margin: 24px 0 12px;
+        font-size: 18px;
+        font-family: var(--body);
+      }
+      .booking h3:first-child {
+        margin-top: 0;
+      }
+      .ticket {
+        position: sticky;
+        top: 100px;
+        background: var(--green);
+        color: #f2eadb;
+        border-radius: var(--radius);
+        padding: 28px;
+      }
+      .ticket dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 10px 16px;
+        margin: 20px 0 24px;
+      }
+      .ticket dt {
+        color: #f2eadb99;
+        font-size: 13px;
+      }
+      .ticket dd {
+        margin: 0;
+        font-weight: 700;
+        text-align: right;
+      }
+      .ticket .btn {
+        background: var(--gold);
+        color: #1e2a1b;
+      }
+      .visit {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: clamp(28px, 5vw, 70px);
+        align-items: center;
+      }
+      .map {
+        border-radius: var(--radius);
+        background: #e5dac3;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+      }
+      .map svg {
+        width: 100%;
+        height: 100%;
+      }
+      .route {
+        stroke-dasharray: 900;
+        stroke-dashoffset: 900;
+        transition: stroke-dashoffset 1.6s var(--ease);
+      }
+      .route.is-on {
+        stroke-dashoffset: 0;
+      }
+      .eta {
+        font: 600 clamp(40px, 5vw, 64px) / 1 var(--display);
+        color: var(--accent);
+        margin: 18px 0 6px;
+      }
+      .hours {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 24px;
+        font-size: 15px;
+      }
+      .hours td {
+        padding: 9px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .hours td:last-child {
+        text-align: right;
+        font-weight: 600;
+      }
+      .hours tr.is-today td {
+        color: var(--accent);
+      }
+      .cta {
+        background: var(--accent);
+        color: #fff;
+        text-align: center;
+      }
+      .cta h2 {
+        max-width: 14ch;
+        margin: 0 auto 26px;
+      }
+      .cta .btn {
+        background: #fff;
+        color: var(--accent);
+      }
+      @media (max-width: 900px) {
+        .story,
+        .menu__grid,
+        .booking,
+        .visit {
+          grid-template-columns: 1fr;
+        }
+        .menu__pic {
+          position: relative;
+          top: 0;
+          aspect-ratio: 16 / 10;
+        }
+        .plans {
+          grid-template-columns: 1fr;
+        }
+        .gallery {
+          grid-template-columns: 1fr 1fr;
+          grid-auto-rows: 150px;
+        }
+        .gallery .media:nth-child(1) {
+          grid-row: span 1;
+          grid-row-end: span 2;
+        }
+        .gallery .media:nth-child(6) {
+          grid-column: span 2;
+        }
+        .order {
+          gap: 10px;
+          padding-left: 16px;
+          font-size: 14px;
+        }
+        .ticket {
+          position: relative;
+          top: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-bar">
+      <span><b>Proyecto demostrativo</b> · Brasa Sabanera, restaurante campestre ficticio</span>
+      <a href="index.html">← Portafolio 2.0</a>
+    </div>
+
+    <header class="top">
+      <a class="brand" href="#inicio">🔥 Brasa Sabanera</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#menu">Menú</a>
+        <a href="#galeria">Galería</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#llegar">Cómo llegar</a>
+        <a class="btn" href="#reservar">Reservar</a>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="../videos/brasa-sabanera-poster.webp"
+          aria-hidden="true"
+        >
+          <source src="../videos/brasa-sabanera.mp4" type="video/mp4" />
+        </video>
+        <div class="hero__copy">
+          <div class="hero__meta">
+            <span class="pill status" id="status">Consultando horario…</span>
+            <span class="pill">★ 4,8 · reseñas de ejemplo</span>
+          </div>
+          <h1>Cocina de nuestra tierra, <em>a la brasa.</em></h1>
+          <p class="lead">
+            Carnes al carbón, papas nativas y postres de la abuela, a una hora de Bogotá. Domingos
+            en familia, con la Sabana de fondo.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#reservar">Reservar mesa →</a>
+            <a class="btn btn--ghost" href="#menu">Ver el menú</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Leña de eucalipto</span><span>Papas nativas</span><span>Postres de la abuela</span
+          ><span>Música en vivo los sábados</span><span>Parque para niños</span
+          ><span>Leña de eucalipto</span><span>Papas nativas</span><span>Postres de la abuela</span
+          ><span>Música en vivo los sábados</span><span>Parque para niños</span>
+        </div>
+      </div>
+
+      <section class="section story" id="experiencia">
+        <div data-reveal>
+          <p class="eyebrow">01 · La experiencia</p>
+          <h2>Más que un almuerzo: un plan de domingo.</h2>
+          <p class="lead" style="margin-top: 20px">
+            Mesas al aire libre, fogón encendido desde las 10 de la mañana y espacio para que los
+            niños corran. Todo lo que servimos viene de fincas vecinas.
+          </p>
+          <div class="stats">
+            <div><b data-count="12">0</b><span class="small muted">años de fogón</span></div>
+            <div><b data-count="40">0</b><span class="small muted">mesas al aire libre</span></div>
+            <div><b data-count="3">0</b><span class="small muted">hectáreas de jardín</span></div>
+          </div>
+          <p class="small muted" style="margin-top: 12px">Cifras de ejemplo.</p>
+        </div>
+        <div class="collage" data-reveal>
+          <div class="media">
+            <img data-img="demo-brasa-salon" alt="Comedor campestre con plantas y mesas de madera" />
+          </div>
+          <div class="media">
+            <img data-img="demo-brasa-parrilla" alt="Carne asándose sobre el carbón" />
+          </div>
+          <div class="media">
+            <img data-img="demo-brasa-ventana" alt="Mesa junto a la ventana" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section menu" id="menu">
+        <p class="eyebrow">02 · Nuestro menú</p>
+        <h2 data-reveal>Sabores de la región</h2>
+        <div class="chips" role="tablist" data-tabs aria-label="Categorías del menú" style="margin-top: 26px">
+          <button class="chip" role="tab" aria-selected="true" aria-controls="m-parrilla">Parrilla</button>
+          <button class="chip" role="tab" aria-controls="m-entradas">Entradas</button>
+          <button class="chip" role="tab" aria-controls="m-postres">Postres</button>
+          <button class="chip" role="tab" aria-controls="m-bebidas">Bebidas</button>
+        </div>
+        <div class="menu__grid">
+          <div class="media menu__pic"><img id="menu-pic" data-img="demo-brasa-carne" alt="Plato de la parrilla" /></div>
+          <div>
+            <div id="m-parrilla" role="tabpanel" data-pic="demo-brasa-carne"></div>
+            <div id="m-entradas" role="tabpanel" data-pic="demo-brasa-chorizo" hidden></div>
+            <div id="m-postres" role="tabpanel" data-pic="project-brasa-sabanera-3" hidden></div>
+            <div id="m-bebidas" role="tabpanel" data-pic="demo-brasa-barra" hidden></div>
+            <p class="small" style="margin-top: 18px; opacity: 0.6">Precios de ejemplo en pesos colombianos.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="galeria">
+        <p class="eyebrow">03 · Galería</p>
+        <h2 data-reveal style="margin-bottom: 30px">Así se vive un domingo aquí.</h2>
+        <div class="gallery" data-lightbox data-stagger>
+          <div class="media" data-reveal><img data-img="project-brasa-sabanera" alt="Comedor bajo techo de madera con plantas colgantes" /></div>
+          <div class="media" data-reveal><img data-img="demo-brasa-plato" alt="Plato de carne con verduras" /></div>
+          <div class="media" data-reveal><img data-img="demo-brasa-chorizo" alt="Chorizos y carne en la parrilla" /></div>
+          <div class="media" data-reveal><img data-img="demo-brasa-barra" alt="Barra con lámparas colgantes" /></div>
+          <div class="media" data-reveal><img data-img="project-brasa-sabanera-2" alt="Cortes a la parrilla" /></div>
+          <div class="media" data-reveal><img data-img="project-brasa-sabanera-3" alt="Mesa servida con copas" /></div>
+        </div>
+        <p class="small muted" style="margin-top: 12px">Toca una foto para verla en grande.</p>
+      </section>
+
+      <section class="section" id="eventos" style="padding-top: 0">
+        <p class="eyebrow">04 · Planes y eventos</p>
+        <h2 data-reveal style="margin-bottom: 30px">Celebra con nosotros.</h2>
+        <div class="grid plans" data-stagger>
+          <article class="card" data-reveal>
+            <span class="icon">👨‍👩‍👧</span>
+            <h3>Almuerzo familiar</h3>
+            <p class="muted">Mesa grande, picada para compartir y postre para los niños.</p>
+            <button class="btn btn--ghost" data-plan="Almuerzo familiar">Cotizar</button>
+          </article>
+          <article class="card" data-reveal>
+            <span class="icon">🎂</span>
+            <h3>Cumpleaños y aniversarios</h3>
+            <p class="muted">Decoración sencilla, torta y una canción de la casa.</p>
+            <button class="btn btn--ghost" data-plan="Cumpleaños o aniversario">Cotizar</button>
+          </article>
+          <article class="card" data-reveal>
+            <span class="icon">🏢</span>
+            <h3>Empresas</h3>
+            <p class="muted">Integraciones de 20 a 120 personas con menú cerrado.</p>
+            <button class="btn btn--ghost" data-plan="Evento de empresa">Cotizar</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="reservar" style="background: #e9ddc6">
+        <p class="eyebrow">05 · Reservas</p>
+        <h2 data-reveal style="margin-bottom: 30px">Separa tu mesa en un minuto.</h2>
+        <div class="booking">
+          <div class="card">
+            <h3>¿Cuántas personas?</h3>
+            <div class="stepper">
+              <button type="button" id="less" aria-label="Menos personas">−</button>
+              <output id="people">4</output>
+              <button type="button" id="more" aria-label="Más personas">+</button>
+            </div>
+            <h3>¿Qué día? <span class="small muted">(los lunes descansamos)</span></h3>
+            <div class="days" id="days"></div>
+            <h3>¿A qué hora?</h3>
+            <div class="chips" id="slots"></div>
+            <h3>¿Dónde prefieres sentarte?</h3>
+            <div class="chips" id="zones">
+              <button class="chip" aria-pressed="true">Terraza</button>
+              <button class="chip" aria-pressed="false">Junto al fogón</button>
+              <button class="chip" aria-pressed="false">Salón cubierto</button>
+            </div>
+            <h3>¿Celebran algo?</h3>
+            <select class="input" id="occasion">
+              <option>Nada en especial</option>
+              <option>Cumpleaños</option>
+              <option>Aniversario</option>
+              <option>Reunión de trabajo</option>
+            </select>
+          </div>
+          <aside class="ticket" aria-live="polite">
+            <p class="eyebrow" style="color: #f2eadb99">Tu reserva</p>
+            <h3 style="font-size: 28px">Brasa Sabanera</h3>
+            <dl>
+              <dt>Personas</dt><dd id="t-people">4</dd>
+              <dt>Día</dt><dd id="t-day">Elige un día</dd>
+              <dt>Hora</dt><dd id="t-time">Elige una hora</dd>
+              <dt>Zona</dt><dd id="t-zone">Terraza</dd>
+              <dt>Ocasión</dt><dd id="t-occ">—</dd>
+            </dl>
+            <button class="btn btn--block" id="confirm" disabled>Confirmar por WhatsApp</button>
+            <p class="small" style="margin-top: 12px; color: #f2eadb99">Simulación: no se crea ninguna reserva.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section">
+        <p class="eyebrow">06 · Lo que dicen</p>
+        <h2 data-reveal style="margin-bottom: 30px">Reseñas de ejemplo.</h2>
+        <div class="quotes">
+          <article class="card quote">
+            <p class="stars">★★★★★</p>
+            <p style="margin: 12px 0 18px">“Fuimos con mis papás y los niños. La carne en su punto y el parque nos salvó la tarde.”</p>
+            <div style="display: flex; gap: 12px; align-items: center"><span class="avatar">LM</span><span><b>Laura M.</b><br /><span class="small muted">Visitó un domingo</span></span></div>
+          </article>
+          <article class="card quote">
+            <p class="stars">★★★★★</p>
+            <p style="margin: 12px 0 18px">“El postre de cuajada con melado vale el viaje. Reservamos por WhatsApp en dos minutos.”</p>
+            <div style="display: flex; gap: 12px; align-items: center"><span class="avatar">CR</span><span><b>Camilo R.</b><br /><span class="small muted">Aniversario</span></span></div>
+          </article>
+          <article class="card quote">
+            <p class="stars">★★★★☆</p>
+            <p style="margin: 12px 0 18px">“Hicimos la integración de la oficina. Organizados, puntuales y la música en vivo, muy buena.”</p>
+            <div style="display: flex; gap: 12px; align-items: center"><span class="avatar">AP</span><span><b>Andrés P.</b><br /><span class="small muted">Evento de empresa</span></span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section visit" id="llegar" style="padding-top: 0">
+        <div data-reveal>
+          <p class="eyebrow">07 · Cómo llegar</p>
+          <h2>Nos vemos en el campo.</h2>
+          <div class="chips" role="tablist" aria-label="Desde dónde vienes" style="margin-top: 24px" id="origins">
+            <button class="chip" aria-pressed="true" data-eta="1 h 10 min" data-km="58 km por la autopista Norte">Bogotá</button>
+            <button class="chip" aria-pressed="false" data-eta="25 min" data-km="18 km por la vía a Ubaté">Zipaquirá</button>
+            <button class="chip" aria-pressed="false" data-eta="1 h 40 min" data-km="96 km por la vía Tunja–Bogotá">Tunja</button>
+          </div>
+          <p class="eta" id="eta">1 h 10 min</p>
+          <p class="muted" id="km">58 km por la autopista Norte</p>
+          <table class="hours" id="hours"></table>
+          <p class="small muted" style="margin-top: 12px">Ubicación, distancias y horarios ilustrativos.</p>
+        </div>
+        <div class="map" data-reveal aria-label="Mapa ilustrativo">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Ruta ilustrativa hasta el restaurante">
+            <rect width="400" height="300" fill="#e5dac3" />
+            <path d="M0 220 C80 200 120 250 200 230 S330 170 400 190" stroke="#d3c4a5" stroke-width="18" fill="none" />
+            <path d="M60 0 C90 80 60 150 120 300" stroke="#d3c4a5" stroke-width="10" fill="none" />
+            <path d="M300 0 C280 90 330 160 310 300" stroke="#d3c4a5" stroke-width="10" fill="none" />
+            <circle cx="70" cy="80" r="26" fill="#c9d6b0" /><circle cx="340" cy="250" r="34" fill="#c9d6b0" /><circle cx="250" cy="60" r="20" fill="#c9d6b0" />
+            <path id="route" class="route" d="M20 260 C90 230 140 240 200 220 S280 140 290 110" stroke="#b4492a" stroke-width="5" stroke-linecap="round" fill="none" />
+            <circle cx="20" cy="260" r="8" fill="#1e2a1b" />
+            <g transform="translate(290 110)"><circle r="16" fill="#b4492a" /><text y="6" text-anchor="middle" font-size="16">🔥</text></g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="section cta">
+        <h2 data-reveal>Tu mesa te espera este fin de semana.</h2>
+        <a class="btn" href="#reservar">Reservar ahora →</a>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Ejemplo conceptual · Marca ficticia · Imágenes de banco (Unsplash, Mixkit) · Sin operaciones reales</span>
+      <span>Diseñado por 2.0 / Andrea &amp; Juan</span>
+    </footer>
+
+    <button class="fab" id="wa" aria-label="Escribir por WhatsApp (simulación)">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3Z" /></svg>
+    </button>
+
+    <div class="order" id="order" aria-live="polite">
+      <span id="order-text">0 platos · $0</span>
+      <button class="btn" id="order-send">Pedir para llevar</button>
+    </div>
+
+    <dialog id="plan">
+      <button class="dialog__close" data-close aria-label="Cerrar">✕</button>
+      <form class="dialog__body" id="plan-form">
+        <p class="eyebrow">Cotización simulada</p>
+        <h3 id="plan-title" style="font-size: 28px; margin-bottom: 18px">Evento</h3>
+        <div class="field"><label for="p-guests">Número de invitados</label><input class="input" id="p-guests" type="number" min="5" max="150" value="20" /></div>
+        <div class="field"><label for="p-menu">Menú</label>
+          <select class="input" id="p-menu">
+            <option value="48000">Parrillada clásica · $48.000 por persona</option>
+            <option value="62000">Parrillada + entrada + postre · $62.000 por persona</option>
+            <option value="85000">Menú de celebración · $85.000 por persona</option>
+          </select>
+        </div>
+        <p style="font-size: 15px">Valor estimado: <b id="p-total" style="font-size: 22px">$0</b></p>
+        <button class="btn btn--block" style="margin-top: 16px">Enviar solicitud</button>
+        <p class="small muted" style="margin-top: 10px">Precios de ejemplo. No se envían datos.</p>
+      </form>
+    </dialog>
+
+    <script src="kit/demo.js"></script>
+    <script>
+      const { $, $$, toast, money, days, dateLabel, status, wa, openDialog } = Demo;
+      const HOURS = { 0: [11, 18], 2: [12, 17], 3: [12, 17], 4: [12, 17], 5: [12, 20], 6: [11, 21] };
+      status($('#status'), HOURS);
+      const DOWN = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+      const fmtH = (h) => (h > 12 ? h - 12 + ' p. m.' : h + (h === 12 ? ' m.' : ' a. m.'));
+      $('#hours').innerHTML = [1, 2, 3, 4, 5, 6, 0]
+        .map((d) => `<tr class="${new Date().getDay() === d ? 'is-today' : ''}"><td>${DOWN[d]}</td><td>${HOURS[d] ? fmtH(HOURS[d][0]) + ' – ' + fmtH(HOURS[d][1]) : 'Cerrado'}</td></tr>`)
+        .join('');
+
+      /* Menú */
+      const MENU = {
+        'm-parrilla': [
+          ['Punta de anca a la brasa', 'Corte de 350 g, papa criolla y chimichurri de la casa.', 52000, 'De la casa'],
+          ['Costillas BBQ de cocción lenta', 'Seis horas al humo de eucalipto, mazorca asada.', 46000],
+          ['Pernil boyacense', 'Papas nativas, hogao y ensalada de la huerta.', 42000],
+          ['Picada sabanera para 4', 'Chorizo, morcilla, chunchullo, carnes, arepas y papa.', 118000, 'Para compartir'],
+        ],
+        'm-entradas': [
+          ['Chorizo santarrosano', 'Con limón y arepa de maíz pelao.', 16000],
+          ['Arepitas de queso campesino', 'Hogao y suero costeño.', 14000, 'Vegetariano'],
+          ['Empanadas de pipián', 'Seis unidades con ají de maní.', 15000, 'Vegetariano'],
+        ],
+        'm-postres': [
+          ['Cuajada con melado', 'Melado de panela tibio y queso fresco.', 14000, 'De la casa'],
+          ['Brevas con arequipe', 'Receta de la abuela.', 13000],
+          ['Postre de natas', 'Solo los fines de semana.', 15000],
+        ],
+        'm-bebidas': [
+          ['Limonada de hierbabuena', 'Limón fresco y panela.', 9000],
+          ['Chicha de la casa', 'Fermentación de tres días.', 8000],
+          ['Agua de panela con queso', 'Caliente, para la tarde fría.', 7000],
+          ['Café de origen', 'Tinto o con leche.', 5000],
+        ],
+      };
+      const cart = [];
+      for (const [id, items] of Object.entries(MENU)) {
+        $('#' + id).innerHTML = items
+          .map(
+            ([n, d, p, t], i) => `<div class="dish"><h3>${n}${t ? `<span class="tag ${t === 'Vegetariano' ? 'tag--veg' : ''}">${t}</span>` : ''}</h3><span class="price">${money(p)}</span><p>${d}</p><button class="add" data-dish="${id}:${i}">+ Agregar</button></div>`,
+          )
+          .join('');
+      }
+      $$('#menu [role="tab"]').forEach((t) =>
+        t.addEventListener('click', () => {
+          const pic = $('#' + t.getAttribute('aria-controls')).dataset.pic;
+          const img = $('#menu-pic');
+          img.dataset.img = pic;
+          img.srcset = `../images/${pic}-400.webp 400w, ../images/${pic}-800.webp 800w, ../images/${pic}-1600.webp 1600w`;
+          img.src = `../images/${pic}-800.webp`;
+        }),
+      );
+      const renderOrder = () => {
+        const total = cart.reduce((s, x) => s + x[2], 0);
+        $('#order-text').textContent = `${cart.length} ${cart.length === 1 ? 'plato' : 'platos'} · ${money(total)}`;
+        $('#order').classList.toggle('is-on', cart.length > 0);
+      };
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-dish]');
+        if (!b) return;
+        const [id, i] = b.dataset.dish.split(':');
+        cart.push(MENU[id][i]);
+        renderOrder();
+        toast(`${MENU[id][i][0]} agregado`);
+      });
+      $('#order-send').addEventListener('click', () => {
+        const total = cart.reduce((s, x) => s + x[2], 0);
+        const lines = Object.entries(cart.reduce((m, x) => ((m[x[0]] = (m[x[0]] || 0) + 1), m), {}))
+          .map(([n, q]) => `• ${q} × ${n}`)
+          .join('\n');
+        wa(`Hola, Brasa Sabanera 👋\nQuiero pedir para llevar:\n${lines}\n\nTotal: ${money(total)}\nPaso a recoger en 40 minutos.`, { to: 'Brasa Sabanera' });
+      });
+
+      /* Reserva */
+      const R = { people: 4, day: null, time: null, zone: 'Terraza', occ: 'Nada en especial' };
+      const sync = () => {
+        $('#people').value = R.people;
+        $('#t-people').textContent = R.people;
+        $('#t-day').textContent = R.day ? dateLabel(R.day) : 'Elige un día';
+        $('#t-time').textContent = R.time || 'Elige una hora';
+        $('#t-zone').textContent = R.zone;
+        $('#t-occ').textContent = R.occ === 'Nada en especial' ? '—' : R.occ;
+        $('#confirm').disabled = !(R.day && R.time);
+      };
+      $('#less').onclick = () => ((R.people = Math.max(1, R.people - 1)), sync());
+      $('#more').onclick = () => ((R.people = Math.min(30, R.people + 1)), sync());
+      const SLOTS = ['12:00 m.', '12:30 p. m.', '1:00 p. m.', '1:30 p. m.', '2:00 p. m.', '3:00 p. m.', '4:00 p. m.'];
+      const renderSlots = (d) => {
+        $('#slots').innerHTML = SLOTS.map((s, i) => {
+          const full = (d.getDate() + i) % 4 === 0;
+          return `<button class="chip" ${full ? 'disabled title="Lleno"' : ''} aria-pressed="false">${s}</button>`;
+        }).join('');
+        R.time = null;
+      };
+      days($('#days'), {
+        n: 12,
+        skip: [1],
+        onPick: (d) => {
+          R.day = d;
+          renderSlots(d);
+          sync();
+        },
+      });
+      $('#slots').innerHTML = '<p class="small muted">Primero elige el día.</p>';
+      $('#slots').addEventListener('click', (e) => {
+        const b = e.target.closest('.chip:not([disabled])');
+        if (!b) return;
+        $$('#slots .chip').forEach((x) => x.setAttribute('aria-pressed', x === b));
+        R.time = b.textContent;
+        sync();
+      });
+      $('#zones').addEventListener('click', (e) => {
+        const b = e.target.closest('.chip');
+        if (!b) return;
+        $$('#zones .chip').forEach((x) => x.setAttribute('aria-pressed', x === b));
+        R.zone = b.textContent;
+        sync();
+      });
+      $('#occasion').onchange = (e) => ((R.occ = e.target.value), sync());
+      $('#confirm').onclick = () =>
+        wa(
+          `Hola, quiero reservar en Brasa Sabanera 🔥\n👥 ${R.people} personas\n📅 ${dateLabel(R.day)}\n🕐 ${R.time}\n📍 ${R.zone}${R.occ !== 'Nada en especial' ? '\n🎉 ' + R.occ : ''}`,
+          { to: 'Brasa Sabanera · Reservas' },
+        );
+      sync();
+
+      /* Eventos */
+      const planCalc = () => ($('#p-total').textContent = money(+$('#p-guests').value * +$('#p-menu').value));
+      $$('[data-plan]').forEach((b) =>
+        b.addEventListener('click', () => {
+          $('#plan-title').textContent = b.dataset.plan;
+          planCalc();
+          openDialog('plan');
+        }),
+      );
+      $('#p-guests').oninput = planCalc;
+      $('#p-menu').onchange = planCalc;
+      $('#plan-form').onsubmit = (e) => {
+        e.preventDefault();
+        e.target.closest('dialog').close();
+        toast('Solicitud simulada: te contactaríamos en menos de 24 horas');
+      };
+
+      /* Cómo llegar */
+      const route = $('#route');
+      const draw = () => {
+        route.classList.remove('is-on');
+        void route.getBoundingClientRect();
+        route.classList.add('is-on');
+      };
+      new IntersectionObserver((es) => es[0].isIntersecting && draw(), { threshold: 0.5 }).observe($('.map'));
+      $('#origins').addEventListener('click', (e) => {
+        const b = e.target.closest('.chip');
+        if (!b) return;
+        $$('#origins .chip').forEach((x) => x.setAttribute('aria-pressed', x === b));
+        $('#eta').textContent = b.dataset.eta;
+        $('#km').textContent = b.dataset.km;
+        draw();
+      });
+
+      $('#wa').onclick = () => wa('Hola, Brasa Sabanera 👋\n¿Tienen mesa para este domingo al mediodía?', { to: 'Brasa Sabanera' });
+    </script>
+  </body>
+</html>
