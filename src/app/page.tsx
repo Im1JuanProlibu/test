@@ -4,7 +4,6 @@ import { Hero } from '@/components/sections/hero';
 import { IndustryFinder } from '@/components/sections/industry-finder';
 import { Manifesto } from '@/components/sections/manifesto';
 import { Methodology } from '@/components/sections/methodology';
-import { ProjectsShowcase } from '@/components/sections/projects-showcase';
 import { Services } from '@/components/sections/services';
 import { StatementMarquee } from '@/components/sections/statement-marquee';
 
@@ -14,8 +13,7 @@ export default function HomePage() {
       <Hero />
       <Manifesto />
       <Services />
-      <ProjectsShowcase />
-      <IndustryFinder />
+      <IndustryFinder featured />
       <StatementMarquee />
       <Methodology />
       <About />

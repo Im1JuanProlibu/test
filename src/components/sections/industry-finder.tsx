@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { SplitReveal } from '@/components/motion/split-reveal';
 import { Arrow } from '@/components/ui/arrow';
+import { ButtonLink } from '@/components/ui/button';
 import { SectionLabel } from '@/components/ui/label';
 import { TransitionLink } from '@/components/ui/transition-link';
 import { projects } from '@/data/projects';
@@ -27,21 +28,68 @@ const icons: Record<IndustryIcon, LucideIcon> = {
  * «Encuentra tu industria»: cada tipo de negocio abre directamente su
  * propuesta (el caso conceptual de ese sector). Herramienta comercial: el
  * prospecto llega al ejemplo que le habla con un solo clic.
+ *
+ * `featured` (portada): la sección hace también de bloque de proyectos, con el
+ * titular «Cada industria. Una nueva versión.» y enlace a todos los casos, en
+ * lugar de repetir las tarjetas de proyecto.
  */
-export function IndustryFinder({ index = '04' }: { index?: string }) {
+export function IndustryFinder({
+  index = '04',
+  featured = false,
+}: {
+  index?: string;
+  featured?: boolean;
+}) {
+  const Question = featured ? 'h3' : 'h2';
   return (
     <section
-      id="tu-industria"
+      id={featured ? 'proyectos' : 'tu-industria'}
       className="section relative bg-graphite text-cream"
-      data-section={`${index}|Tu industria`}
-      aria-labelledby="industria-title"
+      data-section={featured ? `${index}|Proyectos` : `${index}|Tu industria`}
+      aria-labelledby={featured ? 'proyectos-title' : 'industria-title'}
     >
+      {featured && (
+        <div className="shell mb-(--space-block) grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-12">
+            <SectionLabel index={index} className="mb-8 text-muted">
+              Proyectos
+            </SectionLabel>
+            <h2 id="proyectos-title" className="t-display uppercase">
+              <SplitReveal as="span" className="block">
+                Cada industria.
+              </SplitReveal>
+              <SplitReveal as="span" className="block text-lime" delay={0.12}>
+                Una nueva versión.
+              </SplitReveal>
+            </h2>
+          </div>
+          <div className="flex flex-col justify-end gap-6 lg:col-span-5 lg:col-start-8">
+            <p className="text-muted">
+              Explora cómo transformaríamos distintos tipos de negocio con diseño, estrategia y
+              tecnología. Son{' '}
+              <strong className="font-semibold text-cream">proyectos conceptuales</strong>: marcas
+              ficticias creadas por 2.0 para mostrar lo que podemos hacer.
+            </p>
+            <ButtonLink href="/proyectos" variant="ghost" className="w-fit text-cream">
+              Todos los proyectos
+            </ButtonLink>
+          </div>
+        </div>
+      )}
       <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
-          <SectionLabel index={index} className="mb-8 text-muted">
-            Encuentra tu próxima versión
-          </SectionLabel>
-          <SplitReveal as="h2" id="industria-title" className="t-h1">
+          {!featured && (
+            <SectionLabel index={index} className="mb-8 text-muted">
+              Encuentra tu próxima versión
+            </SectionLabel>
+          )}
+          {featured && (
+            <p className="label mb-6 flex items-center gap-3 text-lime">
+              <span className="brand-square" aria-hidden="true" />
+              Encuentra tu próxima versión
+            </p>
+          )}
+          <SplitReveal as={Question} id="industria-title" className={featured ? 't-h2' : 't-h1'}>
             ¿Qué tipo de negocio tienes?
           </SplitReveal>
           <p className="mt-6 max-w-sm text-muted">

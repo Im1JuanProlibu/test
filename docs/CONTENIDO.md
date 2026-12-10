@@ -25,7 +25,7 @@ HTML al compilar: **cambiar una exige volver a hacer build**.
 - Nombre, eslogan y descripción SEO: `src/config/site.ts`.
 - Navegación: `src/config/navigation.ts`.
 - Textos de cada sección del home: `src/components/sections/*.tsx` (hero,
-  manifesto, services, projects-showcase, methodology, about, contact).
+  manifesto, services, industry-finder, methodology, about, contact).
 - Páginas internas: `src/app/<ruta>/page.tsx` (título, bajada y metadata).
 
 ## Servicios
