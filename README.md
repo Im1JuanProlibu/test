@@ -52,7 +52,8 @@ src/
   components/
     brand/          logo original (paths exactos del Figma)
     layout/         header, menú, footer, cursor, transiciones, scroll suave
-    preloader/      preloader de píxeles: canvas, LOADING, máscaras, wipe, tiempos
+    preloader/      sistema de píxeles: preloader, fuente 5×7, retículas, wipe, tiempos
+                    (lo reutilizan la transición de página, las imágenes y el Hero)
     motion/         SplitReveal, Reveal, Parallax, Magnetic, Marquee
     sections/       secciones del home y plantillas de páginas internas
     ui/             botones, tarjetas, imagen, video, formulario…

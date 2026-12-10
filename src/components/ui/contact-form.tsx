@@ -1,6 +1,6 @@
 'use client';
 
-import { Check, LoaderCircle } from 'lucide-react';
+import { Check } from 'lucide-react';
 import Link from 'next/link';
 import Script from 'next/script';
 import { useId, useRef, useState } from 'react';
@@ -8,6 +8,7 @@ import { siteConfig } from '@/config/site';
 import { services } from '@/data/services';
 import { cn } from '@/lib/utils';
 import { Button } from './button';
+import { PixelLoader } from './pixel-loader';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
 type Errors = Partial<Record<'name' | 'email' | 'message' | 'consent', string>>;
@@ -259,9 +260,7 @@ export function ContactForm({ tone = 'lime' }: { tone?: 'lime' | 'cream' }) {
         >
           {status === 'sending' ? 'Enviando…' : 'Enviar mensaje'}
         </Button>
-        {status === 'sending' && (
-          <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />
-        )}
+        {status === 'sending' && <PixelLoader />}
         <p id={`${id}-note`} className="label">
           * Campos obligatorios
         </p>

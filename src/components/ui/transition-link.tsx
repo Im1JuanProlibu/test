@@ -19,7 +19,7 @@ export function TransitionLink({ href, onClick, target, ...props }: Props) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     if (target && target !== '_self') return;
     e.preventDefault();
-    navigate(href);
+    navigate(href, { x: e.clientX, y: e.clientY });
   };
 
   return <Link href={href} target={target} onClick={handleClick} {...props} />;

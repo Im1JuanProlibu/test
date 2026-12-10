@@ -42,7 +42,7 @@ Tokens en `src/config/motion.ts` (y espejo CSS en `tokens.css`):
 | -------------------- | ------------------------- |
 | Hero                 | 1.2 s                     |
 | Texto                | 0.8 s                     |
-| Transición de página | 0.9 s                     |
+| Transición de página | ~1.8 s (cubrir 0.55 s)    |
 | Menú                 | 0.7 s                     |
 | Botón                | 0.3 s                     |
 | Hover de proyecto    | 0.5 s                     |
@@ -86,8 +86,11 @@ Coreografía:
    hover; cursor "VER PROYECTO".
 6. **Metodología:** pin con _snap_ por etapa y forma que se transforma
    (clip-path) entre cuatro estados.
-7. **Transiciones de página:** tres paneles (violeta, neón, negro) suben, cambia
-   la ruta, el contenido nuevo se revela al salir los paneles.
+7. **Transiciones de página (mismo lenguaje que el preloader):** un frente de
+   bloques negros con borde neón/morado nace donde se hizo clic y cubre la
+   pantalla; el destino se escribe en píxeles (fuente 5×7 del LOADING) mientras
+   la ruta carga; luego el texto se desintegra y los bloques se retiran desde el
+   centro. Si la ruta tarda, el texto «respira»; salida segura a los 6 s.
 
 Movimiento reducido (`prefers-reduced-motion`): sin Lenis, sin pins ni parallax,
 preloader sin parpadeos ni desplazamientos; los textos aparecen sin desplazamiento y los videos
@@ -110,16 +113,25 @@ muestran solo el póster.
 
 ## Carga y estabilidad visual
 
-- **Imágenes:** cada `<Picture>` muestra el color dominante + una miniatura
-  desenfocada mientras carga y la imagen entra con un fundido de 0,7 s. Las
-  imágenes prioritarias (LCP) nunca se ocultan. Sin JavaScript se ven directamente.
+**Todas las cargas hablan el idioma del preloader (píxeles cuadrados):**
+
+- **Imágenes:** cada `<Picture>` muestra un **mosaico de píxeles** con los
+  colores reales de la imagen (su miniatura ampliada sin suavizado) y, al
+  cargar, la imagen se **revela por bloques** cuando entra en pantalla
+  (`src/lib/pixel-reveal.ts` + `PixelImageReveal`, un solo listener global).
+  Las prioritarias (LCP) de la carga inicial nunca se ocultan; tras una
+  navegación interna también entran por bloques. Sin JavaScript se ven directamente.
+- **Escena 3D del Hero:** aparece por bloques desde el centro cuando está lista
+  (o su imagen alternativa), con salida segura a los 8 s.
+- **Formulario:** el indicador de envío son nueve bloques que se encienden en
+  espiral (`PixelLoader`), junto al texto «Enviando…».
 - **Secciones fijadas (pin) en escritorio:** con Lenis activo se fijan por
   `transform` en lugar de `position: fixed`; así el inicio y el final de cada
   pin no cuentan como saltos de layout (CLS medido al recorrer el home: 0,00).
   En táctil se mantiene `fixed`.
 - **Texturas WebGL del hover de servicios:** cargador propio con 2 reintentos;
   si una imagen falla, esa fila simplemente no muestra imagen (sin errores).
-- **Formulario:** estados _enviando_, _enviado_ y _error_; corta a los 15 s sin
+- **Formulario (estados):** _enviando_, _enviado_ y _error_; corta a los 15 s sin
   respuesta y explica en español si falla la red, el servidor o la configuración.
 
 ## Accesibilidad
@@ -164,7 +176,7 @@ Notas honestas sobre estas cifras:
 
 ## Pruebas automáticas
 
-`pnpm test` (Playwright, 51 pruebas, escritorio + Pixel 7): todas las rutas
+`pnpm test` (Playwright, 53 pruebas, escritorio + Pixel 7): todas las rutas
 cargan sin errores de consola/hidratación, metadatos y canonical presentes,
 404, sitemap/robots/JSON-LD, preloader una vez por sesión, menú (foco y
 Escape), navegación con transición, validación accesible del formulario,
@@ -173,7 +185,9 @@ movimiento reducido y **ausencia de scroll horizontal** en 1920, 1440, 1280,
 las secciones fijadas, mensajes del formulario ante fallo de red / 503 / 500 y
 placeholder + fundido de imágenes con red lenta. Preloader: fases en orden,
 `viewBox` y proporción del logo intactos, navegación oculta hasta el Hero,
-salida segura con un recurso colgado y versión de movimiento reducido.
+salida segura con un recurso colgado y versión de movimiento reducido. Cargas
+en píxeles: la transición usa el canvas y se retira, y ninguna imagen visible
+queda enmascarada al recorrer la página.
 
 ## Limitaciones conocidas
 

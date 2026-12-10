@@ -1,10 +1,11 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMediaQuery, useReducedMotion } from '@/hooks/use-media-query';
 import { completeTask, heroScene, registerTask } from '@/lib/app-state';
 import { withBase } from '@/lib/base-path';
+import { pixelReveal } from '@/lib/pixel-reveal';
 import { canUseWebGL } from '@/lib/webgl-support';
 
 const HeroScene = dynamic(() => import('./hero-scene'), { ssr: false });
@@ -19,7 +20,8 @@ type Mode = 'pending' | 'webgl' | 'fallback';
 export function HeroVisual({ observe }: { observe: React.RefObject<HTMLElement | null> }) {
   const [mode, setMode] = useState<Mode>('pending');
   const [active, setActive] = useState(true);
-  const [shown, setShown] = useState(false);
+  const layer = useRef<HTMLDivElement>(null);
+  const revealed = useRef(false);
   const compact = useMediaQuery('(max-width: 767px)');
   const reduced = useReducedMotion();
 
@@ -30,6 +32,20 @@ export function HeroVisual({ observe }: { observe: React.RefObject<HTMLElement |
     setMode(ok ? 'webgl' : 'fallback');
     if (!ok) completeTask('webgl');
   }, []);
+
+  // La escena (o su imagen alternativa) aparece por bloques, como el preloader
+  const reveal = useCallback(() => {
+    const el = layer.current;
+    if (!el || revealed.current) return;
+    revealed.current = true;
+    pixelReveal(el, { from: 'center', cell: 72, duration: 1.1, jitter: 0.35 });
+  }, []);
+
+  // Salida segura: si la escena no llega a pintar, no queda oculta para siempre
+  useEffect(() => {
+    const id = window.setTimeout(reveal, 8000);
+    return () => window.clearTimeout(id);
+  }, [reveal]);
 
   useEffect(() => {
     const el = observe.current;
@@ -47,17 +63,13 @@ export function HeroVisual({ observe }: { observe: React.RefObject<HTMLElement |
 
   return (
     <div
-      className="absolute inset-0 transition-opacity duration-[1.4s] ease-(--ease-soft)"
-      style={{ opacity: shown || mode === 'fallback' ? 1 : 0 }}
+      ref={layer}
+      className="absolute inset-0"
+      style={{ clipPath: "path('M0 0Z')" }}
       aria-hidden="true"
     >
       {mode === 'webgl' && (
-        <HeroScene
-          active={active}
-          compact={compact}
-          reduced={reduced}
-          onReady={() => setShown(true)}
-        />
+        <HeroScene active={active} compact={compact} reduced={reduced} onReady={reveal} />
       )}
       {mode === 'fallback' && (
         // eslint-disable-next-line @next/next/no-img-element -- export estático
@@ -69,6 +81,11 @@ export function HeroVisual({ observe }: { observe: React.RefObject<HTMLElement |
           className="absolute inset-0 h-full w-full object-cover object-[60%_50%]"
           decoding="async"
           fetchPriority="high"
+          onLoad={reveal}
+          onError={reveal}
+          ref={(img) => {
+            if (img?.complete) reveal();
+          }}
         />
       )}
     </div>

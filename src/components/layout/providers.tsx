@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { PixelImageReveal } from '@/components/motion/pixel-image-reveal';
 import { TransitionProvider } from './page-transition';
 import { SmoothScroll } from './smooth-scroll';
 
@@ -11,6 +12,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <TransitionProvider>
       <SmoothScroll />
+      <PixelImageReveal />
       {children}
       <Cursor />
     </TransitionProvider>

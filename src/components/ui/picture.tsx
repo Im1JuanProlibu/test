@@ -12,8 +12,9 @@ type PictureProps = {
 };
 
 /**
- * Imagen optimizada (AVIF → WebP). Mientras carga muestra un placeholder
- * (color dominante + miniatura desenfocada) y la imagen aparece con un fundido.
+ * Imagen optimizada (AVIF → WebP). Mientras carga muestra un mosaico de
+ * píxeles con sus colores reales y, al llegar, se revela por bloques
+ * (`PixelImageReveal`), el mismo lenguaje del preloader.
  * Las imágenes prioritarias (LCP) no se ocultan nunca.
  * Las imágenes se generan en build con `pnpm assets:fetch`.
  */

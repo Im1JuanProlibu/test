@@ -118,3 +118,45 @@ test('preloader: versión con movimiento reducido', async ({ page }) => {
   await expect(page.locator('.preloader')).toBeHidden();
   expect(errors, errors.join('\n')).toEqual([]);
 });
+
+test('cargas en píxeles: transición por bloques e imágenes reveladas al entrar', async ({
+  page,
+}) => {
+  const errors = collectErrors(page);
+  await skipIntro(page);
+  // Imágenes de proyectos lentas: se ve el mosaico y luego el revelado
+  await page.route(/\/images\/project-.*\.(avif|webp)$/, async (route) => {
+    await new Promise((r) => setTimeout(r, 600));
+    await route.continue();
+  });
+  await page.goto('/');
+  await waitReady(page);
+
+  const link = page.locator('footer a[href$="/proyectos"]').first();
+  await link.scrollIntoViewIfNeeded();
+  await link.click();
+  // El overlay es un canvas de píxeles (sin paneles) y se retira al terminar
+  const overlay = page.locator('div:has(> canvas)').last();
+  await expect(page.locator('html')).toHaveAttribute('data-transitioning', 'true');
+  await expect(page).toHaveURL(/\/proyectos$/);
+  await expect(page.locator('html')).not.toHaveAttribute('data-transitioning', 'true', {
+    timeout: 8000,
+  });
+  expect(await overlay.evaluate((el) => getComputedStyle(el).visibility)).toBe('hidden');
+
+  // Al recorrer la página ninguna imagen visible queda enmascarada
+  for (let i = 0; i < 6; i++) {
+    await page.mouse.wheel(0, 700);
+    await page.waitForTimeout(350);
+  }
+  await page.waitForTimeout(1200);
+  const masked = await page.evaluate(
+    () =>
+      [...document.querySelectorAll<HTMLImageElement>('.picture img')].filter((img) => {
+        const r = img.getBoundingClientRect();
+        return r.bottom > 0 && r.top < innerHeight && img.style.clipPath !== '';
+      }).length,
+  );
+  expect(masked).toBe(0);
+  expect(errors, errors.join('\n')).toEqual([]);
+});

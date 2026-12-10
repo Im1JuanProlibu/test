@@ -1,20 +1,11 @@
 /**
- * PixelText — la palabra LOADING como matriz de píxeles cuadrados (5×7, la I
- * de 3 columnas). Solo geometría y dibujo: el tiempo lo decide la timeline.
+ * PixelText — texto como matriz de píxeles cuadrados (fuente 5×7 de
+ * `pixel-font.ts`). Solo geometría y dibujo: el tiempo lo decide la timeline.
  */
 import { preloaderColors } from './motion.config';
+import { FONT_ROWS, layoutText } from './pixel-font';
 
-const GLYPHS: Record<string, string[]> = {
-  L: ['10000', '10000', '10000', '10000', '10000', '10000', '11111'],
-  O: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
-  A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
-  D: ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
-  I: ['111', '010', '010', '010', '010', '010', '111'],
-  N: ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
-  G: ['01110', '10001', '10000', '10111', '10001', '10001', '01111'],
-};
-
-export const TEXT_ROWS = 7;
+export const TEXT_ROWS = FONT_ROWS;
 
 export type TextPixel = {
   col: number;
@@ -39,29 +30,17 @@ export type PixelTextModel = {
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
 export function createPixelText(word = 'LOADING', noiseCount = 26): PixelTextModel {
-  const pixels: TextPixel[] = [];
-  let x = 0;
-  for (const ch of word) {
-    const glyph = GLYPHS[ch];
-    if (!glyph) continue;
-    glyph.forEach((line, row) => {
-      [...line].forEach((bit, c) => {
-        if (bit === '1') {
-          pixels.push({
-            col: x + c,
-            row,
-            fromCol: 0,
-            fromRow: 0,
-            formDelay: 0,
-            dissolveAt: Math.random(),
-            shimmer: 0,
-          });
-        }
-      });
-    });
-    x += glyph[0].length + 1;
-  }
-  const cols = x - 1;
+  const layout = layoutText(word);
+  const pixels: TextPixel[] = layout.cells.map(({ col, row }) => ({
+    col,
+    row,
+    fromCol: 0,
+    fromRow: 0,
+    formDelay: 0,
+    dissolveAt: Math.random(),
+    shimmer: 0,
+  }));
+  const cols = layout.cols;
   for (const p of pixels) {
     // Parten de una celda aleatoria cercana y viajan por la retícula hasta su sitio
     p.fromCol = Math.round(p.col + rand(-6, 6));
