@@ -44,36 +44,37 @@ export function Methodology() {
         gsap.set(numbers.slice(1), { yPercent: 100 });
         gsap.set(q('[data-shape]'), { clipPath: shapes[0] });
 
+        /*
+         * Sin snap: el snap empujaba la página a la etapa más cercana al soltar
+         * el scroll y, recién entrando a la sección, la devolvía hacia arriba.
+         * En su lugar cada cambio de etapa ocupa un tramo (1) seguido de una
+         * pausa (HOLD) en la que la etapa queda completa, más un margen al
+         * entrar y al salir; así detenerse en cualquier punto se ve bien.
+         */
+        const HOLD = 0.6;
+        const LEAD = 0.3;
+        const total = LEAD * 2 + (stages.length - 1) * (1 + HOLD) - HOLD;
+
         const tl = gsap.timeline({
           defaults: { ease: 'power2.inOut' },
           scrollTrigger: {
             trigger: el,
             start: 'top top',
-            end: `+=${stages.length * 90}%`,
+            end: `+=${stages.length * 100}%`,
             pin: true,
             pinType: pinType(),
             scrub,
-            snap: {
-              snapTo: 1 / (stages.length - 1),
-              duration: 0.6,
-              ease: 'power2.inOut',
-              delay: 0.05,
-            },
           },
         });
 
         tl.to(
           q('[data-shape-inner]'),
-          { rotate: 180, scale: 1.25, ease: 'none', duration: stages.length - 1 },
+          { rotate: 180, scale: 1.25, ease: 'none', duration: total },
           0,
-        ).to(
-          q('[data-progress-line]'),
-          { scaleY: 1, ease: 'none', duration: stages.length - 1 },
-          0,
-        );
+        ).to(q('[data-progress-line]'), { scaleY: 1, ease: 'none', duration: total }, 0);
 
         for (let i = 1; i < stages.length; i++) {
-          const at = i - 1;
+          const at = LEAD + (i - 1) * (1 + HOLD);
           tl.to(q('[data-shape]'), { clipPath: shapes[i], duration: 1 }, at)
             .to(el, { backgroundColor: backgrounds[i], duration: 1 }, at)
             .to(panels[i - 1], { autoAlpha: 0, y: -40, duration: 0.4 }, at + 0.1)
