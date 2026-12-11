@@ -1,8 +1,8 @@
-import { SplitReveal } from '@/components/motion/split-reveal';
 import { Arrow } from '@/components/ui/arrow';
 import { ContactForm } from '@/components/ui/contact-form';
 import { SectionLabel } from '@/components/ui/label';
 import { siteConfig } from '@/config/site';
+import { ContactHeadline } from './contact-headline';
 import { cn } from '@/lib/utils';
 
 /** Datos de contacto configurables (variables de entorno). */
@@ -69,7 +69,8 @@ export function ContactDetails({ className }: { className?: string }) {
 /**
  * 07 — Contacto: cierre sobre verde neón. En escritorio el título, los datos y
  * el formulario caben juntos en una pantalla: título y datos a la izquierda,
- * formulario a la derecha, todo centrado en el alto de la vista.
+ * formulario a la derecha (el título alineado con el primer campo), todo
+ * centrado en el alto de la vista. El título se anima (ContactHeadline).
  */
 export function Contact({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h2' }) {
   return (
@@ -79,28 +80,30 @@ export function Contact({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h2' })
       data-section="07|Contacto"
       aria-labelledby="contacto-title"
     >
-      <div className="shell grid w-full gap-14 lg:grid-cols-12 lg:items-center lg:gap-x-10">
-        <div className="lg:col-span-5">
-          <SectionLabel index="07" className="mb-6" square={false}>
-            <span className="flex items-center gap-3">
-              <span className="inline-block size-[0.6em] bg-black" aria-hidden="true" />
-              Contacto
-            </span>
-          </SectionLabel>
-          <SplitReveal
-            as={headingLevel}
-            id="contacto-title"
-            className="t-display max-w-[11ch] text-[length:clamp(2.6rem,10.5vw,4.5rem)] uppercase lg:text-[length:clamp(3rem,4.6vw,5.5rem)]"
-          >
-            ¿Listos para evolucionar?
-          </SplitReveal>
-          <p className="t-lead mt-6 max-w-sm">
-            Cuéntanos dónde está tu marca hoy. Nosotros te ayudamos a construir su próxima versión.
-          </p>
-          <ContactDetails className="mt-8 lg:mt-10" />
-        </div>
-        <div className="lg:col-span-7">
-          <ContactForm />
+      <div className="shell w-full">
+        <SectionLabel index="07" className="mb-8 lg:mb-10" square={false}>
+          <span className="flex items-center gap-3">
+            <span className="inline-block size-[0.6em] bg-black" aria-hidden="true" />
+            Contacto
+          </span>
+        </SectionLabel>
+        {/* Título arriba, a la altura del primer campo del formulario */}
+        <div className="grid gap-14 lg:grid-cols-12 lg:items-start lg:gap-x-10">
+          <div className="lg:col-span-5">
+            <ContactHeadline
+              as={headingLevel}
+              id="contacto-title"
+              className="text-[length:clamp(2.6rem,10.5vw,4.5rem)] lg:text-[length:clamp(3rem,4.6vw,5.5rem)]"
+            />
+            <p className="t-lead mt-6 max-w-sm">
+              Cuéntanos dónde está tu marca hoy. Nosotros te ayudamos a construir su próxima
+              versión.
+            </p>
+            <ContactDetails className="mt-8 lg:mt-10" />
+          </div>
+          <div className="lg:col-span-7">
+            <ContactForm />
+          </div>
         </div>
       </div>
     </section>
