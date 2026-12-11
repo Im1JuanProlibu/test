@@ -539,7 +539,15 @@ html[data-loading='true'] .cursor {
   }
 }
 
-/* Hero sin WebGL (o mientras carga): la imagen de la escena respira */
+/* Hero sin WebGL: la imagen de la escena entra con un fundido y respira */
+.hero-fallback-in {
+  animation: hero-fallback-in 0.6s ease-out both;
+}
+@keyframes hero-fallback-in {
+  from {
+    opacity: 0;
+  }
+}
 .hero-drift {
   transform-origin: 62% 50%;
   animation: hero-drift 18s ease-in-out infinite alternate;
@@ -553,7 +561,8 @@ html[data-loading='true'] .cursor {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-drift {
+  .hero-drift,
+  .hero-fallback-in {
     animation: none;
   }
 }

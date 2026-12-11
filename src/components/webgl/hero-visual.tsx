@@ -12,21 +12,23 @@ const HeroScene = dynamic(() => import('./hero-scene'), { ssr: false });
 
 type Mode = 'pending' | 'webgl' | 'fallback';
 
+const FALLBACK_AFTER = 6000;
+
 /**
- * Capa visual del Hero: escena WebGL real (Three.js + R3F) sobre una imagen
- * de la propia escena. La imagen va en el HTML inicial (el navegador la pide
- * de inmediato: es el LCP); la escena, cuando está lista, la cubre por bloques
- * como el preloader. Sin WebGL o en equipos lentos se queda la imagen. El
- * render se pausa cuando el Hero sale del viewport. Al terminar de aparecer,
- * la imagen se oculta. Mientras tanto (o sin WebGL) la imagen se mueve despacio
- * para que el fondo nunca quede quieto.
+ * Capa visual del Hero: escena WebGL real (Three.js + R3F) sobre el degradado
+ * del Hero. Cuando está lista aparece por bloques, como el preloader, y el 2.0
+ * se arma con su propia entrada.
+ *
+ * La imagen de la escena (con su 2.0 y su cubo) es solo el respaldo: sin WebGL,
+ * en equipos lentos, si la escena no llega a pintar en FALLBACK_AFTER ms o si el
+ * navegador descarta el contexto. Nunca está debajo de la escena en uso: la
+ * escena es transparente y la imagen no coincide con ella en cada pantalla, así
+ * que se verían dos 2.0 encimados. Mientras se ve, se mueve despacio.
  */
 export function HeroVisual({ observe }: { observe: React.RefObject<HTMLElement | null> }) {
   const [mode, setMode] = useState<Mode>('pending');
   const [active, setActive] = useState(true);
-  // La escena tiene fondo transparente: cuando termina de aparecer, la imagen
-  // de debajo se oculta (si no, se ven dos 2.0 y dos cubos encimados).
-  const [covered, setCovered] = useState(false);
+  const [stuck, setStuck] = useState(false);
   const layer = useRef<HTMLDivElement>(null);
   const revealed = useRef(false);
   const compact = useMediaQuery('(max-width: 767px)');
@@ -40,29 +42,29 @@ export function HeroVisual({ observe }: { observe: React.RefObject<HTMLElement |
     if (!ok) completeTask('webgl');
   }, []);
 
-  // La escena aparece por bloques sobre la imagen, como el preloader. Si nunca
-  // llega a pintar, la imagen sigue ahí: no hace falta salida de seguridad.
+  // La escena no pintó a tiempo (red lenta, GPU ocupada): se muestra la imagen
+  useEffect(() => {
+    if (mode !== 'webgl') return;
+    const t = window.setTimeout(() => {
+      if (!revealed.current) setStuck(true);
+    }, FALLBACK_AFTER);
+    return () => window.clearTimeout(t);
+  }, [mode]);
+
+  // La escena aparece por bloques, como el preloader
   const reveal = useCallback(() => {
     const el = layer.current;
     if (!el || revealed.current) return;
     revealed.current = true;
-    pixelReveal(el, {
-      from: 'center',
-      cell: 72,
-      duration: 1.1,
-      jitter: 0.35,
-      onDone: () => setCovered(true),
+    setStuck(false);
+    pixelReveal(el, { from: 'center', cell: 72, duration: 1.1, jitter: 0.35 });
+    // Si el navegador descarta el contexto WebGL (memoria en iOS), vuelve la imagen
+    el.querySelector('canvas')?.addEventListener('webglcontextlost', () => setStuck(true), {
+      once: true,
     });
   }, []);
 
-  // Si el navegador descarta el contexto WebGL (memoria en iOS), vuelve la imagen
-  useEffect(() => {
-    const canvas = covered ? layer.current?.querySelector('canvas') : null;
-    if (!canvas) return;
-    const lost = () => setCovered(false);
-    canvas.addEventListener('webglcontextlost', lost);
-    return () => canvas.removeEventListener('webglcontextlost', lost);
-  }, [covered]);
+  const showImage = mode === 'fallback' || stuck;
 
   useEffect(() => {
     const el = observe.current;
@@ -80,16 +82,19 @@ export function HeroVisual({ observe }: { observe: React.RefObject<HTMLElement |
 
   return (
     <div className="absolute inset-0" aria-hidden="true">
-      {/* eslint-disable-next-line @next/next/no-img-element -- export estático */}
-      <img
-        src={withBase('/images/hero-fallback.webp')}
-        alt=""
-        width={1600}
-        height={1000}
-        className={`absolute inset-0 h-full w-full object-cover object-[60%_50%] ${covered ? 'invisible' : 'hero-drift'}`}
-        decoding="async"
-        fetchPriority="high"
-      />
+      {showImage && (
+        <div className="hero-fallback-in absolute inset-0">
+          {/* eslint-disable-next-line @next/next/no-img-element -- export estático */}
+          <img
+            src={withBase('/images/hero-fallback.webp')}
+            alt=""
+            width={1600}
+            height={1000}
+            className="hero-drift absolute inset-0 h-full w-full object-cover object-[60%_50%]"
+            decoding="async"
+          />
+        </div>
+      )}
       {mode === 'webgl' && (
         <div ref={layer} className="absolute inset-0" style={{ clipPath: "path('M0 0Z')" }}>
           <HeroScene active={active} compact={compact} reduced={reduced} onReady={reveal} />

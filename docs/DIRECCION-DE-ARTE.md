@@ -110,7 +110,10 @@ muestran solo el póster.
   pantalla (`frameloop: 'never'`).
 - **Fallback estático** (`/images/hero-fallback.webp`, captura de la propia
   escena) cuando: no hay WebGL, el renderizador es por software (SwiftShader,
-  llvmpipe…), el dispositivo tiene ahorro de datos, ≤ 2 GB de memoria o ≤ 2 núcleos.
+  llvmpipe…), el dispositivo tiene ahorro de datos, ≤ 2 GB de memoria o ≤ 2 núcleos
+  (salvo iPhone/iPad, que siempre reportan 2), si la escena no pinta en 6 s o si
+  el navegador descarta el contexto WebGL. Nunca va debajo de la escena en uso
+  (es transparente y no coincide en cada pantalla: se verían dos 2.0).
   La detección (`src/lib/webgl-support.ts`) se hace una sola vez por visita y
   también decide si se activa el efecto WebGL al pasar por los servicios.
 
