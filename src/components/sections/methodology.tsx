@@ -2,29 +2,23 @@
 
 import { useRef } from 'react';
 import { SectionLabel } from '@/components/ui/label';
-import { Picture } from '@/components/ui/picture';
 import { scrub } from '@/config/motion';
 import { stages } from '@/data/methodology';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { pinType } from '@/lib/scroll';
+import { MethodologyMark, PIXEL_COUNT, SCATTER } from './methodology-mark';
 
-/**
- * Formas por etapa (8 vértices cada una para poder interpolar el clip-path):
- * 01 cuadrado · 02 chaflán del "0" del logotipo · 03 rombo · 04 octógono.
- */
-const shapes = [
-  'polygon(0% 0%, 50% 0%, 100% 0%, 100% 50%, 100% 100%, 50% 100%, 0% 100%, 0% 50%)',
-  'polygon(26% 0%, 63% 0%, 100% 0%, 100% 50%, 100% 76%, 76% 100%, 0% 100%, 0% 22%)',
-  'polygon(50% 0%, 75% 25%, 100% 50%, 75% 75%, 50% 100%, 25% 75%, 0% 50%, 25% 25%)',
-  'polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%)',
-];
+/** Versión que acompaña cada etapa: la marca se construye hasta su 2.0. */
+const versions = ['0.1', '0.5', '1.0', '2.0'];
 
 const backgrounds = ['#100d16', '#1a0b33', '#2d0a5c', '#100d16'];
 
 /**
  * 05 — Metodología. Desktop: sección fijada; el scroll recorre las cuatro
- * etapas mientras una forma de marca se transforma, el número cambia y el
- * fondo transita de negro a violeta profundo. Móvil: etapas apiladas.
+ * etapas mientras el 2.0 se construye (ver MethodologyMark): 01 píxeles sueltos
+ * y escaneo · 02 los píxeles van al contorno y aparecen las guías · 03 se
+ * rellena · 04 llega el cuadro verde. El número cambia y el fondo transita de
+ * negro a violeta profundo. Móvil: etapas apiladas.
  */
 export function Methodology() {
   const root = useRef<HTMLElement>(null);
@@ -42,7 +36,54 @@ export function Methodology() {
         const numbers = q('[data-stage-number]');
         gsap.set(panels.slice(1), { autoAlpha: 0, y: 40 });
         gsap.set(numbers.slice(1), { yPercent: 100 });
-        gsap.set(q('[data-shape]'), { clipPath: shapes[0] });
+
+        // —— El 2.0 que se construye: estado inicial (etapa 01) ——
+        const pixels = q('[data-mm-pixel]');
+        const dots = q('[data-mm-dot]');
+        const outline = [...el.querySelectorAll<SVGPathElement>('[data-mm-outline-path]')];
+        const guides = q('[data-mm-guides]');
+        const guideLines = q('[data-mm-guide]');
+        const scan = q('[data-mm-scan]');
+        const wipe = q('[data-mm-wipe]');
+        const square = q('[data-mm-square]');
+        const vers = q('[data-mm-version]');
+
+        // Destinos de los píxeles: repartidos a lo largo del contorno real del logo
+        const lengths = outline.map((p) => p.getTotalLength());
+        const sum = lengths.reduce((a, b) => a + b, 0);
+        const targets = Array.from({ length: PIXEL_COUNT }, (_, k) => {
+          let d = ((k + 0.5) / PIXEL_COUNT) * sum;
+          let i = 0;
+          while (i < lengths.length - 1 && d > lengths[i]) d -= lengths[i++];
+          return outline[i].getPointAtLength(d);
+        });
+
+        gsap.set(q('[data-mm-pixels]'), { opacity: 1 });
+        pixels.forEach((px, k) => gsap.set(px, { x: SCATTER[k].x, y: SCATTER[k].y }));
+        dots.forEach((dot) =>
+          gsap.to(dot, {
+            x: gsap.utils.random(-12, 12),
+            y: gsap.utils.random(-12, 12),
+            duration: gsap.utils.random(1.2, 2.4),
+            ease: 'sine.inOut',
+            yoyo: true,
+            repeat: -1,
+          }),
+        );
+        gsap.set(scan, { opacity: 0.85 });
+        gsap.fromTo(
+          scan,
+          { attr: { y: -271 } },
+          { attr: { y: 616 }, duration: 2.6, ease: 'none', repeat: -1 },
+        );
+        gsap.set(outline, { strokeDasharray: 1, strokeDashoffset: 1 });
+        gsap.set(guideLines, { scale: 0, transformOrigin: '50% 50%' });
+        gsap.set(wipe, { attr: { y: 352, height: 0 } });
+        gsap.set(square, { scale: 0, transformOrigin: '50% 50%' });
+        gsap.set(vers, {
+          autoAlpha: (i: number) => (i === 0 ? 1 : 0),
+          yPercent: (i: number) => (i === 0 ? 0 : 100),
+        });
 
         /*
          * Sin snap: el snap empujaba la página a la etapa más cercana al soltar
@@ -67,26 +108,56 @@ export function Methodology() {
           },
         });
 
-        tl.to(
-          q('[data-shape-inner]'),
-          { rotate: 180, scale: 1.25, ease: 'none', duration: total },
-          0,
-        ).to(q('[data-progress-line]'), { scaleY: 1, ease: 'none', duration: total }, 0);
+        tl.to(q('[data-progress-line]'), { scaleY: 1, ease: 'none', duration: total }, 0);
+
+        // 02 Enfocar: los píxeles van al contorno, aparecen guías y silueta
+        const at1 = LEAD;
+        tl.to(scan, { opacity: 0, duration: 0.3 }, at1)
+          .to(
+            pixels,
+            {
+              x: (k: number) => targets[k].x,
+              y: (k: number) => targets[k].y,
+              duration: 0.8,
+              stagger: { amount: 0.2, from: 'random' },
+            },
+            at1,
+          )
+          .to(guides, { opacity: 1, duration: 0.3 }, at1 + 0.2)
+          .to(guideLines, { scale: 1, duration: 0.6, stagger: 0.03 }, at1 + 0.2)
+          .to(outline, { strokeDashoffset: 0, duration: 0.7 }, at1 + 0.3);
+
+        // 03 Crear: el 2.0 se rellena de abajo hacia arriba
+        const at2 = LEAD + (1 + HOLD);
+        tl.to(wipe, { attr: { y: -20, height: 372 }, duration: 0.9 }, at2).to(
+          dots,
+          {
+            scale: 0,
+            transformOrigin: '50% 50%',
+            duration: 0.4,
+            stagger: { amount: 0.4, from: 'random' },
+          },
+          at2 + 0.1,
+        );
+
+        // 04 Evolucionar: llega el cuadro verde; las guías se retiran
+        const at3 = LEAD + 2 * (1 + HOLD);
+        tl.to(guides, { opacity: 0, duration: 0.5 }, at3).to(
+          square,
+          { scale: 1, ease: 'back.out(2.4)', duration: 0.7 },
+          at3 + 0.2,
+        );
 
         for (let i = 1; i < stages.length; i++) {
           const at = LEAD + (i - 1) * (1 + HOLD);
-          tl.to(q('[data-shape]'), { clipPath: shapes[i], duration: 1 }, at)
-            .to(el, { backgroundColor: backgrounds[i], duration: 1 }, at)
+          tl.to(el, { backgroundColor: backgrounds[i], duration: 1 }, at)
             .to(panels[i - 1], { autoAlpha: 0, y: -40, duration: 0.4 }, at + 0.1)
             .to(panels[i], { autoAlpha: 1, y: 0, duration: 0.45 }, at + 0.5)
             .to(numbers[i - 1], { yPercent: -100, duration: 0.6 }, at + 0.2)
             .to(numbers[i], { yPercent: 0, duration: 0.6 }, at + 0.2)
             .to(ticks[i], { backgroundColor: '#c8ff00', scale: 1, duration: 0.2 }, at + 0.5)
-            .to(
-              q('[data-shape-accent]'),
-              { rotate: i * 90, x: i % 2 ? '-30%' : '30%', duration: 1 },
-              at,
-            );
+            .to(vers[i - 1], { autoAlpha: 0, yPercent: -100, duration: 0.4 }, at + 0.3)
+            .to(vers[i], { autoAlpha: 1, yPercent: 0, duration: 0.4 }, at + 0.3);
         }
       });
 
@@ -141,21 +212,27 @@ export function Methodology() {
           </div>
         </div>
 
-        {/* Forma que se transforma */}
+        {/* El 2.0 que se construye etapa a etapa */}
         <div className="relative hidden lg:col-span-4 lg:block" aria-hidden="true">
-          <div
-            data-shape
-            className="relative mx-auto aspect-square w-[min(30vw,46vh)] overflow-hidden"
-          >
-            <div data-shape-inner className="absolute inset-[-20%]">
-              <Picture image="texture-chrome" alt="" sizes="30vw" className="h-full w-full" />
-              <div className="absolute inset-0 bg-violet mix-blend-color" />
+          <div className="chamfer relative mx-auto aspect-square w-[min(32vw,52vh)] overflow-hidden bg-[#0b0910] [--chamfer:28px]">
+            <div className="absolute inset-0 [background-image:linear-gradient(rgb(245_239_230/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(245_239_230/0.05)_1px,transparent_1px)] [background-size:10%_10%]" />
+            <MethodologyMark />
+            <div className="label absolute top-5 left-6 flex items-center gap-2 text-cream/60">
+              <span>Versión</span>
+              <span className="relative inline-block h-[1.3em] w-[3.2ch] overflow-hidden">
+                {versions.map((v, i) => (
+                  <span
+                    key={v}
+                    data-mm-version
+                    className="absolute inset-0 text-lime"
+                    style={i < versions.length - 1 ? { visibility: 'hidden' } : undefined}
+                  >
+                    {v}
+                  </span>
+                ))}
+              </span>
             </div>
           </div>
-          <span
-            data-shape-accent
-            className="absolute top-[8%] right-[12%] block size-[12%] bg-lime"
-          />
         </div>
 
         {/* Etapas */}

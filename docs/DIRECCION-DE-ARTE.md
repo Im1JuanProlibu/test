@@ -85,8 +85,10 @@ Coreografía:
    Sin imágenes flotantes (en táctil, miniatura por fila).
 5. **Proyectos:** recorrido horizontal fijado con parallax por tarjeta; video en
    hover; cursor "VER PROYECTO".
-6. **Metodología:** pin con _snap_ por etapa y forma que se transforma
-   (clip-path) entre cuatro estados.
+6. **Metodología:** pin sin _snap_ (cada etapa tiene una pausa) y el 2.0 que
+   se construye: 01 píxeles sueltos y escaneo · 02 los píxeles van al contorno
+   del logo y aparecen guías · 03 se rellena · 04 llega el cuadro verde. Una
+   etiqueta de versión acompaña: 0.1 → 0.5 → 1.0 → 2.0.
 7. **Transiciones de página (mismo lenguaje que el preloader):** un frente de
    bloques negros con borde neón/morado nace donde se hizo clic y cubre la
    pantalla; el destino se escribe en píxeles (fuente 5×7 del LOADING) mientras
