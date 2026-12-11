@@ -3,7 +3,7 @@
 **THE NEXT VERSION** · _Llevamos tu marca a su mejor versión._
 
 Sitio inmersivo de la agencia 2.0: preloader cinemático, hero WebGL (Three.js +
-React Three Fiber) con escultura cromada violeta y cubo neón, storytelling con
+React Three Fiber) con el isotipo 2.0 en 3D y cubo neón, storytelling con
 scroll (GSAP ScrollTrigger + Lenis), proyectos en recorrido horizontal,
 transiciones de página, menú a pantalla completa y cursor personalizado.
 

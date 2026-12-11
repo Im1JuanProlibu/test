@@ -9,80 +9,133 @@ import {
   BufferAttribute,
   BufferGeometry,
   Color,
+  ExtrudeGeometry,
   type Group,
   MathUtils,
   type Mesh,
   MeshPhysicalMaterial,
   ShaderMaterial,
+  Vector3,
 } from 'three';
+import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
+import { LOGO_DOT, LOGO_SQUARE, LOGO_TWO, LOGO_ZERO } from '@/components/brand/logo-data';
 import { webgl } from '@/config/motion';
 import { completeTask, heroScene } from '@/lib/app-state';
-import { simplexNoise3D } from '@/shaders/noise';
 import { particlesFragment, particlesVertex } from '@/shaders/particles';
-import { createRibbonGeometry, sculpturePath } from './ribbon-geometry';
-
-type Quality = 'high' | 'low';
 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
-/** Escultura cromada violeta con deformación "respirante" por shader. */
-function Sculpture({ quality, reduced }: { quality: Quality; reduced: boolean }) {
-  const geometry = useMemo(
-    () =>
-      createRibbonGeometry({
-        points: sculpturePath,
-        steps: quality === 'high' ? 420 : 220,
-        radial: quality === 'high' ? 36 : 20,
-      }),
-    [quality],
+/** Trazos originales del logo (logo-data.ts, exportados de Figma): x 53→837, y 0→348. */
+const MARK_CENTER = { x: 445, y: 174 };
+const MARK_WIDTH = 784;
+const GLYPHS = [
+  { d: LOGO_TWO, cx: 195.5, cy: 206 },
+  { d: LOGO_DOT, cx: 424, cy: 317 },
+  { d: LOGO_ZERO, cx: 629.5, cy: 203.5 },
+];
+const SQUARE_CENTER = {
+  x: LOGO_SQUARE.x + LOGO_SQUARE.width / 2 - MARK_CENTER.x,
+  y: LOGO_SQUARE.y + LOGO_SQUARE.height / 2 - MARK_CENTER.y,
+};
+const DEPTH = 64;
+
+/** Ola de giro: cada pieza da una vuelta completa, una tras otra, cada PERIOD s. */
+const PERIOD = 6.5;
+const SPIN = 1.5;
+const STAGGER = 0.32;
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const spinAngle = (t: number, i: number) => {
+  const local = (((t - 2.2 - i * STAGGER) % PERIOD) + PERIOD) % PERIOD;
+  return local < SPIN ? easeInOut(local / SPIN) * Math.PI * 2 : 0;
+};
+
+/** Volumen de un trazo del logo, centrado en su propio eje para poder girarlo. */
+function glyphGeometry(d: string, cx: number, cy: number) {
+  const data = new SVGLoader().parse(
+    `<svg xmlns="http://www.w3.org/2000/svg"><path d="${d}" fill-rule="evenodd"/></svg>`,
   );
+  const shapes = data.paths.flatMap((path) => SVGLoader.createShapes(path));
+  const g = new ExtrudeGeometry(shapes, {
+    depth: DEPTH,
+    bevelEnabled: true,
+    bevelThickness: 7,
+    bevelSize: 5,
+    bevelSegments: 4,
+    curveSegments: 1,
+  });
+  g.translate(-cx, -cy, -DEPTH / 2);
+  g.computeVertexNormals();
+  return g;
+}
 
-  const uniforms = useMemo(() => ({ uTime: { value: 0 }, uAmp: { value: 0.085 } }), []);
-
-  const material = useMemo(() => {
-    const m = new MeshPhysicalMaterial({
-      color: new Color('#6a2be0'),
-      metalness: 1,
-      roughness: 0.14,
-      clearcoat: 1,
-      clearcoatRoughness: 0.06,
-      iridescence: 0.9,
-      iridescenceIOR: 1.45,
-      iridescenceThicknessMinimum: 180,
-      iridescenceThicknessMaximum: 620,
-      envMapIntensity: 1.55,
-    });
-    m.onBeforeCompile = (shader) => {
-      shader.uniforms.uTime = uniforms.uTime;
-      shader.uniforms.uAmp = uniforms.uAmp;
-      shader.vertexShader = shader.vertexShader
-        .replace(
-          '#include <common>',
-          `#include <common>\nuniform float uTime;\nuniform float uAmp;\n${simplexNoise3D}`,
-        )
-        .replace(
-          '#include <begin_vertex>',
-          `#include <begin_vertex>
-          float nz = snoise(position * 0.5 + vec3(uTime * 0.2, uTime * 0.12, 0.0));
-          transformed += normal * nz * uAmp;`,
-        );
-    };
-    return m;
-  }, [uniforms]);
+/**
+ * Isotipo "2.0" en 3D: los trazos originales del logo con volumen y cromo
+ * violeta. Las piezas giran en ola; el cuadro verde es el cubo (ver Rig).
+ */
+function LogoMark({
+  reduced,
+  anchor,
+}: {
+  reduced: boolean;
+  anchor: React.RefObject<Group | null>;
+}) {
+  const pieces = useRef<(Mesh | null)[]>([]);
+  const geometries = useMemo(() => GLYPHS.map((g) => glyphGeometry(g.d, g.cx, g.cy)), []);
+  const material = useMemo(
+    () =>
+      new MeshPhysicalMaterial({
+        color: new Color('#7c3aed'),
+        metalness: 0.88,
+        roughness: 0.24,
+        clearcoat: 1,
+        clearcoatRoughness: 0.08,
+        iridescence: 0.75,
+        iridescenceIOR: 1.45,
+        iridescenceThicknessMinimum: 180,
+        iridescenceThicknessMaximum: 620,
+        envMapIntensity: 1.6,
+      }),
+    [],
+  );
 
   useEffect(
     () => () => {
-      geometry.dispose();
+      geometries.forEach((g) => g.dispose());
       material.dispose();
     },
-    [geometry, material],
+    [geometries, material],
   );
 
-  useFrame((_, dt) => {
-    if (!reduced) uniforms.uTime.value += dt;
+  useFrame((state) => {
+    const t = state.clock.elapsedTime;
+    const intro = heroScene.intro;
+    pieces.current.forEach((m, i) => {
+      if (!m) return;
+      // Entrada escalonada: cada pieza llega girando desde atrás
+      const k = easeOut(MathUtils.clamp(intro * 1.5 - i * 0.22, 0, 1));
+      m.scale.setScalar(Math.max(k, 0.0001));
+      m.position.z = (1 - k) * -260;
+      m.rotation.y = (1 - k) * -Math.PI * 1.5 + (reduced ? 0 : spinAngle(t, i));
+    });
   });
 
-  return <mesh geometry={geometry} material={material} />;
+  return (
+    <group scale={[1, -1, 1]}>
+      {GLYPHS.map((g, i) => (
+        <mesh
+          key={i}
+          ref={(m) => {
+            pieces.current[i] = m;
+          }}
+          geometry={geometries[i]}
+          material={material}
+          position={[g.cx - MARK_CENTER.x, g.cy - MARK_CENTER.y, 0]}
+        />
+      ))}
+      {/* Punto de anclaje del cubo: centro del cuadro verde del logo */}
+      <group ref={anchor} position={[SQUARE_CENTER.x, SQUARE_CENTER.y, 0]} />
+    </group>
+  );
 }
 
 /** Partículas cuadradas sutiles (lavanda + algunas verdes). */
@@ -139,59 +192,66 @@ function Particles({ count }: { count: number }) {
   return <points geometry={geometry} material={material} />;
 }
 
-/** Composición: escultura + cubo verde, reactiva al cursor, al scroll y a la intro. */
-function Rig({
-  quality,
-  reduced,
-  compact,
-}: {
-  quality: Quality;
-  reduced: boolean;
-  compact: boolean;
-}) {
+/** Composición: isotipo 2.0 + cubo verde, reactiva al cursor, al scroll y a la intro. */
+function Rig({ reduced }: { reduced: boolean }) {
   const group = useRef<Group>(null);
   const cube = useRef<Mesh>(null);
+  const anchor = useRef<Group>(null);
   const rot = useRef({ x: 0, y: 0 });
+  const tmp = useMemo(() => new Vector3(), []);
   const camera = useThree((s) => s.camera);
 
   useFrame((state, dt) => {
     const g = group.current;
     const c = cube.current;
-    if (!g || !c) return;
+    const a = anchor.current;
+    if (!g || !c || !a) return;
     const t = state.clock.elapsedTime;
     const p = heroScene.progress;
     const intro = easeOut(heroScene.intro);
     const k = Math.min(dt, 0.05);
 
+    // Encaje según la pantalla: alto visible fijo (fov), ancho según proporción
+    const aspect = state.size.width / Math.max(state.size.height, 1);
+    const halfW = 2.75 * aspect;
+    const wide = aspect >= 1.15;
+    const markW = Math.min(wide ? 3.6 : 3.2, halfW * (wide ? 0.95 : 1.6));
+    const unit = markW / MARK_WIDTH;
+    const baseX = wide ? Math.min(halfW * 0.55, halfW - markW / 2 - 0.6) : 0;
+    const baseY = wide ? 1.4 : 1.05;
+
     // Parallax de cursor (suavizado)
     const px = reduced ? 0 : state.pointer.x;
     const py = reduced ? 0 : state.pointer.y;
-    rot.current.x = MathUtils.damp(rot.current.x, -py * 0.22, 2.5, k);
-    rot.current.y = MathUtils.damp(rot.current.y, px * 0.35, 2.5, k);
+    rot.current.x = MathUtils.damp(rot.current.x, -py * 0.2, 2.5, k);
+    rot.current.y = MathUtils.damp(rot.current.y, px * 0.32, 2.5, k);
 
-    const idle = reduced ? 0 : t * 0.05;
+    const sway = reduced ? 0 : Math.sin(t * 0.35) * 0.1;
     g.rotation.set(
-      0.18 + rot.current.x + p * 0.35,
-      -0.35 + rot.current.y + idle + p * 1.25 + (1 - intro) * -1.4,
-      -0.08 + p * 0.3,
+      0.08 + rot.current.x + p * 0.3,
+      -0.22 + rot.current.y + sway + p * 1.1,
+      -0.04 + p * 0.25,
     );
-    const base = compact ? 0.58 : 1;
-    g.scale.setScalar(base * (0.55 + 0.45 * intro) * (1 + p * 0.9));
-    g.position.set(compact ? 0 : 0.6, (compact ? 0.55 : 0) + p * 0.4, 0);
+    g.scale.setScalar(unit * (0.7 + 0.3 * intro) * (1 + p * 0.9));
+    g.position.set(baseX, baseY + p * 0.4, 0);
 
-    // Cubo verde flotante: en el scroll viaja hacia la cámara (enlaza con la máscara)
-    const float = reduced ? 0 : Math.sin(t * 0.9) * 0.14;
-    // En celular el ancho visible es ~±1.15: el cubo va adentro y bajo el header
-    const bx = compact ? 0.55 : 2.55;
-    const by = compact ? 1.2 : 1.05;
+    // Cubo verde: nace en el cuadro del logo y con el scroll viaja a la cámara
+    g.updateMatrixWorld();
+    a.getWorldPosition(tmp);
+    const float = reduced ? 0 : Math.sin(t * 0.9) * 0.06;
     c.position.set(
-      MathUtils.lerp(bx + px * 0.25, 0, p),
-      MathUtils.lerp(by + float + py * 0.2, 0.1, p),
-      MathUtils.lerp(0.9, 4.6, p * p),
+      MathUtils.lerp(tmp.x, 0, p),
+      MathUtils.lerp(tmp.y + float, 0.1, p),
+      MathUtils.lerp(tmp.z + 0.1, 4.6, p * p),
     );
-    c.rotation.set((reduced ? 0.5 : t * 0.35) + p * 2.4, (reduced ? 0.7 : t * 0.5) + p * 1.6, 0.2);
-    const cs = (compact ? 0.75 : 1) * intro * (1 + p * 0.4);
-    c.scale.setScalar(Math.max(cs, 0.0001));
+    const flip = reduced ? 0 : spinAngle(t, GLYPHS.length);
+    c.rotation.set(
+      g.rotation.x + flip * 0.5 + p * 2.4,
+      g.rotation.y + flip * 0.25 + p * 1.6,
+      g.rotation.z,
+    );
+    const side = LOGO_SQUARE.width * unit * (1 + p * 0.9);
+    c.scale.setScalar(Math.max(side * intro * (1 + p * 0.4), 0.0001));
 
     // Zoom cinematográfico
     camera.position.z = MathUtils.lerp(9, 6.6, p);
@@ -202,9 +262,9 @@ function Rig({
   return (
     <>
       <group ref={group}>
-        <Sculpture quality={quality} reduced={reduced} />
+        <LogoMark reduced={reduced} anchor={anchor} />
       </group>
-      <RoundedBox ref={cube} args={[0.92, 0.92, 0.92]} radius={0.05} smoothness={4}>
+      <RoundedBox ref={cube} args={[1, 1, 1]} radius={0.06} smoothness={4}>
         <meshStandardMaterial
           color="#c8ff00"
           emissive="#9fd100"
@@ -241,7 +301,6 @@ type HeroSceneProps = {
 };
 
 export default function HeroScene({ active, compact, reduced, onReady }: HeroSceneProps) {
-  const quality: Quality = compact ? 'low' : 'high';
   const [dpr, setDpr] = useState<[number, number]>(compact ? webgl.dprMobile : webgl.dprDesktop);
 
   return (
@@ -257,7 +316,7 @@ export default function HeroScene({ active, compact, reduced, onReady }: HeroSce
       <ambientLight intensity={0.25} />
       <directionalLight position={[4, 6, 5]} intensity={1.6} color="#f5efe6" />
       <directionalLight position={[-5, -2, 3]} intensity={0.8} color="#7c3aed" />
-      <Rig quality={quality} reduced={reduced} compact={compact} />
+      <Rig reduced={reduced} />
       <Particles count={compact ? 90 : 260} />
       <Environment resolution={compact ? 128 : 256} frames={1}>
         <color attach="background" args={['#12051f']} />
@@ -301,6 +360,21 @@ export default function HeroScene({ active, compact, reduced, onReady }: HeroSce
           rotation-x={-Math.PI / 2}
         />
         <Lightformer form="circle" intensity={3} color="#2d0a5c" scale={6} position={[0, 0, -8]} />
+        {/* Luz frontal: las caras planas del 2.0 reflejan hacia la cámara */}
+        <Lightformer
+          form="rect"
+          intensity={2.6}
+          color="#b9b0c6"
+          scale={[10, 2.4, 1]}
+          position={[0, 2.2, 7]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={3.4}
+          color="#7c3aed"
+          scale={[8, 3, 1]}
+          position={[-2, -2.5, 7]}
+        />
       </Environment>
       <ReadySignal onReady={onReady} />
     </Canvas>

@@ -25,7 +25,7 @@ export function HeroVisual({ observe }: { observe: React.RefObject<HTMLElement |
   const [mode, setMode] = useState<Mode>('pending');
   const [active, setActive] = useState(true);
   // La escena tiene fondo transparente: cuando termina de aparecer, la imagen
-  // de debajo se oculta (si no, se ven dos esculturas y dos cubos encimados).
+  // de debajo se oculta (si no, se ven dos 2.0 y dos cubos encimados).
   const [covered, setCovered] = useState(false);
   const layer = useRef<HTMLDivElement>(null);
   const revealed = useRef(false);

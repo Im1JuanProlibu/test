@@ -15,15 +15,15 @@ De las referencias se tomaron **principios**, no diseños:
 
 ## Sistema visual
 
-| Rol         | Color                     | Uso                                    |
-| ----------- | ------------------------- | -------------------------------------- |
-| Fondo       | Digital Black `#100D16`   | base oscura                            |
-| Superficie  | Graphite `#1C1C1C`        | fichas, header, tarjetas               |
-| Profundidad | Deep Purple `#2D0A5C`     | gradientes, sombras de escena          |
-| Acento      | Electric Purple `#7C3AED` | resaltados, escultura 3D, transiciones |
-| Energía     | Neon Lime `#C8FF00`       | CTA, cuadro de marca, contacto         |
-| Pausa       | Warm Cream `#F5EFE6`      | manifiesto, nosotros, páginas legales  |
-| Secundario  | Muted Lavender `#B9B0C6`  | base de los textos secundarios         |
+| Rol         | Color                     | Uso                                   |
+| ----------- | ------------------------- | ------------------------------------- |
+| Fondo       | Digital Black `#100D16`   | base oscura                           |
+| Superficie  | Graphite `#1C1C1C`        | fichas, header, tarjetas              |
+| Profundidad | Deep Purple `#2D0A5C`     | gradientes, sombras de escena         |
+| Acento      | Electric Purple `#7C3AED` | resaltados, 2.0 en 3D, transiciones   |
+| Energía     | Neon Lime `#C8FF00`       | CTA, cuadro de marca, contacto        |
+| Pausa       | Warm Cream `#F5EFE6`      | manifiesto, nosotros, páginas legales |
+| Secundario  | Muted Lavender `#B9B0C6`  | base de los textos secundarios        |
 
 Los textos secundarios usan variantes ajustadas para cumplir WCAG AA
 (`--c-muted-on-dark` 7,1:1, `--c-muted-on-light` 6,6:1, `--c-violet-on-dark` 5,9:1).
@@ -98,11 +98,14 @@ muestran solo el póster.
 
 ## WebGL
 
-- Escultura: cinta procedural (sección superelíptica + torsión) con
-  `MeshPhysicalMaterial` metálico + iridiscencia y desplazamiento por ruido
-  simplex en el vertex shader. Sin modelos ni HDRI externos: el entorno se
+- Isotipo "2.0" en 3D: los trazos originales del logo (`logo-data.ts`, sin
+  redibujar ni cambiar proporciones) extruidos con `SVGLoader` +
+  `ExtrudeGeometry`, en `MeshPhysicalMaterial` violeta metálico con
+  iridiscencia. El "2", el "." y el "0" llegan girando en la intro y luego dan
+  una vuelta en ola cada ~6 s. Sin modelos ni HDRI externos: el entorno se
   construye con _Lightformers_ de Drei.
-- Cubo neón (`RoundedBox`) y partículas cuadradas (ShaderMaterial).
+- Cubo neón (`RoundedBox`): ocupa el lugar del cuadro verde del logo, flota y
+  con el scroll viaja a la cámara. Partículas cuadradas (ShaderMaterial).
 - `PerformanceMonitor` baja el DPR si caen los fps; el canvas se pausa fuera de
   pantalla (`frameloop: 'never'`).
 - **Fallback estático** (`/images/hero-fallback.webp`, captura de la propia

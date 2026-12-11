@@ -79,6 +79,9 @@ const iconSvg = (size, pad) => {
 
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome',
+  // GPU real para capturar la escena WebGL del hero (con render por software
+  // el sitio no la carga y usa la imagen de respaldo)
+  args: ['--ignore-gpu-blocklist', '--enable-gpu', '--use-angle=gl'],
 });
 const page = await browser.newPage({
   viewport: { width: 1200, height: 630 },
@@ -142,13 +145,18 @@ if (heroIdx > -1) {
   });
   await hp.addInitScript(() => sessionStorage.setItem('dpc:intro', 'seen'));
   await hp.goto(url, { waitUntil: 'networkidle' });
-  await hp.waitForTimeout(4000);
+  await hp.waitForFunction(() => !!document.querySelector('[data-hero-stage] canvas'), null, {
+    timeout: 15000,
+  });
+  await hp.waitForTimeout(5000);
   await hp.addStyleTag({
     content:
-      'header,h1,[data-hero-sub],[data-hero-fade],[data-hero-rule],[data-hero-copy],.grain,.scroll-cue,.cursor{visibility:hidden!important}nextjs-portal{display:none!important}',
+      'header,h1,[data-hero-sub],[data-hero-fade],[data-hero-rule],[data-hero-copy],.grain,.scroll-cue,.cursor,[data-hero-stage] img{visibility:hidden!important}nextjs-portal{display:none!important}',
   });
-  const canvas = hp.locator('canvas').first();
-  const png = await canvas.screenshot({ type: 'png' });
+  // La escena se mueve sin parar: se recorta la página por la caja del canvas
+  // (el screenshot del elemento espera a que "esté quieto" y nunca lo está).
+  const box = await hp.locator('[data-hero-stage] canvas').first().boundingBox();
+  const png = await hp.screenshot({ type: 'png', clip: box });
   await sharp(png).resize(1600).webp({ quality: 78 }).toFile(r('public/images/hero-fallback.webp'));
   console.log('✓ public/images/hero-fallback.webp');
 } else if (!existsSync(r('public/images/hero-fallback.webp'))) {

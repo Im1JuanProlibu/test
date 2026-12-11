@@ -16,7 +16,7 @@ import { pinType } from '@/lib/scroll';
 /**
  * 01 — Hero inmersivo.
  * Intro: tras el preloader, las letras suben desde sus máscaras y la escena 3D
- * se arma. Scroll (desktop, pin): el titular se separa, la escultura gira y
+ * se arma. Scroll (desktop, pin): el titular se separa, el 2.0 gira y
  * hace zoom, el cubo verde viaja a la cámara y un cuadro crema con el chaflán
  * del "0" se expande hasta revelar el Manifiesto. Móvil: scroll natural.
  */
