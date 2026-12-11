@@ -72,7 +72,12 @@ filtra por lo que hacen (agendar, pedidos, cotizar, fidelizar).
 Comparten un kit en `public/demos/kit/` (`demo.css` con los componentes y
 `demo.js`, que expone `window.Demo`: días, horario abierto/cerrado, toast,
 lightbox, comparador, contadores y la vista previa de WhatsApp). Cada página
-define su tema con variables CSS en `:root`. Las imágenes se cargan con
+define su tema con variables CSS en `:root` y su tipografía (`--display`), con
+fuentes OFL en `kit/fonts/`. El kit además anima los titulares palabra por
+palabra, destapa las fotos con `data-reveal`, y suma barra de progreso, parallax
+(`data-parallax`), inclinación 3D (`data-tilt`), textura (`<body data-grain>`)
+y una intro corta con la marca (`<body data-intro="Marca">`); todo se desactiva
+con «reducir movimiento». Las imágenes se cargan con
 `<img data-img="nombre">` desde `public/images/` (las `demo-*` están en
 `scripts/assets.manifest.mjs`) y los videos desde `public/videos/`, con rutas
 relativas para que funcionen con cualquier `basePath`.

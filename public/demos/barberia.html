@@ -17,7 +17,9 @@
         --surface: #1a1a1a;
         --line: #ece6dc22;
         --radius: 4px;
-        --display: Impact, 'Haettenschweiler', 'Arial Narrow Bold', 'Franklin Gothic Bold', sans-serif;
+        --display: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+        --display-weight: 400;
+        --display-case: uppercase;
       }
       h1,
       h2 {
@@ -362,7 +364,7 @@
       }
     </style>
   </head>
-  <body>
+  <body data-intro="FILO/" data-grain>
     <div class="demo-bar">
       <span><b>Proyecto demostrativo</b> · Filo, barbería ficticia</span>
       <a href="index.html">← Portafolio 2.0</a>
@@ -381,7 +383,7 @@
 
     <main id="inicio">
       <section class="hero">
-        <video autoplay muted loop playsinline poster="../videos/filo-poster.webp" aria-hidden="true">
+        <video autoplay muted loop playsinline data-parallax="0.25" poster="../videos/filo-poster.webp" aria-hidden="true">
           <source src="../videos/filo.mp4" type="video/mp4" />
         </video>
         <div class="hero__copy">
@@ -488,7 +490,7 @@
           <p class="lead" style="margin: 18px 0 26px">Cada visita suma un sello en tu tarjeta digital. Sin papeles que se pierden.</p>
           <button class="btn" id="visit">Simular una visita</button>
         </div>
-        <div class="card-loyal" data-reveal>
+        <div class="card-loyal" data-reveal data-tilt>
           <div style="display: flex; justify-content: space-between; align-items: start">
             <span class="brand">FILO<i>/</i></span>
             <span class="small muted" id="loyal-count">0 / 10</span>
@@ -499,7 +501,7 @@
       </section>
 
       <section class="section place" id="local" style="background: #151515">
-        <div class="media" style="aspect-ratio: 16/11" data-reveal><img data-img="demo-filo-local" alt="Interior de la barbería con sillas de cuero" /></div>
+        <div class="media" style="aspect-ratio: 16/11" data-reveal><img data-parallax="0.1" data-img="demo-filo-local" alt="Interior de la barbería con sillas de cuero" /></div>
         <div data-reveal>
           <p class="eyebrow">05 · El local</p>
           <h2>Pasa sin afán.</h2>

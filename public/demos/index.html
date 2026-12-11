@@ -17,15 +17,16 @@
         --surface: #181818;
         --line: #f2f0ea1f;
         --radius: 18px;
-        --display: 'Helvetica Neue', 'Inter', system-ui, sans-serif;
+        --display: 'Space Grotesk', system-ui, sans-serif;
+        --display-weight: 700;
       }
       h1,
       h2 {
-        font-weight: 800;
-        letter-spacing: -0.04em;
+        font-weight: 700;
+        letter-spacing: -0.045em;
       }
       .brand {
-        font: 800 26px/1 var(--display);
+        font: 700 26px/1 var(--display);
         letter-spacing: -0.04em;
       }
       .brand i {
@@ -178,7 +179,7 @@
       }
       .strip b {
         display: block;
-        font: 800 clamp(34px, 4vw, 54px) / 1 var(--display);
+        font: 700 clamp(34px, 4vw, 54px) / 1 var(--display);
         color: var(--accent);
         letter-spacing: -0.04em;
         margin-bottom: 8px;
@@ -199,7 +200,7 @@
       }
     </style>
   </head>
-  <body>
+  <body data-grain>
     <div class="demo-bar">
       <span><b>Proyecto demostrativo</b> · Marcas ficticias creadas por 2.0</span>
       <a href="../proyectos">← Volver a 2.0</a>
@@ -262,7 +263,7 @@
       ];
       $('#cases').innerHTML = CASES.map(
         ([file, name, ind, c, ci, media, tags, feats]) => `
-        <a class="case" href="${file}.html" data-reveal data-tags="${tags.join(' ')}" style="--c:${c};--ci:${ci}">
+        <a class="case" href="${file}.html" data-reveal data-tilt data-tags="${tags.join(' ')}" style="--c:${c};--ci:${ci}">
           <div class="case__media">
             <span class="case__tag">${ind}</span>
             <img src="../images/project-${media}-800.webp" srcset="../images/project-${media}-400.webp 400w, ../images/project-${media}-800.webp 800w" sizes="(min-width: 1020px) 30vw, (min-width: 680px) 48vw, 92vw" alt="" loading="lazy">

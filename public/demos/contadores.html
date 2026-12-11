@@ -18,7 +18,8 @@
         --gold: #f2c14e;
         --surface: #fff;
         --radius: 16px;
-        --display: 'Avenir Next', 'Segoe UI', 'Helvetica Neue', system-ui, sans-serif;
+        --display: 'Manrope', 'Avenir Next', system-ui, sans-serif;
+        --display-weight: 800;
       }
       h1,
       h2 {
@@ -427,7 +428,7 @@
       }
     </style>
   </head>
-  <body>
+  <body data-intro="Cifra" data-grain>
     <div class="demo-bar">
       <span><b>Proyecto demostrativo</b> · Cifra, firma contable ficticia</span>
       <a href="index.html">← Portafolio 2.0</a>
@@ -455,7 +456,7 @@
           </div>
         </div>
         <div class="hero__pic" data-reveal>
-          <div class="media"><img data-img="demo-cifra-reunion" alt="Dos asesoras revisando información en un portátil" loading="eager" /></div>
+          <div class="media"><img data-img="demo-cifra-reunion" alt="Dos asesoras revisando información en un portátil" loading="eager" data-parallax="0.1" data-scale="1.12" /></div>
           <div class="kpi kpi--a"><b data-count="100">0</b>% declaraciones a tiempo</div>
           <div class="kpi kpi--b"><b data-count="120">0</b>empresas acompañadas</div>
         </div>
@@ -481,12 +482,12 @@
         <p class="eyebrow">02 · Servicios</p>
         <h2 data-reveal>Todo lo que tu negocio necesita.</h2>
         <div class="grid services" data-stagger>
-          <article class="service" data-reveal><span class="ic">📊</span><h3>Contabilidad mensual</h3><p class="muted">Registros, conciliaciones y estados financieros cada mes.</p><details><summary>Qué incluye</summary><ul><li>Causación de facturas</li><li>Conciliación bancaria</li><li>Informe mensual explicado</li></ul></details></article>
-          <article class="service" data-reveal><span class="ic">🧾</span><h3>Impuestos</h3><p class="muted">IVA, retenciones, ICA y declaración de renta sin sustos.</p><details><summary>Qué incluye</summary><ul><li>Calendario personalizado</li><li>Preparación y presentación</li><li>Planeación tributaria</li></ul></details></article>
-          <article class="service" data-reveal><span class="ic">👥</span><h3>Nómina</h3><p class="muted">Liquidación, seguridad social y nómina electrónica.</p><details><summary>Qué incluye</summary><ul><li>Planilla de seguridad social</li><li>Prestaciones sociales</li><li>Certificados laborales</li></ul></details></article>
-          <article class="service" data-reveal><span class="ic">🏛️</span><h3>Constitución de empresa</h3><p class="muted">Te acompañamos desde el RUT hasta la primera factura.</p><details><summary>Qué incluye</summary><ul><li>Elección del tipo de sociedad</li><li>Registro mercantil y RUT</li><li>Facturación electrónica</li></ul></details></article>
-          <article class="service" data-reveal><span class="ic">📈</span><h3>Asesoría financiera</h3><p class="muted">Flujo de caja, costos y precios para crecer con datos.</p><details><summary>Qué incluye</summary><ul><li>Tablero de indicadores</li><li>Proyección de flujo de caja</li><li>Reunión trimestral</li></ul></details></article>
-          <article class="service" data-reveal><span class="ic">🛡️</span><h3>Revisoría y auditoría</h3><p class="muted">Control interno y revisión para empresas obligadas.</p><details><summary>Qué incluye</summary><ul><li>Dictamen de estados financieros</li><li>Revisión de procesos</li><li>Informe a la junta</li></ul></details></article>
+          <article class="service" data-reveal data-tilt><span class="ic">📊</span><h3>Contabilidad mensual</h3><p class="muted">Registros, conciliaciones y estados financieros cada mes.</p><details><summary>Qué incluye</summary><ul><li>Causación de facturas</li><li>Conciliación bancaria</li><li>Informe mensual explicado</li></ul></details></article>
+          <article class="service" data-reveal data-tilt><span class="ic">🧾</span><h3>Impuestos</h3><p class="muted">IVA, retenciones, ICA y declaración de renta sin sustos.</p><details><summary>Qué incluye</summary><ul><li>Calendario personalizado</li><li>Preparación y presentación</li><li>Planeación tributaria</li></ul></details></article>
+          <article class="service" data-reveal data-tilt><span class="ic">👥</span><h3>Nómina</h3><p class="muted">Liquidación, seguridad social y nómina electrónica.</p><details><summary>Qué incluye</summary><ul><li>Planilla de seguridad social</li><li>Prestaciones sociales</li><li>Certificados laborales</li></ul></details></article>
+          <article class="service" data-reveal data-tilt><span class="ic">🏛️</span><h3>Constitución de empresa</h3><p class="muted">Te acompañamos desde el RUT hasta la primera factura.</p><details><summary>Qué incluye</summary><ul><li>Elección del tipo de sociedad</li><li>Registro mercantil y RUT</li><li>Facturación electrónica</li></ul></details></article>
+          <article class="service" data-reveal data-tilt><span class="ic">📈</span><h3>Asesoría financiera</h3><p class="muted">Flujo de caja, costos y precios para crecer con datos.</p><details><summary>Qué incluye</summary><ul><li>Tablero de indicadores</li><li>Proyección de flujo de caja</li><li>Reunión trimestral</li></ul></details></article>
+          <article class="service" data-reveal data-tilt><span class="ic">🛡️</span><h3>Revisoría y auditoría</h3><p class="muted">Control interno y revisión para empresas obligadas.</p><details><summary>Qué incluye</summary><ul><li>Dictamen de estados financieros</li><li>Revisión de procesos</li><li>Informe a la junta</li></ul></details></article>
         </div>
       </section>
 
@@ -532,9 +533,9 @@
           </div>
         </div>
         <div class="grid plans" data-stagger>
-          <article class="plan" data-reveal><h3>Emprende</h3><p class="muted small">Independientes y personas naturales</p><p class="price" data-p="290000">$290.000</p><p class="muted small" data-per>al mes</p><ul><li>Contabilidad básica</li><li>Declaraciones de IVA</li><li>Renta anual</li></ul><a class="btn btn--ghost" href="#contacto" data-plan="Emprende">Elegir</a></article>
-          <article class="plan is-pop" data-reveal><span class="badge-pop">Más elegido</span><h3>Negocio</h3><p class="muted small">Pymes con hasta 10 empleados</p><p class="price" data-p="690000">$690.000</p><p class="muted small" data-per>al mes</p><ul><li>Todo lo de Emprende</li><li>Nómina electrónica</li><li>Informe mensual explicado</li><li>Asesor asignado</li></ul><a class="btn" href="#contacto" data-plan="Negocio" style="background: var(--gold); color: var(--ink)">Elegir</a></article>
-          <article class="plan" data-reveal><h3>Empresa</h3><p class="muted small">Empresas en crecimiento</p><p class="price" data-p="1290000">$1.290.000</p><p class="muted small" data-per>al mes</p><ul><li>Todo lo de Negocio</li><li>Planeación tributaria</li><li>Tablero financiero</li><li>Reunión mensual</li></ul><a class="btn btn--ghost" href="#contacto" data-plan="Empresa">Elegir</a></article>
+          <article class="plan" data-reveal data-tilt><h3>Emprende</h3><p class="muted small">Independientes y personas naturales</p><p class="price" data-p="290000">$290.000</p><p class="muted small" data-per>al mes</p><ul><li>Contabilidad básica</li><li>Declaraciones de IVA</li><li>Renta anual</li></ul><a class="btn btn--ghost" href="#contacto" data-plan="Emprende">Elegir</a></article>
+          <article class="plan is-pop" data-reveal data-tilt><span class="badge-pop">Más elegido</span><h3>Negocio</h3><p class="muted small">Pymes con hasta 10 empleados</p><p class="price" data-p="690000">$690.000</p><p class="muted small" data-per>al mes</p><ul><li>Todo lo de Emprende</li><li>Nómina electrónica</li><li>Informe mensual explicado</li><li>Asesor asignado</li></ul><a class="btn" href="#contacto" data-plan="Negocio" style="background: var(--gold); color: var(--ink)">Elegir</a></article>
+          <article class="plan" data-reveal data-tilt><h3>Empresa</h3><p class="muted small">Empresas en crecimiento</p><p class="price" data-p="1290000">$1.290.000</p><p class="muted small" data-per>al mes</p><ul><li>Todo lo de Negocio</li><li>Planeación tributaria</li><li>Tablero financiero</li><li>Reunión mensual</li></ul><a class="btn btn--ghost" href="#contacto" data-plan="Empresa">Elegir</a></article>
         </div>
         <p class="small muted" style="margin-top: 14px; text-align: center">Precios de ejemplo.</p>
       </section>

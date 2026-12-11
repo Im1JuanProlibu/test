@@ -1,8 +1,92 @@
 /*
  * Kit común de las páginas de muestra de 2.0 (public/demos).
  * Cada página define su tema con variables CSS en :root y añade sus estilos.
- * Sin dependencias externas: tipografías del sistema, todo local.
+ * Sin dependencias externas: tipografías OFL alojadas en kit/fonts, todo local.
  */
+@font-face {
+  font-family: 'Manrope';
+  src: url('fonts/manrope-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('fonts/fraunces-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('fonts/fraunces-latin-wght-italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Serif Display';
+  src: url('fonts/dm-serif-display-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Serif Display';
+  src: url('fonts/dm-serif-display-latin-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Anton';
+  src: url('fonts/anton-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('fonts/cormorant-garamond-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('fonts/cormorant-garamond-latin-wght-italic.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('fonts/barlow-condensed-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('fonts/barlow-condensed-latin-800-normal.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('fonts/barlow-condensed-latin-800-italic.woff2') format('woff2');
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
 :root {
   --bg: #fff;
   --ink: #161616;
@@ -13,7 +97,7 @@
   --accent-ink: #fff;
   --radius: 14px;
   --display: Georgia, 'Times New Roman', serif;
-  --body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --body: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --pad: clamp(20px, 5vw, 72px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -399,6 +483,113 @@ select.input option {
 }
 .media:hover img {
   transform: scale(1.05);
+}
+
+/* Titulares que suben palabra por palabra (demo.js envuelve las palabras) */
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.14em 0.04em 0.1em;
+  margin: -0.14em -0.04em -0.1em;
+}
+.w > span {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .is-split .w > span {
+    transform: translateY(110%) rotate(4deg);
+    transform-origin: left bottom;
+    transition: transform 1s var(--ease);
+    transition-delay: calc(var(--w, 0) * 55ms + 80ms);
+  }
+  .js .is-split.is-words .w > span {
+    transform: none;
+  }
+  /* Fotos que se destapan al entrar */
+  .js .media[data-reveal] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(10% 8% 10% 8% round var(--radius));
+    transition: clip-path 1.3s var(--ease);
+  }
+  .js .media[data-reveal] img,
+  .js .media[data-reveal] video {
+    transform: scale(1.22);
+    transition: transform 1.6s var(--ease);
+  }
+  .js .media[data-reveal].is-in {
+    clip-path: inset(0 0 0 0 round var(--radius));
+  }
+  .js .media[data-reveal].is-in img,
+  .js .media[data-reveal].is-in video {
+    transform: none;
+  }
+  .js .media[data-reveal].is-in:hover img {
+    transform: scale(1.05);
+  }
+}
+
+/* Barra de progreso de lectura */
+.read-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 60;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* Textura de grano (body[data-grain]) */
+body[data-grain]::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Inclinación 3D de tarjetas ([data-tilt], solo con mouse) */
+[data-tilt] {
+  transform-style: preserve-3d;
+}
+[data-tilt].is-tilting {
+  transition: transform 0.12s linear !important;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px) !important;
+}
+
+/* Intro con la marca al cargar */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--accent-ink);
+  pointer-events: none;
+  animation: curtain 1.15s var(--ease) 0.55s forwards;
+}
+.intro-curtain span {
+  font: var(--display-weight, 600) clamp(40px, 9vw, 120px) / 1 var(--display);
+  font-style: var(--display-style, normal);
+  text-transform: var(--display-case, none);
+  animation: curtain-word 0.7s var(--ease) both;
+}
+@keyframes curtain {
+  to {
+    transform: translateY(-101%);
+  }
+}
+@keyframes curtain-word {
+  from {
+    opacity: 0;
+    transform: translateY(40%);
+  }
 }
 
 /* Aparición al hacer scroll */

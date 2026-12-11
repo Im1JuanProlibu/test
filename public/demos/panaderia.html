@@ -16,7 +16,8 @@
         --accent-ink: #fff;
         --butter: #f1c965;
         --radius: 22px;
-        --display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+        --display: 'Fraunces', Georgia, serif;
+        --display-style: italic;
       }
       .brand {
         font-style: italic;
@@ -53,6 +54,8 @@
       }
       .hero h1 {
         font-weight: 500;
+        font-size: clamp(46px, 5.6vw, 88px);
+        letter-spacing: -0.025em;
       }
       .hero h1 em {
         color: var(--accent);
@@ -64,6 +67,17 @@
         position: relative;
         aspect-ratio: 5 / 6;
         border-radius: 260px 260px var(--radius) var(--radius);
+      }
+      .oven__bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.2;
+      }
+      .oven > :not(.oven__bg) {
+        position: relative;
       }
       .sticker {
         position: absolute;
@@ -96,6 +110,8 @@
         }
       }
       .oven {
+        position: relative;
+        overflow: hidden;
         background: #3b2318;
         color: #fbf4e6;
         --ink: #fbf4e6;
@@ -355,7 +371,7 @@
       }
     </style>
   </head>
-  <body>
+  <body data-intro="Miga" data-grain>
     <div class="demo-bar">
       <span><b>Proyecto demostrativo</b> · Miga, panadería artesanal ficticia</span>
       <a href="index.html">← Portafolio 2.0</a>
@@ -384,7 +400,7 @@
           </div>
         </div>
         <div class="media hero__pic" data-reveal>
-          <img data-img="project-miga-3" alt="Canasta de panes artesanales" loading="eager" data-sizes="(min-width: 860px) 48vw, 100vw" />
+          <img data-img="project-miga-3" alt="Canasta de panes artesanales" loading="eager" data-parallax="0.12" data-scale="1.12" data-sizes="(min-width: 860px) 48vw, 100vw" />
           <div class="sticker" aria-hidden="true">
             <svg viewBox="0 0 128 128"><defs><path id="c" d="M64 64m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0" /></defs><text font-size="11" font-weight="700" letter-spacing="3" fill="#3b2318"><textPath href="#c">RECIÉN HORNEADO · RECIÉN HORNEADO ·</textPath></text></svg>
             <b>48h</b>
@@ -397,6 +413,7 @@
       </div>
 
       <section class="section oven" id="horno">
+        <video class="oven__bg" autoplay muted loop playsinline poster="../videos/miga-poster.webp" aria-hidden="true"><source src="../videos/miga.mp4" type="video/mp4" /></video>
         <div class="oven__grid">
           <div data-reveal>
             <p class="eyebrow" style="color: #fbf4e6aa">01 · Horno en vivo</p>
@@ -568,7 +585,7 @@
       const img = (n, s = '(min-width: 1000px) 24vw, 50vw') =>
         `<img src="../images/${n}-800.webp" srcset="../images/${n}-400.webp 400w, ../images/${n}-800.webp 800w" sizes="${s}" alt="" loading="lazy">`;
       $('#products').innerHTML = P.map(
-        ([n, c, im, p, d], i) => `<article class="product" data-reveal data-cat="${c}"><div class="media">${img(im)}</div><div class="product__body"><span class="small muted">${c}</span><h3>${n}</h3><p class="small muted">${d}</p><div class="product__row"><span class="price">${money(p)}</span><button class="plus" data-add="${i}" aria-label="Agregar ${n}">+</button></div></div></article>`,
+        ([n, c, im, p, d], i) => `<article class="product" data-reveal data-tilt data-cat="${c}"><div class="media">${img(im)}</div><div class="product__body"><span class="small muted">${c}</span><h3>${n}</h3><p class="small muted">${d}</p><div class="product__row"><span class="price">${money(p)}</span><button class="plus" data-add="${i}" aria-label="Agregar ${n}">+</button></div></div></article>`,
       ).join('');
       Demo.reveal($('#products'));
       [...$('#products').children].forEach((c, i) => c.style.setProperty('--i', i % 4));

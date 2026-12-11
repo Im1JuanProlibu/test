@@ -17,11 +17,21 @@
         --sage: #8d9a7f;
         --blush: #efdcd5;
         --radius: 20px;
-        --display: 'Didot', 'Bodoni 72', 'Iowan Old Style', Georgia, serif;
+        --display: 'Cormorant Garamond', 'Didot', Georgia, serif;
+        --display-weight: 500;
+        --display-style: italic;
       }
       h1,
       h2 {
-        font-weight: 400;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+      h1 {
+        font-size: clamp(54px, 8vw, 124px);
+        line-height: 0.95;
+      }
+      h2 {
+        font-size: clamp(40px, 5.4vw, 80px);
       }
       h1 em,
       h2 em {
@@ -179,6 +189,21 @@
         --surface: #ffffff10;
         border-radius: 0;
       }
+      .quiz {
+        position: relative;
+        overflow: hidden;
+      }
+      .quiz__bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.16;
+      }
+      .quiz > :not(.quiz__bg) {
+        position: relative;
+      }
       .quiz__box {
         max-width: 880px;
         margin: 30px auto 0;
@@ -289,7 +314,7 @@
       }
     </style>
   </head>
-  <body>
+  <body data-intro="Raíz" data-grain>
     <div class="demo-bar">
       <span><b>Proyecto demostrativo</b> · Raíz, salón de belleza ficticio</span>
       <a href="index.html">← Portafolio 2.0</a>
@@ -318,7 +343,7 @@
           </div>
         </div>
         <div class="arch-wrap" data-reveal>
-          <div class="media arch"><img data-img="project-raiz-2" alt="Estilista secando y peinando el cabello de una clienta" loading="eager" /></div>
+          <div class="media arch"><img data-img="project-raiz-2" alt="Estilista secando y peinando el cabello de una clienta" loading="eager" data-parallax="0.12" data-scale="1.12" /></div>
           <div class="float"><b>4,9 ★</b>reseñas de ejemplo</div>
         </div>
       </section>
@@ -388,6 +413,7 @@
       </section>
 
       <section class="section quiz" id="ritual">
+        <video class="quiz__bg" autoplay muted loop playsinline poster="../videos/raiz-poster.webp" aria-hidden="true"><source src="../videos/raiz.mp4" type="video/mp4" /></video>
         <div style="text-align: center">
           <p class="eyebrow" style="color: #faf6f1aa">03 · Tu ritual</p>
           <h2>¿Qué necesita <em>tu cabello?</em></h2>

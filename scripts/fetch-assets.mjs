@@ -279,6 +279,12 @@ ${rows.join('\n')}
 | Space Grotesk (variable) | Florian Karsten | SIL Open Font License 1.1 | \`src/styles/fonts/\` |
 | Manrope (variable) | Mikhail Sharanda | SIL Open Font License 1.1 | \`src/styles/fonts/\` |
 | Space Mono | Colophon Foundry | SIL Open Font License 1.1 | \`src/styles/fonts/\` |
+| Fraunces (variable) | Undercase Type (Phaedra Charles, Flavia Zimbardi) | SIL Open Font License 1.1 | \`public/demos/kit/fonts/\` |
+| DM Serif Display | Colophon Foundry | SIL Open Font License 1.1 | \`public/demos/kit/fonts/\` |
+| Anton | Vernon Adams | SIL Open Font License 1.1 | \`public/demos/kit/fonts/\` |
+| Cormorant Garamond (variable) | Christian Thalmann | SIL Open Font License 1.1 | \`public/demos/kit/fonts/\` |
+| Barlow Condensed | Jeremy Tribby | SIL Open Font License 1.1 | \`public/demos/kit/fonts/\` |
+| Manrope y Space Grotesk (copias) | ver arriba | SIL Open Font License 1.1 | \`public/demos/kit/fonts/\` |
 
 ## 3D
 

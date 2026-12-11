@@ -40,6 +40,96 @@
     [...g.children].forEach((c, i) => c.style.setProperty('--i', i)),
   );
 
+  /* Titulares palabra por palabra: envuelve cada palabra conservando <em>, <span>, <br> */
+  const split = (h) => {
+    let n = 0;
+    const walk = (node) =>
+      [...node.childNodes].forEach((c) => {
+        if (c.nodeType === 1) return c.tagName !== 'BR' && walk(c);
+        if (c.nodeType !== 3 || !c.textContent.trim()) return;
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) return frag.append(part);
+          const w = document.createElement('span');
+          w.className = 'w';
+          w.innerHTML = '<span></span>';
+          w.firstChild.textContent = part;
+          w.style.setProperty('--w', n++);
+          frag.append(w);
+        });
+        c.replaceWith(frag);
+      });
+    walk(h);
+    h.classList.add('is-split');
+    h.removeAttribute('data-reveal');
+  };
+  const heads = $$('main h1, main h2').filter((h) => !h.closest('dialog, [data-nosplit]'));
+  heads.forEach(split);
+  const headIo =
+    'IntersectionObserver' in window && !reduce
+      ? new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (!e.isIntersecting) return;
+              e.target.classList.add('is-words');
+              headIo.unobserve(e.target);
+            }),
+          { rootMargin: '0px 0px -6% 0px' },
+        )
+      : null;
+  const intro = !!document.body.dataset.intro && !reduce;
+  setTimeout(
+    () => heads.forEach((h) => (headIo ? headIo.observe(h) : h.classList.add('is-words'))),
+    intro ? 850 : 0,
+  );
+
+  /* Intro con la marca: <body data-intro="Marca"> */
+  if (intro) {
+    const c = document.createElement('div');
+    c.className = 'intro-curtain';
+    c.setAttribute('aria-hidden', 'true');
+    c.innerHTML = '<span></span>';
+    c.firstChild.textContent = document.body.dataset.intro;
+    document.body.append(c);
+    setTimeout(() => c.remove(), 2000);
+  }
+
+  /* Barra de progreso, parallax ([data-parallax="0.2"]) */
+  const bar = document.createElement('div');
+  bar.className = 'read-bar';
+  document.body.append(bar);
+  const px = reduce ? [] : $$('[data-parallax]');
+  px.forEach((el) => (el.style.transition = 'none'));
+  let ticking = false;
+  const onFrame = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    px.forEach((el) => {
+      const r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const y = (r.top + r.height / 2 - innerHeight / 2) * -(+el.dataset.parallax || 0.15);
+      el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${el.dataset.scale || 1.15})`;
+    });
+  };
+  addEventListener('scroll', () => ticking || ((ticking = true), requestAnimationFrame(onFrame)), { passive: true });
+  addEventListener('resize', onFrame);
+  onFrame();
+
+  /* Inclinación 3D en tarjetas [data-tilt] (solo mouse) */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    document.addEventListener('pointermove', (e) => {
+      const t = e.target.closest?.('[data-tilt]');
+      $$('[data-tilt].is-tilting').forEach((x) => x !== t && x.classList.remove('is-tilting'));
+      if (!t) return;
+      const r = t.getBoundingClientRect();
+      t.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 8 + 'deg');
+      t.style.setProperty('--rx', ((e.clientY - r.top) / r.height - 0.5) * -8 + 'deg');
+      t.classList.add('is-tilting');
+    });
+  }
+
   /* Cabecera compacta al bajar */
   const top = $('.top');
   if (top) {
