@@ -23,6 +23,8 @@ const principles = [
   },
 ];
 
+const STAGGER = 0.1;
+
 /**
  * 02 — Manifiesto (fondo crema).
  * Las palabras se rellenan de izquierda a derecha con el scroll (scrub) y
@@ -57,21 +59,28 @@ export function Manifesto() {
             color: 'transparent',
           });
         });
-        gsap.to(split.words, {
-          backgroundPosition: '0% 0',
-          ease: 'none',
-          stagger: 0.1,
-          scrollTrigger: { trigger: text, start: 'top 78%', end: 'bottom 45%', scrub },
-        });
-        gsap.fromTo(
-          el.querySelector('[data-highlight]'),
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: 'none',
-            scrollTrigger: { trigger: text, start: 'center 60%', end: 'bottom 45%', scrub },
-          },
-        );
+        // Todo (palabras y bloque violeta) termina mientras la frase completa
+        // sigue en pantalla: cuando su borde inferior llega al 88 % del alto,
+        // o antes si es tan alta que su primera línea saldría por arriba.
+        const words = split.words as HTMLElement[];
+        const fill = 1 + STAGGER * (words.length - 1);
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: text,
+              start: 'top 95%',
+              end: () => (text.offsetHeight > window.innerHeight * 0.73 ? 'top 15%' : 'bottom 88%'),
+              scrub,
+              invalidateOnRefresh: true,
+            },
+          })
+          .to(words, { backgroundPosition: '0% 0', ease: 'none', stagger: STAGGER }, 0)
+          .fromTo(
+            el.querySelector('[data-highlight]'),
+            { scaleX: 0 },
+            { scaleX: 1, ease: 'none', duration: fill * 0.3 },
+            fill * 0.7,
+          );
         return () => split.revert();
       });
       return () => mm.revert();
