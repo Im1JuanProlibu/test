@@ -64,3 +64,8 @@ export const heroScene = {
   intro: 0, // 0 → 1 animación de entrada
   visible: true,
 };
+
+/** Busto del Manifiesto: el ScrollTrigger del DOM escribe, el canvas lee. */
+export const bustScene = {
+  turn: 0, // 0 = de medio lado → 1 = de frente
+};

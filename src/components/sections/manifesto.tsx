@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { Parallax } from '@/components/motion/parallax';
 import { Reveal } from '@/components/motion/reveal';
 import { SectionLabel } from '@/components/ui/label';
-import { Picture } from '@/components/ui/picture';
+import { BustVisual } from '@/components/webgl/bust-visual';
 import { scrub } from '@/config/motion';
 import { gsap, SplitText, useGSAP } from '@/lib/gsap';
 
@@ -29,6 +29,8 @@ const STAGGER = 0.1;
  * 02 — Manifiesto (fondo crema).
  * Las palabras se rellenan de izquierda a derecha con el scroll (scrub) y
  * "TRANSFORMAR" recibe un bloque violeta que se dibuja de izquierda a derecha.
+ * El recuadro muestra el busto con lentes en 3D, que gira hasta quedar de
+ * frente con el scroll (ver BustVisual).
  */
 export function Manifesto() {
   const root = useRef<HTMLElement>(null);
@@ -121,12 +123,7 @@ export function Manifesto() {
         <div className="mt-(--space-block) grid gap-12 lg:grid-cols-12">
           <Parallax speed={0.1} className="relative lg:col-span-4">
             <div className="chamfer relative aspect-[4/5] overflow-hidden">
-              <Picture
-                image="texture-chrome"
-                alt="Superficie cromada abstracta con reflejos"
-                sizes="(min-width: 1024px) 30vw, 90vw"
-                className="h-full w-full"
-              />
+              <BustVisual />
               <span className="badge absolute bottom-4 left-4">Evolución constante</span>
             </div>
           </Parallax>

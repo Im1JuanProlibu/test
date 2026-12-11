@@ -129,7 +129,12 @@ propio de 2.0 antes del lanzamiento definitivo.
 
 ## 3D
 
-La escena WebGL del Hero usa **geometría procedural propia** (sin modelos ni HDRI de terceros).
+La escena WebGL del Hero usa **geometría procedural propia** (el isotipo 2.0 extruido desde el logo original; sin modelos ni HDRI de terceros).
+
+| Recurso | Autor | Licencia | Fuente | Ubicación |
+|---|---|---|---|---|
+| Busto del Manifiesto: "Marble Bust 01" (modelo glTF 1k + texturas) | Rico Cilliers / Poly Haven | CC0 1.0 | https://polyhaven.com/a/marble_bust_01 | `public/models/marble-bust/` |
+| Lentes del busto | Proyecto (geometría procedural) | — | — | `src/components/webgl/bust-scene.tsx` |
 
 ## Recursos derivados (generados por el proyecto)
 
@@ -138,3 +143,4 @@ La escena WebGL del Hero usa **geometría procedural propia** (sin modelos ni HD
 | Imagen Open Graph general y por proyecto | `pnpm og:generate` (plantilla HTML renderizada con Chrome) | Logo original, fuentes OFL, portadas listadas arriba | `public/og.jpg`, `public/og/*.jpg` |
 | Favicon, icon.svg, apple-icon | `pnpm og:generate` — isotipo original centrado sobre Digital Black, sin alterar | Logo original | `src/app/` |
 | Imagen fallback del Hero | `pnpm og:generate --hero <url>` — captura de la escena WebGL propia | Geometría procedural propia | `public/images/hero-fallback.webp` |
+| Imagen fallback del busto | `pnpm og:generate --hero <url>` — captura del busto de frente | Busto CC0 de Poly Haven + lentes propios | `public/images/manifesto-bust.webp` |

@@ -106,6 +106,12 @@ muestran solo el póster.
   construye con _Lightformers_ de Drei.
 - Cubo neón (`RoundedBox`): ocupa el lugar del cuadro verde del logo, flota y
   con el scroll viaja a la cámara. Partículas cuadradas (ShaderMaterial).
+- Busto del Manifiesto (`bust-scene.tsx`): busto de mármol CC0 de Poly Haven
+  con lentes propios (cristal violeta → neón), sobre un círculo violeta y un
+  aro neón en CSS. Llega de medio lado (~55°) y con el scroll queda de frente
+  cuando el recuadro está centrado; sigue un poco el cursor. El canvas se monta
+  al acercarse, se pausa fuera de pantalla y, sin WebGL, se ve
+  `/images/manifesto-bust.webp` (captura del busto de frente).
 - `PerformanceMonitor` baja el DPR si caen los fps; el canvas se pausa fuera de
   pantalla (`frameloop: 'never'`).
 - **Fallback estático** (`/images/hero-fallback.webp`, captura de la propia

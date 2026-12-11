@@ -159,6 +159,32 @@ if (heroIdx > -1) {
   const png = await hp.screenshot({ type: 'png', clip: box });
   await sharp(png).resize(1600).webp({ quality: 78 }).toFile(r('public/images/hero-fallback.webp'));
   console.log('✓ public/images/hero-fallback.webp');
+
+  // Busto del Manifiesto de frente (respaldo sin WebGL): recuadro completo
+  // con su fondo (círculo y aro), sin la etiqueta.
+  const bp = await browser.newPage({
+    viewport: { width: 1440, height: 900 },
+    deviceScaleFactor: 2,
+  });
+  await bp.addInitScript(() => sessionStorage.setItem('dpc:intro', 'seen'));
+  await bp.goto(url, { waitUntil: 'networkidle' });
+  const card = bp.locator('#manifiesto .chamfer').first();
+  await card.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await bp.waitForFunction(() => !!document.querySelector('#manifiesto canvas'), null, {
+    timeout: 15000,
+  });
+  await bp.waitForTimeout(4000);
+  await bp.addStyleTag({
+    content: '#manifiesto .badge,.cursor,.grain{visibility:hidden!important}',
+  });
+  const cardBox = await card.boundingBox();
+  const bust = await bp.screenshot({ type: 'png', clip: cardBox });
+  await sharp(bust)
+    .resize(800)
+    .webp({ quality: 80 })
+    .toFile(r('public/images/manifesto-bust.webp'));
+  console.log('✓ public/images/manifesto-bust.webp');
+  await bp.close();
 } else if (!existsSync(r('public/images/hero-fallback.webp'))) {
   console.warn(
     '! Falta public/images/hero-fallback.webp — ejecuta con --hero <url del sitio en local>',
