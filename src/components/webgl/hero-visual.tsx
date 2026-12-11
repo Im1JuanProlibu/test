@@ -17,12 +17,16 @@ type Mode = 'pending' | 'webgl' | 'fallback';
  * de la propia escena. La imagen va en el HTML inicial (el navegador la pide
  * de inmediato: es el LCP); la escena, cuando está lista, la cubre por bloques
  * como el preloader. Sin WebGL o en equipos lentos se queda la imagen. El
- * render se pausa cuando el Hero sale del viewport. Mientras tanto (o sin
- * WebGL) la imagen se mueve despacio para que el fondo nunca quede quieto.
+ * render se pausa cuando el Hero sale del viewport. Al terminar de aparecer,
+ * la imagen se oculta. Mientras tanto (o sin WebGL) la imagen se mueve despacio
+ * para que el fondo nunca quede quieto.
  */
 export function HeroVisual({ observe }: { observe: React.RefObject<HTMLElement | null> }) {
   const [mode, setMode] = useState<Mode>('pending');
   const [active, setActive] = useState(true);
+  // La escena tiene fondo transparente: cuando termina de aparecer, la imagen
+  // de debajo se oculta (si no, se ven dos esculturas y dos cubos encimados).
+  const [covered, setCovered] = useState(false);
   const layer = useRef<HTMLDivElement>(null);
   const revealed = useRef(false);
   const compact = useMediaQuery('(max-width: 767px)');
@@ -42,8 +46,23 @@ export function HeroVisual({ observe }: { observe: React.RefObject<HTMLElement |
     const el = layer.current;
     if (!el || revealed.current) return;
     revealed.current = true;
-    pixelReveal(el, { from: 'center', cell: 72, duration: 1.1, jitter: 0.35 });
+    pixelReveal(el, {
+      from: 'center',
+      cell: 72,
+      duration: 1.1,
+      jitter: 0.35,
+      onDone: () => setCovered(true),
+    });
   }, []);
+
+  // Si el navegador descarta el contexto WebGL (memoria en iOS), vuelve la imagen
+  useEffect(() => {
+    const canvas = covered ? layer.current?.querySelector('canvas') : null;
+    if (!canvas) return;
+    const lost = () => setCovered(false);
+    canvas.addEventListener('webglcontextlost', lost);
+    return () => canvas.removeEventListener('webglcontextlost', lost);
+  }, [covered]);
 
   useEffect(() => {
     const el = observe.current;
@@ -67,7 +86,7 @@ export function HeroVisual({ observe }: { observe: React.RefObject<HTMLElement |
         alt=""
         width={1600}
         height={1000}
-        className="hero-drift absolute inset-0 h-full w-full object-cover object-[60%_50%]"
+        className={`absolute inset-0 h-full w-full object-cover object-[60%_50%] ${covered ? 'invisible' : 'hero-drift'}`}
         decoding="async"
         fetchPriority="high"
       />
