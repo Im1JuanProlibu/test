@@ -26,6 +26,17 @@ function detectGpuWebGL() {
   }
 }
 
+/**
+ * iPhone/iPad (también iPadOS, que se anuncia como Mac con pantalla táctil).
+ * Safari en iOS reporta siempre `hardwareConcurrency = 2` para evitar el
+ * fingerprinting, sin importar los núcleos reales, así que ese dato no sirve
+ * para decidir en Apple.
+ */
+function isAppleTouch() {
+  const ua = navigator.userAgent;
+  return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+}
+
 /** Dispositivos con ahorro de datos o muy poca memoria/CPU. */
 function isLowPower() {
   const nav = navigator as Navigator & {
@@ -34,7 +45,13 @@ function isLowPower() {
   };
   if (nav.connection?.saveData) return true;
   if (typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 2) return true;
-  if (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 2) return true;
+  if (
+    !isAppleTouch() &&
+    typeof nav.hardwareConcurrency === 'number' &&
+    nav.hardwareConcurrency <= 2
+  ) {
+    return true;
+  }
   return false;
 }
 

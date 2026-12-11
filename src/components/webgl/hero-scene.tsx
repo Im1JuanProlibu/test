@@ -181,8 +181,9 @@ function Rig({
 
     // Cubo verde flotante: en el scroll viaja hacia la cámara (enlaza con la máscara)
     const float = reduced ? 0 : Math.sin(t * 0.9) * 0.14;
-    const bx = compact ? 1.25 : 2.55;
-    const by = compact ? 1.75 : 1.05;
+    // En celular el ancho visible es ~±1.15: el cubo va adentro y bajo el header
+    const bx = compact ? 0.55 : 2.55;
+    const by = compact ? 1.2 : 1.05;
     c.position.set(
       MathUtils.lerp(bx + px * 0.25, 0, p),
       MathUtils.lerp(by + float + py * 0.2, 0.1, p),

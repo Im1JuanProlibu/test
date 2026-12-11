@@ -538,3 +538,22 @@ html[data-loading='true'] .cursor {
     }
   }
 }
+
+/* Hero sin WebGL (o mientras carga): la imagen de la escena respira */
+.hero-drift {
+  transform-origin: 62% 50%;
+  animation: hero-drift 18s ease-in-out infinite alternate;
+}
+@keyframes hero-drift {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: scale(1.12) translate3d(-1.6%, -1.2%, 0) rotate(-1.2deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-drift {
+    animation: none;
+  }
+}
