@@ -34,6 +34,7 @@ void main() {
   float b = texture2D(uTexture, uv - shift + vec2(wave, 0.0)).b;
   // revelado desde abajo (máscara)
   float mask = step(vUv.y, uProgress);
-  gl_FragColor = vec4(r, g, b, mask);
+  // Algo más oscura: el título crema se lee encima
+  gl_FragColor = vec4(vec3(r, g, b) * 0.72, mask);
 }
 `;

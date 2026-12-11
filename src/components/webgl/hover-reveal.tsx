@@ -137,7 +137,7 @@ function Plane({ images, active, width = 340, height = 420 }: Props) {
     velocity.current.set(pos.current.x - prevX, pos.current.y - prevY).multiplyScalar(60 * dt * 10);
     u.uVelocity.value.lerp(velocity.current, 0.2);
 
-    m.position.set(pos.current.x - size.width / 2 + 40, -(pos.current.y - size.height / 2), 0);
+    m.position.set(pos.current.x - size.width / 2, -(pos.current.y - size.height / 2), 0);
     m.rotation.z = -u.uVelocity.value.x * 0.0002;
     m.visible = u.uProgress.value > 0.005;
   });
@@ -152,6 +152,8 @@ function Plane({ images, active, width = 340, height = 420 }: Props) {
 /**
  * Lienzo WebGL fijo (sin eventos) que muestra la imagen del servicio activo
  * siguiendo al cursor, con ondulación y separación RGB según la velocidad.
+ * Va detrás del contenido de la sección (z-canvas dentro de un `isolate`):
+ * el título queda siempre legible encima.
  */
 /** Si WebGL falla (contexto perdido, driver…), el efecto se desactiva sin romper la página. */
 class SilentBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -176,7 +178,7 @@ export default function HoverReveal({ running = true, ...props }: Props) {
         dpr={[1, 1.5]}
         camera={{ position: [0, 0, 10], zoom: 1 }}
         gl={{ alpha: true, antialias: true }}
-        className="!pointer-events-none !fixed inset-0 z-(--z-content)"
+        className="!pointer-events-none !fixed inset-0 z-(--z-canvas)"
         aria-hidden="true"
       >
         <Plane {...props} />

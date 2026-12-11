@@ -81,11 +81,13 @@ export function Services() {
     <section
       ref={root}
       id="servicios"
-      className="section relative bg-black text-cream"
+      className="section relative isolate bg-black text-cream"
       data-section="03|Servicios"
       aria-labelledby="servicios-title"
     >
-      <div className="shell">
+      {/* El contenido va sobre la imagen del hover (canvas fijo en z-canvas):
+          la imagen sigue al cursor por detrás y nunca tapa el título. */}
+      <div className="shell relative z-(--z-content)">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionLabel index="03" className="mb-8 text-muted">
@@ -174,8 +176,8 @@ export function Services() {
           images={textureUrls}
           active={inView ? active : null}
           running={inView}
-          width={320}
-          height={400}
+          width={260}
+          height={325}
         />
       )}
     </section>
