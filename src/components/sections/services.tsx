@@ -1,7 +1,6 @@
 'use client';
 
-import dynamic from 'next/dynamic';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { SplitReveal } from '@/components/motion/split-reveal';
 import { Arrow } from '@/components/ui/arrow';
 import { ButtonLink } from '@/components/ui/button';
@@ -9,44 +8,17 @@ import { SectionLabel } from '@/components/ui/label';
 import { Picture } from '@/components/ui/picture';
 import { TransitionLink } from '@/components/ui/transition-link';
 import { services } from '@/data/services';
-import { useFinePointer, useReducedMotion } from '@/hooks/use-media-query';
 import { gsap, useGSAP } from '@/lib/gsap';
-import { fallbackSrc } from '@/lib/media';
 import { cn } from '@/lib/utils';
-import { canUseWebGL } from '@/lib/webgl-support';
-
-const HoverReveal = dynamic(() => import('@/components/webgl/hover-reveal'), { ssr: false });
-
-const textureUrls = services.map((s) => fallbackSrc(s.image).replace('-1600.', '-800.'));
 
 /**
- * 03 — Servicios. Lista editorial numerada. En escritorio, la imagen del
- * servicio sigue al cursor con distorsión por shader (WebGL); en táctil cada
- * fila muestra su miniatura. Al pasar el cursor la fila activa se desplaza y
- * el resto se atenúa.
+ * 03 — Servicios. Lista editorial numerada. Al pasar el cursor, el título de la
+ * fila activa se ilumina en neón y se desplaza (con el cuadro de la marca) y el
+ * resto se atenúa. En táctil cada fila muestra su miniatura.
  */
 export function Services() {
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState<number | null>(null);
-  const [inView, setInView] = useState(false);
-  // El lienzo se crea la primera vez que la sección entra en pantalla y luego
-  // solo se pausa: evita recrear el contexto WebGL y recargar texturas.
-  const [seen, setSeen] = useState(false);
-  const fine = useFinePointer();
-  const reduced = useReducedMotion();
-  // Solo con puntero fino, sin movimiento reducido y con GPU real.
-  const webglHover = fine && !reduced && seen && canUseWebGL();
-
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => {
-      setInView(e.isIntersecting);
-      if (e.isIntersecting) setSeen(true);
-    });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
 
   useGSAP(
     () => {
@@ -81,13 +53,11 @@ export function Services() {
     <section
       ref={root}
       id="servicios"
-      className="section relative isolate bg-black text-cream"
+      className="section relative bg-black text-cream"
       data-section="03|Servicios"
       aria-labelledby="servicios-title"
     >
-      {/* El contenido va sobre la imagen del hover (canvas fijo en z-canvas):
-          la imagen sigue al cursor por detrás y nunca tapa el título. */}
-      <div className="shell relative z-(--z-content)">
+      <div className="shell">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionLabel index="03" className="mb-8 text-muted">
@@ -125,7 +95,7 @@ export function Services() {
                   'grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 py-6 transition-opacity duration-500 xs:gap-x-4 md:grid-cols-12 md:py-8',
                   active !== null && active !== i && 'md:opacity-30',
                 )}
-                data-cursor={webglHover ? 'hide' : 'link'}
+                data-cursor="link"
               >
                 <span data-row-part className="label text-muted md:col-span-1">
                   {s.index}
@@ -135,7 +105,10 @@ export function Services() {
                   className="t-h2 block hyphens-auto md:col-span-7 md:hyphens-none"
                 >
                   <span
-                    className="flex items-center gap-4 transition-transform duration-700 ease-(--ease-out)"
+                    className={cn(
+                      'flex items-center gap-4 transition-[transform,color,text-shadow] duration-700 ease-(--ease-out)',
+                      active === i && 'text-lime [text-shadow:0_0_32px_rgb(200_255_0/0.35)]',
+                    )}
                     style={{ transform: active === i ? 'translateX(1.25rem)' : 'translateX(0)' }}
                   >
                     <span
@@ -170,16 +143,6 @@ export function Services() {
           ))}
         </ul>
       </div>
-
-      {webglHover && (
-        <HoverReveal
-          images={textureUrls}
-          active={inView ? active : null}
-          running={inView}
-          width={260}
-          height={325}
-        />
-      )}
     </section>
   );
 }

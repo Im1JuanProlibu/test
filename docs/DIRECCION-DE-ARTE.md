@@ -80,8 +80,9 @@ Coreografía:
    y una máscara crema con chaflán crece hasta cubrir la pantalla → Manifiesto.
 3. **Manifiesto:** las palabras se rellenan con el scroll; "transformar." recibe
    un bloque violeta.
-4. **Servicios:** lista editorial; en escritorio, la imagen del servicio sigue
-   al cursor con distorsión por velocidad (shader WebGL).
+4. **Servicios:** lista editorial; al pasar el cursor, el título activo se
+   ilumina en neón y se desplaza con el cuadro de la marca; el resto se atenúa.
+   Sin imágenes flotantes (en táctil, miniatura por fila).
 5. **Proyectos:** recorrido horizontal fijado con parallax por tarjeta; video en
    hover; cursor "VER PROYECTO".
 6. **Metodología:** pin con _snap_ por etapa y forma que se transforma
@@ -121,7 +122,7 @@ muestran solo el póster.
   el navegador descarta el contexto WebGL. Nunca va debajo de la escena en uso
   (es transparente y no coincide en cada pantalla: se verían dos 2.0).
   La detección (`src/lib/webgl-support.ts`) se hace una sola vez por visita y
-  también decide si se activa el efecto WebGL al pasar por los servicios.
+  decide si se monta el busto del Manifiesto.
 
 ## Cursor
 
