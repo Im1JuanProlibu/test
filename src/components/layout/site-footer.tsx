@@ -88,13 +88,14 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* Logotipo original a gran escala, sobre su fondo grafito original. Ocupa
-          el alto que sobra sin salirse de la pantalla (sus proporciones no cambian). */}
-      <div className="shell mt-8 flex min-h-32 w-full flex-1 items-end md:mt-10 md:min-h-0">
+      {/* Logotipo original a gran escala y centrado, como marca de agua al 10 %
+          sobre su fondo grafito original. Ocupa el alto que sobra sin salirse de
+          la pantalla (sus proporciones no cambian). */}
+      <div className="shell mt-8 flex min-h-32 w-full flex-1 items-end justify-center md:mt-10 md:min-h-0">
         <Logo
           variant="lime"
-          className="h-full max-h-full w-full"
-          preserveAspectRatio="xMinYMax meet"
+          className="h-full max-h-full w-full opacity-10"
+          preserveAspectRatio="xMidYMax meet"
           title="2.0 by Andrea y Juan"
         />
       </div>
